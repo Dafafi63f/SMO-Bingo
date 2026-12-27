@@ -27,6 +27,7 @@ volver a forzar una corrida completa sin `--force`.
 | `export_capturas_lunas.py` | `capturas_lunas.json` |
 | `export_lunas_tags.py` | `lunas-objetivos` + `tags_inventario` |
 | `export_goals_referencia.py` | Hub `goals_referencia.json` |
+| `rush_meta.py` | `kingdom` / `disponibilidad` / `rush` del hub (no es paso propio; lo usa el export de referencia) |
 | `export_goals_individuales.py` | `goals_individuales.json` (+ enriquece el hub) |
 | `export_zonas_inventario.py` | `zonas_inventario.json` |
 | `export_items_goals.py` | `items_goals.json` (ítem → goals Combined) |
@@ -34,6 +35,11 @@ volver a forzar una corrida completa sin `--force`.
 | `enrich_goals_referencia.py` | `individuales[]` en el hub (también al exportar individuales) |
 | `regenerate_lib.py` | Pipeline incremental (huellas blake2b) |
 | `mariowiki_guides.py` | Caché `mariowiki_capture_guides.json` |
+
+Tras `export_goals_referencia` el hub **no** lleva `individuales[]` hasta
+correr enrich / `export_goals_individuales`. El audit marca CRITICAL si el hub
+queda a 0. El simulador también lee `goals_individuales.json` por si el hub
+está desactualizado.
 
 ## Ocasionales / revisión local
 

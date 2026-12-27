@@ -681,7 +681,7 @@ KINGDOM_CHECKPOINT_RANGES: dict[str, list[int]] = {
     "cascade": [2, 3, 4],      # 5 − Island in the Sky (pintura); max 4 en mapa
     "snow": [2],               # 2 CPs; CP1 casi gratis al llegar (como Cap)
     "seaside": [2, 4, 6],         # sin 8; Diving Platform (Secret Path) fuera
-    "sand": [4, 5, 6, 7],      # 4 distintos; 9 − pintura
+    "sand": [4, 6, 8],         # sin 2 (casi gratis); 9 − pintura
     "lake": [2, 3, 4, 5],      # 4 distintos; 6 − pintura
     "wooded": [4, 5, 6, 7],
     "lost": [2, 2, 3, 3],      # 2 pares
@@ -707,12 +707,13 @@ CHECKPOINT_TOOLTIP_NO_PAINTING = (
 TRIVIAL_GOAL_RANGE_OVERRIDES: dict[str, list[int]] = {
     "{{X}} Cap Checkpoints": [2],
     "{{X}} Snow Checkpoints": [2],  # CP1 gratis al llegar
+    "{{X}} Sand Checkpoints": [4, 6, 8],  # sin 2 (casi gratis en ruta)
     "{{X}} Seaside Checkpoints": [2, 4, 6],
     "{{X}} Total Checkpoints": [15, 30, 45, 60],
     "All Checkpoints in {{X}} Kingdoms": [2, 3],  # min 1 = Cap/Mushroom barato
-    "Activate {{X}} Levers": [2, 3, 4, 5],  # 6 en lista; 1 gratis en ruta
+    "Activate {{X}} Levers": [2, 3, 4],  # 6 en lista; Cap gratis + luncheon lejos
     "Call Jaxi from {{X}} Stand[[s]]": [1, 3, 5, 7],  # 9 stands; compra 30c cuenta como 1
-    "Activate {{X}} P-Switches": [2, 3, 4],  # 1 = Lake acceso barato
+    "Activate {{X}} P-Switches": [2, 3, 4],  # 4 en lista; 2 Lake acceso ≈ gratis
     "Activate {{X}} Ground-Pound Switches": [2, 3, 4],  # 1 = Lost peaje
     "{{X}} Sand Story Moons": [2],  # #1 peaje historia
     "{{X}} Wooded Story Moons": [2],  # #1 Road to Sky Garden
@@ -724,10 +725,11 @@ TRIVIAL_GOAL_RANGE_OVERRIDES: dict[str, list[int]] = {
     "{{X}} Snow Shiveria Moons": [4, 8, 12],  # pool 18; mismo patrón que Overworld
     "{{X}} Snow Overworld Moons": [4, 8, 12],  # pool 15 (sin Secret Path #33; Hint Art → shiveria)
     "{{X}} Snow Overworld Regional Coins": [4, 8, 13],
-    "{{X}} Sand Ruins Regional Coins": [4, 8, 12, 16],  # 16 purple; sin Ice Cave (solo sand_ice)
+    # Sin 4: casi gratis en ruta Sand; pool 16 purple (sin Ice Cave).
+    "{{X}} Sand Ruins Regional Coins": [6, 9, 12, 15],
     "{{X}} Sand Ice Regional Coins": [4, 8, 11],
     "{{X}} Sand Jaxi Regional Coins": [4, 8, 12],
-    "{{X}} Sand Tostarena Regional Coins": [8, 16, 24, 29],
+    "{{X}} Sand Tostarena Regional Coins": [8, 16, 24],
     "{{X}} Sand Ruins Moons": [4, 6, 8, 10],  # pool 10
     "{{X}} Sand Ice Moon[[s]]": [1, 2, 3, 4],  # pool 4 (#47–#50)
     "{{X}} Sand Oasis Moons": [3, 6],
@@ -755,11 +757,14 @@ TRIVIAL_GOAL_RANGE_OVERRIDES: dict[str, list[int]] = {
     "{{X}} Sand Tostarena Moons": [3, 6, 9, 12],
     "{{X}} Spark Pylon Moons": [2, 4],
     "{{X}} Moon Banzai Bill Moon[[s]]": [1, 2],
-    "{{X}} Sub-Area Moons": [18, 22, 26, 30],  # guía bingo 76 lunas / 38 pares
+    # Cap+Cascade+Sand = 20; 18e exigía casi todo Early. 10e ≈ Cap+Cascade parcial.
+    "{{X}} Sub-Area Moons": [10, 16, 22, 28],  # guía bingo 76 lunas / 38 pares
     # Reino >4 pares: min 4 lunas (2 subáreas), nunca el total
     "{{X}} Cap Sub-Area Moons": [2, 4, 6],
     "{{X}} Cascade Sub-Area Moons": [2, 4, 6],
-    "{{X}} Sand Sub-Area Moons": [4, 6, 8],  # 4 pares (sin Ice Cave #49+#50)
+    # Sand: 4 subáreas = 3 base + 1 WP (Mini Rocket Tostarena / Strange
+    # Neighborhood). Ice Cave no es sub_area → sand_ice. Tope base = 6.
+    "{{X}} Sand Sub-Area Moons": [2, 4, 6],
     "{{X}} Lake Sub-Area Moons": [2, 4],
     "{{X}} Wooded Sub-Area Moons": [4, 6, 8],
     "{{X}} Metro Sub-Area Moons": [4, 6, 8, 10],  # 6 pares (sin Wire outfit)
@@ -781,7 +786,7 @@ TRIVIAL_GOAL_RANGE_OVERRIDES: dict[str, list[int]] = {
     "{{X}} Hammer Bro Moons": [2, 3],
     "{{X}} Luncheon Fire Piranha Plant Moons": [2, 3],
     "{{X}} Bullet Bill Moons": [2, 4],
-    "{{X}} Critter Moon[[s]]": [1, 2, 3],
+    "{{X}} Critter Moon[[s]]": [1, 2],
     "{{X}} Dorrie Moon[[s]]": [1, 2, 3],
     "{{X}} Rabbit Chase Moon[[s]]": [1, 3, 5],
     "{{X}} Rocket Flower Moons": [2, 4, 6],
@@ -798,7 +803,7 @@ TRIVIAL_GOAL_RANGE_OVERRIDES: dict[str, list[int]] = {
     "{{X}} Shiny Rock Moon[[s]]": [1, 2, 3, 4],
     "{{X}} Pokio Hole Moon[[s]]": [1, 2, 3],
     "{{X}} Snow Bitefrost Moons": [2],
-    "{{X}} Talkatoos": [4, 6, 8, 10],
+    "{{X}} Talkatoos": [3, 5, 7, 9],  # 1/reino; early=3 (Cap+Cascade+Sand)
     "{{X}} Timer Challenge Moons": [4, 8, 12, 16],
     "{{X}} Outfit Door Moons": [2, 4, 6, 8],
     "{{X}} Pixel Cat Marios/Peaches": [5, 10, 15, 20],
@@ -1335,14 +1340,12 @@ def _apply_suggested_range(
 ) -> None:
     obj["range"] = suggested
     obj["progression"] = expected_prog
-    if len(suggested) >= 2 and len(expected_prog) > 1:
-        obj["progressive_ranges"] = True
-    else:
-        obj.pop("progressive_ranges", None)
-    # Con 3+ umbrales: individual_limit=2. Con 1–2 umbrales no aplica.
+    # Misma regla que apply_progression_accessibility._set_objective_range_fields.
     if len(suggested) >= 3:
+        obj["progressive_ranges"] = True
         obj["individual_limit"] = 2
     else:
+        obj.pop("progressive_ranges", None)
         obj.pop("individual_limit", None)
     if source == "invent_checkpoint" and gid in KINGDOM_COLUMNS:
         tip = checkpoint_tooltip_for(gid)

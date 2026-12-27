@@ -2,6 +2,8 @@
 
 Respaldo personal del bingo de **Super Mario Odyssey** para [lockout.live](https://lockout.live/).
 
+Agentes: leer [`AGENTS.md`](AGENTS.md) **antes** de cambiar nada (encargo actual, invariantes, orden de cierre).
+
 ## Descargar Combined
 
 JSON listo para importar en lockout (siempre la última versión del repo):
@@ -13,16 +15,24 @@ También en [Releases](https://github.com/Dafafi63f/SMO-Bingo/releases/tag/combi
 ## Flujo habitual
 
 1. Editar goals en el Combined (`Bingos/`).
-2. Regenerar catálogo y exports:
+2. Regenerar catálogo versionado:
 
 ```bash
 python Files/regenerate_all.py
+```
+
+3. Colas locales / limpieza del simulador (opcional):
+
+```bash
+python utilidades.py                 # stamp Combined + colas locales
+python utilidades.py limpiar-local   # runtime simulador + caches + colas
 ```
 
 Python 3 estándar para el bingo; herramientas de CI:
 
 ```bash
 pip install -r requirements-dev.txt
+pip install -r Simulator/requirements.txt   # tests gráficos del simulador
 python -m unittest discover -s Tests -t . -v
 mypy .
 pre-commit run --all-files
@@ -32,10 +42,12 @@ pre-commit run --all-files
 
 | Ruta | Rol |
 |------|-----|
+| [`utilidades.py`](utilidades.py) | CLI: regenerar colas/Combined; limpia simulador vía `Comun.utilidades` |
 | [`Bingos/`](Bingos/README.md) | JSONs lockout; Combined = **fuente de verdad** |
 | [`Catalog/`](Catalog/README.md) | Datos derivados (grupos, líneas, icons, lunas, tags, referencia, zonas) |
 | [`Files/`](Files/README.md) | Scripts Python (sync, ranges, progression, exports) |
 | [`Tests/`](Tests/README.md) | Unit + integridad Combined/catálogo |
+| [`Simulator/`](Simulator/README.md) | Prototipo Rush (pygame); [página vs local](Simulator/README.md#lockoutlive-vs-local) |
 
 ## CI
 
@@ -53,9 +65,19 @@ Ficheros: `.github/workflows/tests.yml`, `sonarcloud.yml`, `release-combined.yml
 
 Detalle de sets lockout, schema de goals y puentes `range`/`progression`: [`Bingos/README.md`](Bingos/README.md).
 
-## Cambios recientes (2026-09)
+## Cambios recientes
 
 Fuente única de changelog del repo (no repetir en otros README).
+
+### 2026-12
+
+- Combined `2026-12-27` (295 objectives): stamp del cierre local; Lake/Wooded en Mid (`m`), Sand story en Early (`e`); weighting de totales ~40.
+- Hub `goals_referencia`: campos `kingdom` / `disponibilidad` / `rush` (`Files/rush_meta.py`). No van al JSON de lockout.
+- Prototipo local del **modo Rush** en `Simulator/` (cartas↔mapa). CLI raíz `utilidades.py`.
+- Tags de luna / `palabras_inventario`: 98 (`critter` sigue como grupo/goal, ya no como tag de luna).
+- Pipeline incremental: invalida caché de huellas al reescribir salidas y realinea el estado al árbol final.
+
+### 2026-09
 
 - Combined `2026-09-13`: **`{{X}} Wedding Moons`** — `range: [2]`, Lake `#21` + Wooded `#27`, `moontype`, prog `m`, icon `heartflowerbloom`; en grupo `cappy`.
 - **`{{X}} Lost Trapeetle Moons`**: `[1,2]` → `[2]`, sin `[[s]]` (cada luna ya cuenta en Cage / Blocks).
@@ -71,8 +93,9 @@ Fuente única de changelog del repo (no repetir en otros README).
 
 Fuente única de pendientes (no repetir en otros README).
 
-- Simulador del **modo Rush** de lockout.live.
-- Curar cola local **`zonas_revision.json`** (gitignored; muchos `pendiente`).
+- Curar cola local **`zonas_revision.json`** (gitignored; 1016 `pendiente`).
+- Revisar hallazgos locales de `review_findings.json` (no auto-fix).
+- Pulir el prototipo Rush (`Simulator/`): bugs y huecos de juego, sin clonar lockout.live 1:1.
 
 ## Revisar (híbrido: auto + manual)
 

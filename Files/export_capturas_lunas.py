@@ -1367,18 +1367,18 @@ def _capture_moon_counts_for_goal(
 ) -> bool:
     if key in tag_only:
         return False
+    # Misma goal Combined, captura distinta: la luna del peer no cuenta aquí.
+    if cap_id is not None:
+        peer_false = CAPTURE_PEER_GOAL_FALSE_KEYS.get(int(cap_id))
+        if peer_false and key in peer_false:
+            return False
     if key in pool:
         return True
     if key not in curated or key in CURATED_GOAL_FALSE_KEYS or not primary_goal:
         return False
     kingdom_multi_goal = _MULTI_MOON_GOAL_BY_KINGDOM.get(key[0])
     capture_goal = CAPTURE_OBJECTIVE.get(int(cap_id), "") if cap_id is not None else ""
-    counts = kingdom_multi_goal == primary_goal or capture_goal == primary_goal
-    if cap_id is not None:
-        peer_false = CAPTURE_PEER_GOAL_FALSE_KEYS.get(int(cap_id))
-        if peer_false and key in peer_false:
-            return False
-    return counts
+    return kingdom_multi_goal == primary_goal or capture_goal == primary_goal
 
 
 def _build_capture_moons(

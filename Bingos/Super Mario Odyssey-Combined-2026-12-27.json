@@ -32,7 +32,7 @@
       ],
       "progressive_ranges": true,
       "orden": 1,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} 8-Bit Regional Coins",
@@ -66,7 +66,7 @@
       ],
       "progressive_ranges": true,
       "orden": 2,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Beanstalk Moons",
@@ -92,7 +92,7 @@
       ],
       "progressive_ranges": true,
       "orden": 3,
-      "weighting": 80
+      "weighting": 58
     },
     {
       "goal": "{{X}} Bloom Flower Moon[[s]]",
@@ -113,7 +113,8 @@
       "progression": [
         "m"
       ],
-      "orden": 4
+      "orden": 4,
+      "weighting": 70
     },
     {
       "goal": "{{X}} Boss Fights",
@@ -142,7 +143,7 @@
       ],
       "progressive_ranges": true,
       "orden": 5,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Bowser's Checkpoints",
@@ -168,8 +169,9 @@
         "n"
       ],
       "orden": 6,
-      "weighting": 60,
-      "individual_limit": 2
+      "weighting": 58,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Bowser's Jizo Moons",
@@ -193,7 +195,7 @@
         "n"
       ],
       "orden": 7,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "{{X}} Bowser's Moons",
@@ -219,8 +221,9 @@
         "n"
       ],
       "orden": 8,
-      "weighting": 60,
-      "individual_limit": 2
+      "weighting": 58,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Bowser's Outfit Door Moons",
@@ -243,7 +246,7 @@
         "n"
       ],
       "orden": 9,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "{{X}} Bowser's Pokio Moons",
@@ -267,7 +270,7 @@
         "n"
       ],
       "orden": 10,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "{{X}} Bowser's Regional Coins",
@@ -293,8 +296,9 @@
         "n"
       ],
       "orden": 11,
-      "weighting": 60,
-      "individual_limit": 2
+      "weighting": 58,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Bowser's Stairface Ogre Moon[[s]]",
@@ -318,9 +322,10 @@
       "progression": [
         "n"
       ],
-      "weighting": 60,
+      "weighting": 58,
       "orden": 12,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Bowser's Story Moons",
@@ -344,7 +349,7 @@
         "n"
       ],
       "orden": 13,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "{{X}} Bowser's Sub-Area Moons",
@@ -370,7 +375,8 @@
         "n"
       ],
       "orden": 14,
-      "weighting": 60
+      "weighting": 58,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Broodal Fights",
@@ -398,7 +404,7 @@
       ],
       "progressive_ranges": true,
       "orden": 15,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Bullet Bill Moons",
@@ -422,9 +428,8 @@
         "e",
         "l"
       ],
-      "progressive_ranges": true,
       "orden": 16,
-      "weighting": 75
+      "weighting": 65
     },
     {
       "goal": "{{X}} Cactus/Tree Moons",
@@ -468,7 +473,9 @@
         "m"
       ],
       "orden": 18,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 70,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cap Checkpoints",
@@ -490,7 +497,8 @@
       "progression": [
         "e"
       ],
-      "orden": 19
+      "orden": 19,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Cap Frog Moons",
@@ -513,7 +521,8 @@
       "progression": [
         "e"
       ],
-      "orden": 20
+      "orden": 20,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Cap Moons",
@@ -538,7 +547,9 @@
         "e"
       ],
       "orden": 21,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cap Regional Coins",
@@ -564,7 +575,9 @@
         "e"
       ],
       "orden": 22,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cap Sub-Area Moons",
@@ -589,7 +602,9 @@
       "progression": [
         "e"
       ],
-      "orden": 23
+      "orden": 23,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cappy Moons",
@@ -618,7 +633,7 @@
       ],
       "progressive_ranges": true,
       "orden": 24,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Captain Toad Moons",
@@ -646,7 +661,7 @@
       ],
       "progressive_ranges": true,
       "orden": 25,
-      "weighting": 55,
+      "weighting": 40,
       "individual_limit": 2
     },
     {
@@ -717,15 +732,16 @@
         "e"
       ],
       "orden": 28,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cascade Moons",
       "range": [
+        8,
         10,
         12,
-        14,
-        16
+        14
       ],
       "board_categories": [
         "cascade",
@@ -744,7 +760,8 @@
       ],
       "orden": 29,
       "weighting": 80,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cascade Regional Coins",
@@ -771,7 +788,8 @@
       ],
       "orden": 30,
       "weighting": 80,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cascade Sub-Area Moons",
@@ -797,7 +815,8 @@
         "e"
       ],
       "orden": 31,
-      "weighting": 80
+      "weighting": 80,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Cheep Cheep Moons",
@@ -822,16 +841,15 @@
       ],
       "progressive_ranges": true,
       "orden": 32,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Critter Moon[[s]]",
       "range": [
         1,
-        2,
-        3
+        2
       ],
-      "individual_limit": 2,
       "board_categories": [
         "moontype"
       ],
@@ -843,11 +861,10 @@
         "smo/lifeupgoomba.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
-      "progressive_ranges": true,
-      "orden": 33
+      "orden": 33,
+      "weighting": 70
     },
     {
       "goal": "{{X}} Deep Woods Moons",
@@ -870,9 +887,11 @@
         "smo/moondeepwoods.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 34
+      "orden": 34,
+      "weighting": 88,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Deep Woods Regional Coins",
@@ -895,9 +914,11 @@
         "smo/purpledeepwoods.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 35
+      "orden": 35,
+      "weighting": 88,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Destructible Block Moon[[s]]",
@@ -944,9 +965,8 @@
         "m",
         "n"
       ],
-      "progressive_ranges": true,
       "orden": 37,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "{{X}} Dorrie Moon[[s]]",
@@ -966,13 +986,13 @@
         "smo/souvenir4.webp"
       ],
       "progression": [
-        "e",
+        "m",
         "l",
         "n"
       ],
       "progressive_ranges": true,
       "orden": 38,
-      "weighting": 75,
+      "weighting": 80,
       "individual_limit": 2
     },
     {
@@ -1019,12 +1039,11 @@
         "smo/capturefirebro.webp"
       ],
       "progression": [
-        "e",
+        "m",
         "l"
       ],
-      "progressive_ranges": true,
-      "weighting": 75,
-      "orden": 40
+      "orden": 40,
+      "weighting": 88
     },
     {
       "goal": "{{X}} Flora Moons",
@@ -1053,7 +1072,7 @@
       ],
       "progressive_ranges": true,
       "orden": 41,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Glydon Moon[[s]]",
@@ -1079,7 +1098,7 @@
       ],
       "progressive_ranges": true,
       "orden": 42,
-      "weighting": 85,
+      "weighting": 55,
       "individual_limit": 2
     },
     {
@@ -1102,14 +1121,13 @@
         "smo/moongoomba.webp"
       ],
       "progression": [
-        "e",
         "m",
         "l",
         "n"
       ],
       "progressive_ranges": true,
       "orden": 43,
-      "weighting": 55
+      "weighting": 80
     },
     {
       "goal": "{{X}} Ground Pound Moons",
@@ -1135,7 +1153,8 @@
         "l"
       ],
       "progressive_ranges": true,
-      "orden": 44
+      "orden": 44,
+      "weighting": 95
     },
     {
       "goal": "{{X}} Hammer Bro Moons",
@@ -1158,7 +1177,8 @@
       "progression": [
         "l"
       ],
-      "orden": 45
+      "orden": 45,
+      "weighting": 78
     },
     {
       "goal": "{{X}} Hidden Timer Moon[[s]]",
@@ -1182,9 +1202,8 @@
         "e",
         "l"
       ],
-      "progressive_ranges": true,
       "orden": 46,
-      "weighting": 75
+      "weighting": 53
     },
     {
       "goal": "{{X}} Key Moon[[s]]",
@@ -1206,14 +1225,13 @@
         "smo/moonkey.webp"
       ],
       "progression": [
-        "e",
         "m",
         "l",
         "n"
       ],
       "progressive_ranges": true,
       "orden": 47,
-      "weighting": 55
+      "weighting": 80
     },
     {
       "goal": "{{X}} Kingdom Boss Fight[[s]]",
@@ -1242,7 +1260,7 @@
       ],
       "progressive_ranges": true,
       "orden": 48,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Koopa Trace-Walking Moon[[s]]",
@@ -1264,9 +1282,8 @@
         "e",
         "n"
       ],
-      "progressive_ranges": true,
       "orden": 49,
-      "weighting": 70
+      "weighting": 55
     },
     {
       "goal": "{{X}} Lake Checkpoints",
@@ -1289,10 +1306,12 @@
         "smo/checkpointlake.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
       "orden": 50,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 95,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Lake Moons",
@@ -1315,10 +1334,12 @@
         "smo/moonlake.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
       "orden": 51,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 95,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Lake Regional Coins",
@@ -1341,11 +1362,12 @@
         "smo/purplelake.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
       "orden": 52,
-      "weighting": 80,
-      "individual_limit": 2
+      "weighting": 75,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Lake Sub-Area Moons",
@@ -1366,9 +1388,10 @@
         "smo/subareamoonlake.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 53
+      "orden": 53,
+      "weighting": 95
     },
     {
       "goal": "{{X}} Lake Zipper Moons",
@@ -1389,9 +1412,10 @@
         "smo/capturezipper.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 54
+      "orden": 54,
+      "weighting": 95
     },
     {
       "goal": "{{X}} Lakitu-Fishing Moon[[s]]",
@@ -1419,7 +1443,7 @@
       ],
       "progressive_ranges": true,
       "orden": 55,
-      "weighting": 55,
+      "weighting": 40,
       "individual_limit": 2
     },
     {
@@ -1444,9 +1468,8 @@
         "e",
         "l"
       ],
-      "progressive_ranges": true,
       "orden": 56,
-      "weighting": 75
+      "weighting": 60
     },
     {
       "goal": "{{X}} Lost Butterfly Moons",
@@ -1468,7 +1491,8 @@
       "progression": [
         "m"
       ],
-      "orden": 57
+      "orden": 57,
+      "weighting": 70
     },
     {
       "goal": "{{X}} Lost Checkpoints",
@@ -1491,7 +1515,8 @@
       "progression": [
         "m"
       ],
-      "orden": 58
+      "orden": 58,
+      "weighting": 70
     },
     {
       "goal": "{{X}} Lost Moons",
@@ -1517,7 +1542,9 @@
         "m"
       ],
       "orden": 59,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 70,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Lost Regional Coins",
@@ -1543,7 +1570,9 @@
         "m"
       ],
       "orden": 60,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 60,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Lost Trapeetle Moons",
@@ -1565,7 +1594,8 @@
       "progression": [
         "m"
       ],
-      "orden": 61
+      "orden": 61,
+      "weighting": 70
     },
     {
       "goal": "{{X}} Lost Tropical Wiggler Moons",
@@ -1591,7 +1621,9 @@
         "m"
       ],
       "orden": 62,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 70,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Luncheon Checkpoints",
@@ -1620,7 +1652,7 @@
       ],
       "orden": 63,
       "progressive_ranges": true,
-      "weighting": 75
+      "weighting": 73
     },
     {
       "goal": "{{X}} Luncheon Fire Piranha Plant Moons",
@@ -1641,12 +1673,11 @@
         "n"
       ],
       "orden": 64,
-      "weighting": 75,
+      "weighting": 73,
       "range": [
         2,
         3
-      ],
-      "progressive_ranges": true
+      ]
     },
     {
       "goal": "{{X}} Luncheon Golden Turnip Moon[[s]]",
@@ -1671,7 +1702,9 @@
         "l"
       ],
       "orden": 65,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 78,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Luncheon Ground Pound Moons",
@@ -1698,7 +1731,7 @@
         "n"
       ],
       "orden": 66,
-      "weighting": 75,
+      "weighting": 73,
       "progressive_ranges": true
     },
     {
@@ -1725,7 +1758,7 @@
         "n"
       ],
       "orden": 67,
-      "weighting": 75,
+      "weighting": 73,
       "progressive_ranges": true,
       "individual_limit": 2
     },
@@ -1750,7 +1783,8 @@
       "progression": [
         "l"
       ],
-      "orden": 68
+      "orden": 68,
+      "weighting": 78
     },
     {
       "goal": "{{X}} Luncheon Moons",
@@ -1776,7 +1810,9 @@
         "l"
       ],
       "orden": 69,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 78,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Luncheon Multi-Moon[[s]]",
@@ -1801,8 +1837,7 @@
         "n"
       ],
       "orden": 70,
-      "progressive_ranges": true,
-      "weighting": 75
+      "weighting": 73
     },
     {
       "goal": "{{X}} Luncheon Outfit Door Moons",
@@ -1824,7 +1859,8 @@
       "progression": [
         "l"
       ],
-      "orden": 71
+      "orden": 71,
+      "weighting": 78
     },
     {
       "goal": "{{X}} Luncheon Regional Coins",
@@ -1850,7 +1886,9 @@
         "l"
       ],
       "orden": 72,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 78,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Luncheon Story Moons",
@@ -1875,8 +1913,7 @@
         "n"
       ],
       "orden": 73,
-      "weighting": 75,
-      "progressive_ranges": true
+      "weighting": 73
     },
     {
       "goal": "{{X}} Luncheon Sub-Area Moons",
@@ -1902,7 +1939,9 @@
       "progression": [
         "l"
       ],
-      "orden": 74
+      "orden": 74,
+      "weighting": 78,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Luncheon Volbonan Moons",
@@ -1924,7 +1963,8 @@
       "progression": [
         "l"
       ],
-      "orden": 75
+      "orden": 75,
+      "weighting": 78
     },
     {
       "goal": "{{X}} Luncheon Volcano Cave Moons",
@@ -1946,7 +1986,7 @@
       "progression": [
         "n"
       ],
-      "weighting": 50,
+      "weighting": 38,
       "orden": 76
     },
     {
@@ -2003,7 +2043,7 @@
         "n"
       ],
       "progressive_ranges": true,
-      "weighting": 55,
+      "weighting": 40,
       "orden": 78
     },
     {
@@ -2032,7 +2072,8 @@
         "l"
       ],
       "orden": 79,
-      "progressive_ranges": true
+      "progressive_ranges": true,
+      "weighting": 92
     },
     {
       "goal": "{{X}} Metro Girder Moon[[s]]",
@@ -2057,7 +2098,9 @@
         "m"
       ],
       "orden": 80,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 92,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Metro Manhole Moons",
@@ -2081,7 +2124,7 @@
         "l"
       ],
       "orden": 81,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "{{X}} Metro Minigame Moon[[s]]",
@@ -2106,8 +2149,9 @@
         "l"
       ],
       "orden": 82,
-      "weighting": 90,
-      "individual_limit": 2
+      "weighting": 82,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Metro Moons",
@@ -2133,8 +2177,9 @@
         "l"
       ],
       "orden": 83,
-      "weighting": 90,
-      "individual_limit": 2
+      "weighting": 82,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Metro Motor Scooter Moon[[s]]",
@@ -2158,7 +2203,7 @@
         "l"
       ],
       "orden": 84,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "{{X}} Metro Multi-Moon[[s]]",
@@ -2183,7 +2228,7 @@
         "l"
       ],
       "orden": 85,
-      "progressive_ranges": true
+      "weighting": 92
     },
     {
       "goal": "{{X}} Metro Night Moons",
@@ -2208,7 +2253,9 @@
         "m"
       ],
       "orden": 86,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 70,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Metro Outfit Door Moons",
@@ -2231,7 +2278,7 @@
         "l"
       ],
       "orden": 87,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "{{X}} Metro RC Car Moons",
@@ -2254,7 +2301,7 @@
         "l"
       ],
       "orden": 88,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "{{X}} Metro Regional Coins",
@@ -2280,8 +2327,9 @@
         "l"
       ],
       "orden": 89,
-      "weighting": 90,
-      "individual_limit": 2
+      "weighting": 82,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Metro Story Moons",
@@ -2307,7 +2355,8 @@
         "l"
       ],
       "orden": 90,
-      "weighting": 90
+      "weighting": 82,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Metro Sub-Area Moons",
@@ -2334,7 +2383,8 @@
         "l"
       ],
       "orden": 91,
-      "weighting": 90
+      "weighting": 82,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Metro Taxi Moons",
@@ -2357,7 +2407,7 @@
         "l"
       ],
       "orden": 92,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "{{X}} Metro Trash Moon[[s]]",
@@ -2382,8 +2432,9 @@
         "l"
       ],
       "orden": 93,
-      "weighting": 90,
-      "individual_limit": 2
+      "weighting": 82,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Mini Rocket Moons",
@@ -2409,7 +2460,8 @@
       ],
       "progressive_ranges": true,
       "orden": 94,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Minigame Moons",
@@ -2437,7 +2489,7 @@
       ],
       "progressive_ranges": true,
       "orden": 95,
-      "weighting": 55,
+      "weighting": 40,
       "individual_limit": 2
     },
     {
@@ -2462,7 +2514,7 @@
         "n"
       ],
       "orden": 96,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "{{X}} Moon Cave Moons",
@@ -2488,7 +2540,8 @@
         "n"
       ],
       "orden": 97,
-      "weighting": 60
+      "weighting": 50,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Moon Checkpoints",
@@ -2512,7 +2565,7 @@
         "n"
       ],
       "orden": 98,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "{{X}} Moon Moons",
@@ -2538,8 +2591,9 @@
         "n"
       ],
       "orden": 99,
-      "weighting": 60,
-      "individual_limit": 2
+      "weighting": 50,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Moon Regional Coins",
@@ -2565,8 +2619,9 @@
         "n"
       ],
       "orden": 100,
-      "weighting": 60,
-      "individual_limit": 2
+      "weighting": 50,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Moon Rocks",
@@ -2595,7 +2650,7 @@
       ],
       "progressive_ranges": true,
       "orden": 101,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Moon Shard Moons",
@@ -2624,7 +2679,7 @@
       ],
       "orden": 102,
       "progressive_ranges": true,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Music Note Moons",
@@ -2653,7 +2708,7 @@
       ],
       "progressive_ranges": true,
       "orden": 103,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Nature Moons",
@@ -2682,7 +2737,7 @@
       ],
       "progressive_ranges": true,
       "orden": 104,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} NPC Moons",
@@ -2708,7 +2763,7 @@
       ],
       "progressive_ranges": true,
       "orden": 105,
-      "weighting": 85,
+      "weighting": 65,
       "individual_limit": 2
     },
     {
@@ -2738,7 +2793,7 @@
       ],
       "progressive_ranges": true,
       "orden": 106,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Paragoomba Moons",
@@ -2760,8 +2815,8 @@
         "e",
         "m"
       ],
-      "progressive_ranges": true,
-      "orden": 107
+      "orden": 107,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Pixel Cat Marios/Peaches",
@@ -2791,7 +2846,7 @@
       ],
       "progressive_ranges": true,
       "orden": 108,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Pixel Luigis",
@@ -2820,7 +2875,7 @@
       ],
       "progressive_ranges": true,
       "orden": 109,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Pokio Hole Moons",
@@ -2844,7 +2899,7 @@
         "n"
       ],
       "orden": 110,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "{{X}} Poochy Moon[[s]]",
@@ -2870,7 +2925,7 @@
       ],
       "progressive_ranges": true,
       "orden": 111,
-      "weighting": 95,
+      "weighting": 90,
       "individual_limit": 2
     },
     {
@@ -2893,9 +2948,8 @@
         "m",
         "n"
       ],
-      "progressive_ranges": true,
       "orden": 112,
-      "weighting": 60
+      "weighting": 45
     },
     {
       "goal": "{{X}} Rabbit Chase Moon[[s]]",
@@ -2922,7 +2976,7 @@
       ],
       "progressive_ranges": true,
       "orden": 113,
-      "weighting": 85
+      "weighting": 73
     },
     {
       "goal": "{{X}} Rocket Flower Moons",
@@ -2948,7 +3002,7 @@
         "n"
       ],
       "orden": 114,
-      "weighting": 95,
+      "weighting": 83,
       "progressive_ranges": true,
       "individual_limit": 2
     },
@@ -2971,7 +3025,7 @@
         "n"
       ],
       "orden": 115,
-      "weighting": 40
+      "weighting": 45
     },
     {
       "goal": "{{X}} Ruined Moons",
@@ -2994,8 +3048,9 @@
         "n"
       ],
       "orden": 116,
-      "weighting": 60,
-      "individual_limit": 2
+      "weighting": 65,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Sand Bird Moons",
@@ -3019,13 +3074,11 @@
         "e",
         "m"
       ],
-      "orden": 117,
-      "progressive_ranges": true
+      "orden": 117
     },
     {
       "goal": "{{X}} Sand Checkpoints",
       "range": [
-        2,
         4,
         6,
         8
@@ -3046,7 +3099,8 @@
       "progression": [
         "e"
       ],
-      "orden": 118
+      "orden": 118,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Sand Ground Pound Moons",
@@ -3181,7 +3235,8 @@
       "progression": [
         "e"
       ],
-      "orden": 123
+      "orden": 123,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Sand Moe-Eye Moons",
@@ -3230,7 +3285,8 @@
         "e"
       ],
       "orden": 125,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Sand Multi-Moon[[s]]",
@@ -3254,8 +3310,7 @@
         "e",
         "m"
       ],
-      "orden": 126,
-      "progressive_ranges": true
+      "orden": 126
     },
     {
       "goal": "{{X}} Sand Oasis Moons",
@@ -3279,8 +3334,7 @@
         "e",
         "m"
       ],
-      "orden": 127,
-      "progressive_ranges": true
+      "orden": 127
     },
     {
       "goal": "{{X}} Sand Pyramid Moons",
@@ -3334,7 +3388,8 @@
       ],
       "orden": 129,
       "individual_limit": 2,
-      "weighting": 90
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Sand Ruins Moons",
@@ -3367,10 +3422,10 @@
     {
       "goal": "{{X}} Sand Ruins Regional Coins",
       "range": [
-        4,
-        8,
+        6,
+        9,
         12,
-        16
+        15
       ],
       "individual_limit": 2,
       "board_categories": [
@@ -3388,7 +3443,8 @@
       "progression": [
         "e"
       ],
-      "orden": 131
+      "orden": 131,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Sand Story Moons",
@@ -3415,9 +3471,9 @@
     {
       "goal": "{{X}} Sand Sub-Area Moons",
       "range": [
+        2,
         4,
-        6,
-        8
+        6
       ],
       "individual_limit": 2,
       "board_categories": [
@@ -3433,8 +3489,7 @@
         "smo/subareamoonsand.webp"
       ],
       "progression": [
-        "e",
-        "m"
+        "e"
       ],
       "orden": 133,
       "progressive_ranges": true
@@ -3471,8 +3526,7 @@
       "range": [
         8,
         16,
-        24,
-        29
+        24
       ],
       "individual_limit": 2,
       "board_categories": [
@@ -3517,7 +3571,9 @@
       "progression": [
         "l"
       ],
-      "orden": 136
+      "orden": 136,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Ground Pound Moons",
@@ -3542,7 +3598,9 @@
       "progression": [
         "l"
       ],
-      "orden": 137
+      "orden": 137,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Gushen Moons",
@@ -3567,7 +3625,9 @@
         "l"
       ],
       "orden": 138,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Komboo Moons",
@@ -3590,7 +3650,8 @@
       "progression": [
         "l"
       ],
-      "orden": 139
+      "orden": 139,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Seaside Maw-Ray Moon[[s]]",
@@ -3616,7 +3677,9 @@
         "l"
       ],
       "orden": 140,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Moons",
@@ -3642,7 +3705,9 @@
         "l"
       ],
       "orden": 141,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Regional Coins",
@@ -3669,7 +3734,8 @@
       ],
       "orden": 142,
       "individual_limit": 2,
-      "weighting": 80
+      "weighting": 70,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Story Moons",
@@ -3694,7 +3760,9 @@
       "progression": [
         "l"
       ],
-      "orden": 143
+      "orden": 143,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Sub-Area Moons",
@@ -3719,7 +3787,9 @@
       "progression": [
         "l"
       ],
-      "orden": 144
+      "orden": 144,
+      "weighting": 90,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Seaside Uproot Moons",
@@ -3741,7 +3811,8 @@
       "progression": [
         "l"
       ],
-      "orden": 145
+      "orden": 145,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Seed Moon (No Time Travel)",
@@ -3787,7 +3858,7 @@
       ],
       "progressive_ranges": true,
       "orden": 147,
-      "weighting": 75
+      "weighting": 65
     },
     {
       "goal": "{{X}} Sherm Moons",
@@ -3814,7 +3885,7 @@
       ],
       "progressive_ranges": true,
       "orden": 148,
-      "weighting": 90,
+      "weighting": 78,
       "individual_limit": 2
     },
     {
@@ -3841,7 +3912,8 @@
       ],
       "progressive_ranges": true,
       "orden": 149,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 43
     },
     {
       "goal": "{{X}} Shop Moons",
@@ -3870,7 +3942,7 @@
       ],
       "progressive_ranges": true,
       "orden": 150,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Slots Moon[[s]]",
@@ -3895,7 +3967,7 @@
       ],
       "progressive_ranges": true,
       "orden": 151,
-      "weighting": 75,
+      "weighting": 65,
       "individual_limit": 2
     },
     {
@@ -3918,7 +3990,8 @@
       "progression": [
         "l"
       ],
-      "orden": 152
+      "orden": 152,
+      "weighting": 95
     },
     {
       "goal": "{{X}} Snow Checkpoints",
@@ -3940,7 +4013,8 @@
       "progression": [
         "l"
       ],
-      "orden": 153
+      "orden": 153,
+      "weighting": 95
     },
     {
       "goal": "{{X}} Snow Goomba Moons",
@@ -3962,7 +4036,8 @@
       "progression": [
         "l"
       ],
-      "orden": 154
+      "orden": 154,
+      "weighting": 95
     },
     {
       "goal": "{{X}} Snow Moons",
@@ -3991,7 +4066,7 @@
       "orden": 155,
       "individual_limit": 2,
       "progressive_ranges": true,
-      "weighting": 95
+      "weighting": 90
     },
     {
       "goal": "{{X}} Snow Outfit Door Moons",
@@ -4013,7 +4088,8 @@
       "progression": [
         "l"
       ],
-      "orden": 156
+      "orden": 156,
+      "weighting": 95
     },
     {
       "goal": "{{X}} Snow Overworld Moons",
@@ -4038,8 +4114,9 @@
         "n"
       ],
       "orden": 157,
-      "weighting": 40,
-      "individual_limit": 2
+      "weighting": 45,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Snow Overworld Regional Coins",
@@ -4065,7 +4142,8 @@
         "n"
       ],
       "orden": 158,
-      "weighting": 40
+      "weighting": 45,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Snow Regional Coins",
@@ -4093,7 +4171,7 @@
       ],
       "orden": 159,
       "individual_limit": 2,
-      "weighting": 75,
+      "weighting": 70,
       "progressive_ranges": true
     },
     {
@@ -4119,7 +4197,9 @@
         "l"
       ],
       "orden": 160,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 95,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Snow Shiveria Regional Coins",
@@ -4144,7 +4224,9 @@
       "progression": [
         "l"
       ],
-      "orden": 161
+      "orden": 161,
+      "weighting": 95,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Snow Shiverian Racer Moon[[s]]",
@@ -4169,8 +4251,7 @@
         "n"
       ],
       "orden": 162,
-      "progressive_ranges": true,
-      "weighting": 95
+      "weighting": 90
     },
     {
       "goal": "{{X}} Snow Story Moons",
@@ -4195,7 +4276,9 @@
         "l"
       ],
       "orden": 163,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 95,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Snow Sub-Area Moons",
@@ -4223,7 +4306,7 @@
       ],
       "orden": 164,
       "progressive_ranges": true,
-      "weighting": 75
+      "weighting": 70
     },
     {
       "goal": "{{X}} Snow Ty-Foo Moons",
@@ -4248,8 +4331,7 @@
         "n"
       ],
       "orden": 165,
-      "progressive_ranges": true,
-      "weighting": 95
+      "weighting": 90
     },
     {
       "goal": "{{X}} Souvenirs",
@@ -4289,7 +4371,7 @@
       ],
       "progressive_ranges": true,
       "orden": 166,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Spark Pylon Moons",
@@ -4311,8 +4393,8 @@
         "e",
         "l"
       ],
-      "progressive_ranges": true,
-      "orden": 167
+      "orden": 167,
+      "weighting": 43
     },
     {
       "goal": "{{X}} Special Seed Moon[[s]]",
@@ -4337,7 +4419,8 @@
         "l"
       ],
       "progressive_ranges": true,
-      "orden": 168
+      "orden": 168,
+      "weighting": 88
     },
     {
       "goal": "{{X}} Sphynx Moons",
@@ -4359,9 +4442,8 @@
         "e",
         "l"
       ],
-      "progressive_ranges": true,
       "orden": 169,
-      "weighting": 75
+      "weighting": 65
     },
     {
       "goal": "{{X}} Stickers",
@@ -4401,15 +4483,15 @@
       ],
       "progressive_ranges": true,
       "orden": 170,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Sub-Area Moons",
       "range": [
-        18,
+        10,
+        16,
         22,
-        26,
-        30
+        28
       ],
       "individual_limit": 2,
       "board_categories": [
@@ -4430,7 +4512,7 @@
       ],
       "progressive_ranges": true,
       "orden": 171,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Sub-Area Regional Coins",
@@ -4469,7 +4551,7 @@
       ],
       "progressive_ranges": true,
       "orden": 172,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Swinging Pole Moon[[s]]",
@@ -4491,9 +4573,8 @@
         "m",
         "l"
       ],
-      "progressive_ranges": true,
       "orden": 173,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "{{X}} Switch Moon[[s]]",
@@ -4519,7 +4600,8 @@
       ],
       "progressive_ranges": true,
       "orden": 174,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "weighting": 90
     },
     {
       "goal": "{{X}} T-Rex Moons",
@@ -4544,16 +4626,16 @@
       ],
       "progressive_ranges": true,
       "orden": 175,
-      "weighting": 75,
+      "weighting": 53,
       "individual_limit": 2
     },
     {
       "goal": "{{X}} Talkatoos",
       "range": [
-        4,
-        6,
-        8,
-        10
+        3,
+        5,
+        7,
+        9
       ],
       "individual_limit": 2,
       "board_categories": [
@@ -4574,7 +4656,7 @@
       ],
       "progressive_ranges": true,
       "orden": 176,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Timer Challenge Moons",
@@ -4603,7 +4685,7 @@
       ],
       "progressive_ranges": true,
       "orden": 177,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Total Checkpoints",
@@ -4631,7 +4713,7 @@
       ],
       "progressive_ranges": true,
       "orden": 178,
-      "weighting": 55,
+      "weighting": 40,
       "individual_limit": 2
     },
     {
@@ -4661,7 +4743,7 @@
       ],
       "progressive_ranges": true,
       "orden": 179,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Total Multi-Moons",
@@ -4690,7 +4772,7 @@
       ],
       "progressive_ranges": true,
       "orden": 180,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Total Regional Coins",
@@ -4718,7 +4800,7 @@
       ],
       "progressive_ranges": true,
       "orden": 181,
-      "weighting": 55,
+      "weighting": 40,
       "individual_limit": 2
     },
     {
@@ -4748,7 +4830,7 @@
       ],
       "progressive_ranges": true,
       "orden": 182,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Tourist Moon[[s]]",
@@ -4774,7 +4856,7 @@
       ],
       "progressive_ranges": true,
       "orden": 183,
-      "weighting": 95,
+      "weighting": 90,
       "individual_limit": 2
     },
     {
@@ -4796,7 +4878,8 @@
       "progression": [
         "l"
       ],
-      "orden": 184
+      "orden": 184,
+      "weighting": 90
     },
     {
       "goal": "{{X}} Treasure Chest Moons",
@@ -4825,7 +4908,7 @@
       ],
       "progressive_ranges": true,
       "orden": 185,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Unique Captures",
@@ -4854,7 +4937,7 @@
       ],
       "progressive_ranges": true,
       "orden": 186,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Unique Life Up Hearts",
@@ -4883,7 +4966,7 @@
       ],
       "progressive_ranges": true,
       "orden": 187,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "{{X}} Warp-Painting Moons",
@@ -4910,7 +4993,7 @@
       ],
       "progressive_ranges": true,
       "orden": 188,
-      "weighting": 75
+      "weighting": 53
     },
     {
       "goal": "{{X}} Wedding Moons",
@@ -4931,7 +5014,7 @@
         "m"
       ],
       "orden": 189,
-      "weighting": 80
+      "weighting": 68
     },
     {
       "goal": "{{X}} Wooded Checkpoints",
@@ -4955,12 +5038,11 @@
         "smo/checkpointwooded.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
       "orden": 190,
-      "progressive_ranges": true,
-      "weighting": 70
+      "weighting": 88,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Wooded Flower Road Moons",
@@ -4983,7 +5065,7 @@
         "m"
       ],
       "orden": 191,
-      "weighting": 90
+      "weighting": 78
     },
     {
       "goal": "{{X}} Wooded Ground Pound Moons",
@@ -5006,9 +5088,11 @@
         "smo/moongroundpoundwooded.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 192
+      "orden": 192,
+      "weighting": 88,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Wooded Moons",
@@ -5031,13 +5115,12 @@
         "smo/moonwooded.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
       "orden": 193,
       "individual_limit": 2,
-      "progressive_ranges": true,
-      "weighting": 70
+      "weighting": 88,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Wooded Multi-Moon[[s]]",
@@ -5058,12 +5141,10 @@
         "smo/multiwooded.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
       "orden": 194,
-      "progressive_ranges": true,
-      "weighting": 70
+      "weighting": 88
     },
     {
       "goal": "{{X}} Wooded Nut Moons",
@@ -5086,13 +5167,12 @@
         "smo/moonnut.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
       "orden": 195,
-      "progressive_ranges": true,
-      "weighting": 70,
-      "individual_limit": 2
+      "weighting": 88,
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Wooded Pipe Moons",
@@ -5113,9 +5193,10 @@
         "smo/sticker17.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 196
+      "orden": 196,
+      "weighting": 88
     },
     {
       "goal": "{{X}} Wooded Regional Coins",
@@ -5138,11 +5219,10 @@
         "smo/purplewooded.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
       "orden": 197,
-      "weighting": 50,
+      "weighting": 68,
       "individual_limit": 2,
       "progressive_ranges": true
     },
@@ -5167,7 +5247,7 @@
         "m"
       ],
       "orden": 198,
-      "weighting": 90
+      "weighting": 78
     },
     {
       "goal": "{{X}} Wooded Sub-Area Moons",
@@ -5193,7 +5273,8 @@
         "m"
       ],
       "orden": 199,
-      "weighting": 90
+      "weighting": 78,
+      "progressive_ranges": true
     },
     {
       "goal": "{{X}} Wooden Crate Moon[[s]]",
@@ -5220,7 +5301,7 @@
       ],
       "progressive_ranges": true,
       "orden": 200,
-      "weighting": 75
+      "weighting": 65
     },
     {
       "goal": "Activate {{X}} Ground-Pound Switches",
@@ -5245,7 +5326,7 @@
       ],
       "progressive_ranges": true,
       "orden": 201,
-      "weighting": 75,
+      "weighting": 65,
       "individual_limit": 2
     },
     {
@@ -5253,8 +5334,7 @@
       "range": [
         2,
         3,
-        4,
-        5
+        4
       ],
       "board_categories": [
         "storymoons"
@@ -5279,9 +5359,9 @@
     {
       "goal": "Activate {{X}} P-Switches",
       "range": [
-        1,
         2,
-        3
+        3,
+        4
       ],
       "board_categories": [
         "storymoons"
@@ -5294,12 +5374,12 @@
         "mkwo/p_switch.webp"
       ],
       "progression": [
-        "e",
+        "m",
         "l"
       ],
       "progressive_ranges": true,
       "orden": 203,
-      "weighting": 75,
+      "weighting": 70,
       "individual_limit": 2
     },
     {
@@ -5324,9 +5404,8 @@
         "l",
         "n"
       ],
-      "progressive_ranges": true,
       "orden": 204,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "All Multi-Moons in {{X}} Kingdoms",
@@ -5354,7 +5433,7 @@
       ],
       "progressive_ranges": true,
       "orden": 205,
-      "weighting": 55,
+      "weighting": 40,
       "individual_limit": 2
     },
     {
@@ -5379,7 +5458,7 @@
         "n"
       ],
       "orden": 206,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "All Regional Coins in {{X}} Small Kingdom[[s]]",
@@ -5403,9 +5482,8 @@
         "l",
         "n"
       ],
-      "progressive_ranges": true,
       "orden": 207,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "Bowser Statue Moon",
@@ -5425,7 +5503,7 @@
         "n"
       ],
       "orden": 208,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "Bowser's Captain Toad Moon",
@@ -5445,7 +5523,7 @@
         "n"
       ],
       "orden": 209,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "Bowser's Moon Rock",
@@ -5465,7 +5543,7 @@
         "n"
       ],
       "orden": 210,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "Bowser's Shop Moon",
@@ -5485,7 +5563,7 @@
         "n"
       ],
       "orden": 211,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "Bowser's Talkatoo",
@@ -5505,7 +5583,7 @@
         "n"
       ],
       "orden": 212,
-      "weighting": 60
+      "weighting": 58
     },
     {
       "goal": "Call Jaxi from {{X}} Stand[[s]]",
@@ -5531,7 +5609,8 @@
         "e"
       ],
       "orden": 213,
-      "individual_limit": 2
+      "individual_limit": 2,
+      "progressive_ranges": true
     },
     {
       "goal": "Cap Captain Toad Moon",
@@ -5550,7 +5629,8 @@
       "progression": [
         "e"
       ],
-      "orden": 214
+      "orden": 214,
+      "weighting": 90
     },
     {
       "goal": "Cap Moon Rock",
@@ -5588,7 +5668,8 @@
       "progression": [
         "e"
       ],
-      "orden": 216
+      "orden": 216,
+      "weighting": 90
     },
     {
       "goal": "Cap Talkatoo",
@@ -5607,7 +5688,8 @@
       "progression": [
         "e"
       ],
-      "orden": 217
+      "orden": 217,
+      "weighting": 90
     },
     {
       "goal": "Capture Big Chain Chomp",
@@ -5643,9 +5725,10 @@
         "smo/captureboulder.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 219
+      "orden": 219,
+      "weighting": 88
     },
     {
       "goal": "Capture Chargin' Chuck",
@@ -5665,7 +5748,7 @@
         "n"
       ],
       "orden": 220,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "Capture Poison Piranha Plant",
@@ -5682,9 +5765,10 @@
         "smo/capturepoisonpiranhaplant.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 221
+      "orden": 221,
+      "weighting": 88
     },
     {
       "goal": "Capture Snow Cheep Cheep",
@@ -5703,7 +5787,8 @@
       "progression": [
         "l"
       ],
-      "orden": 222
+      "orden": 222,
+      "weighting": 95
     },
     {
       "goal": "Capture {{X}} Binoculars",
@@ -5732,7 +5817,7 @@
       "progressive_ranges": true,
       "orden": 223,
       "individual_limit": 2,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "Cascade Captain Toad Moon",
@@ -5790,7 +5875,8 @@
       "progression": [
         "e"
       ],
-      "orden": 226
+      "orden": 226,
+      "weighting": 90
     },
     {
       "goal": "Cascade Talkatoo",
@@ -5849,7 +5935,7 @@
       "progression": [
         "n"
       ],
-      "weighting": 60,
+      "weighting": 50,
       "orden": 229
     },
     {
@@ -5867,9 +5953,10 @@
         "smo/sphynxquestions.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 230
+      "orden": 230,
+      "weighting": 88
     },
     {
       "goal": "Defeat Bowser in Cloud Kingdom",
@@ -5888,7 +5975,8 @@
       "progression": [
         "m"
       ],
-      "orden": 231
+      "orden": 231,
+      "weighting": 55
     },
     {
       "goal": "Defeat Madame Broode in Moon Kingdom",
@@ -5906,7 +5994,7 @@
         "n"
       ],
       "orden": 232,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "Defeat Ruined Dragon",
@@ -5924,7 +6012,7 @@
         "n"
       ],
       "orden": 233,
-      "weighting": 60
+      "weighting": 65
     },
     {
       "goal": "Lake Captain Toad Moon",
@@ -5941,9 +6029,10 @@
         "smo/toadlake.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 234
+      "orden": 234,
+      "weighting": 95
     },
     {
       "goal": "Lake Hint Art Moon",
@@ -5963,7 +6052,7 @@
         "m"
       ],
       "orden": 235,
-      "weighting": 80
+      "weighting": 75
     },
     {
       "goal": "Lake Moon Rock",
@@ -5980,9 +6069,10 @@
         "smo/moonrock.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 236
+      "orden": 236,
+      "weighting": 95
     },
     {
       "goal": "Lake Outfit Door Moon",
@@ -5999,9 +6089,10 @@
         "smo/moonoutfitlake.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 237
+      "orden": 237,
+      "weighting": 95
     },
     {
       "goal": "Lake Shop Moon",
@@ -6018,9 +6109,10 @@
         "smo/moonshop.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 238
+      "orden": 238,
+      "weighting": 95
     },
     {
       "goal": "Lake Talkatoo",
@@ -6037,9 +6129,10 @@
         "smo/moontalkatoo.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 239
+      "orden": 239,
+      "weighting": 95
     },
     {
       "goal": "Lake Warp-Painting Moon",
@@ -6056,11 +6149,11 @@
         "smo/moonpaintinglake.webp"
       ],
       "progression": [
-        "m",
-        "l"
+        "l",
+        "n"
       ],
       "orden": 240,
-      "weighting": 90
+      "weighting": 80
     },
     {
       "goal": "Look at {{X}} Hint-Arts",
@@ -6087,7 +6180,7 @@
       ],
       "progressive_ranges": true,
       "orden": 241,
-      "weighting": 85
+      "weighting": 73
     },
     {
       "goal": "Lost Captain Toad Moon",
@@ -6106,7 +6199,8 @@
       "progression": [
         "m"
       ],
-      "orden": 242
+      "orden": 242,
+      "weighting": 70
     },
     {
       "goal": "Lost Moon Rock",
@@ -6125,7 +6219,8 @@
       "progression": [
         "m"
       ],
-      "orden": 243
+      "orden": 243,
+      "weighting": 70
     },
     {
       "goal": "Lost Shop Moon",
@@ -6144,7 +6239,8 @@
       "progression": [
         "m"
       ],
-      "orden": 244
+      "orden": 244,
+      "weighting": 70
     },
     {
       "goal": "Lost Talkatoo",
@@ -6163,7 +6259,8 @@
       "progression": [
         "m"
       ],
-      "orden": 245
+      "orden": 245,
+      "weighting": 70
     },
     {
       "goal": "Luncheon Captain Toad Moon",
@@ -6183,7 +6280,7 @@
         "n"
       ],
       "orden": 246,
-      "weighting": 50
+      "weighting": 38
     },
     {
       "goal": "Luncheon Hint Art Moon",
@@ -6203,7 +6300,7 @@
         "n"
       ],
       "orden": 247,
-      "weighting": 50
+      "weighting": 38
     },
     {
       "goal": "Luncheon Moon Rock",
@@ -6222,7 +6319,8 @@
       "progression": [
         "l"
       ],
-      "orden": 248
+      "orden": 248,
+      "weighting": 78
     },
     {
       "goal": "Luncheon Shop Moon",
@@ -6241,7 +6339,8 @@
       "progression": [
         "l"
       ],
-      "orden": 249
+      "orden": 249,
+      "weighting": 78
     },
     {
       "goal": "Luncheon Talkatoo",
@@ -6260,7 +6359,8 @@
       "progression": [
         "l"
       ],
-      "orden": 250
+      "orden": 250,
+      "weighting": 78
     },
     {
       "goal": "Luncheon Warp-Painting Moon",
@@ -6277,10 +6377,10 @@
         "smo/moonpaintingluncheon.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
-      "orden": 251
+      "orden": 251,
+      "weighting": 78
     },
     {
       "goal": "Metro Captain Toad Moon",
@@ -6300,7 +6400,7 @@
         "l"
       ],
       "orden": 252,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "Metro City Hall Moon",
@@ -6319,7 +6419,8 @@
       "progression": [
         "m"
       ],
-      "orden": 253
+      "orden": 253,
+      "weighting": 92
     },
     {
       "goal": "Metro Festival Moon",
@@ -6339,7 +6440,7 @@
         "l"
       ],
       "orden": 254,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "Metro Hint Art Moon",
@@ -6359,7 +6460,7 @@
         "l"
       ],
       "orden": 255,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "Metro Moon Rock",
@@ -6378,7 +6479,8 @@
       "progression": [
         "m"
       ],
-      "orden": 256
+      "orden": 256,
+      "weighting": 92
     },
     {
       "goal": "Metro Shop Moon",
@@ -6397,7 +6499,8 @@
       "progression": [
         "m"
       ],
-      "orden": 257
+      "orden": 257,
+      "weighting": 92
     },
     {
       "goal": "Metro Talkatoo",
@@ -6416,7 +6519,8 @@
       "progression": [
         "l"
       ],
-      "orden": 258
+      "orden": 258,
+      "weighting": 92
     },
     {
       "goal": "Metro Warp-Painting Moon",
@@ -6436,7 +6540,7 @@
         "m"
       ],
       "orden": 259,
-      "weighting": 90
+      "weighting": 82
     },
     {
       "goal": "Moon Moon Rock",
@@ -6456,7 +6560,7 @@
         "n"
       ],
       "orden": 260,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "Moon Parabones Moon",
@@ -6476,7 +6580,7 @@
         "n"
       ],
       "orden": 261,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "Moon Talkatoo",
@@ -6496,7 +6600,7 @@
         "n"
       ],
       "orden": 262,
-      "weighting": 60
+      "weighting": 50
     },
     {
       "goal": "Mushroom Warp-Painting Moon",
@@ -6515,7 +6619,8 @@
       "progression": [
         "l"
       ],
-      "orden": 263
+      "orden": 263,
+      "weighting": 78
     },
     {
       "goal": "Purchase {{X}} Costume Sets",
@@ -6544,7 +6649,7 @@
       ],
       "progressive_ranges": true,
       "orden": 264,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "Purchase {{X}} Hats",
@@ -6573,7 +6678,7 @@
       ],
       "progressive_ranges": true,
       "orden": 265,
-      "weighting": 55
+      "weighting": 40
     },
     {
       "goal": "Ruined Moon Rock",
@@ -6591,7 +6696,7 @@
         "n"
       ],
       "orden": 266,
-      "weighting": 60
+      "weighting": 65
     },
     {
       "goal": "Sand Captain Toad Moon",
@@ -6723,7 +6828,6 @@
         "smo/moonpaintingsand.webp"
       ],
       "progression": [
-        "e",
         "m"
       ],
       "orden": 273
@@ -6743,13 +6847,10 @@
         "sm64/klepto_ssl.webp"
       ],
       "progression": [
-        "e",
-        "m",
-        "l",
-        "n"
+        "m"
       ],
       "orden": 274,
-      "weighting": 55
+      "weighting": 62
     },
     {
       "goal": "Seaside Captain Toad Moon",
@@ -6768,7 +6869,8 @@
       "progression": [
         "l"
       ],
-      "orden": 275
+      "orden": 275,
+      "weighting": 90
     },
     {
       "goal": "Seaside Hint Art Moon",
@@ -6787,7 +6889,8 @@
       "progression": [
         "l"
       ],
-      "orden": 276
+      "orden": 276,
+      "weighting": 90
     },
     {
       "goal": "Seaside Moon Rock",
@@ -6806,7 +6909,8 @@
       "progression": [
         "l"
       ],
-      "orden": 277
+      "orden": 277,
+      "weighting": 90
     },
     {
       "goal": "Seaside Multi-Moon",
@@ -6825,7 +6929,8 @@
       "progression": [
         "l"
       ],
-      "orden": 278
+      "orden": 278,
+      "weighting": 90
     },
     {
       "goal": "Seaside Outfit Door Moon",
@@ -6844,7 +6949,8 @@
       "progression": [
         "l"
       ],
-      "orden": 279
+      "orden": 279,
+      "weighting": 90
     },
     {
       "goal": "Seaside Shop Moon",
@@ -6863,7 +6969,8 @@
       "progression": [
         "l"
       ],
-      "orden": 280
+      "orden": 280,
+      "weighting": 90
     },
     {
       "goal": "Seaside Talkatoo",
@@ -6882,7 +6989,8 @@
       "progression": [
         "l"
       ],
-      "orden": 281
+      "orden": 281,
+      "weighting": 90
     },
     {
       "goal": "Snow Boxer Shorts Moon",
@@ -6902,7 +7010,7 @@
         "n"
       ],
       "orden": 282,
-      "weighting": 40
+      "weighting": 45
     },
     {
       "goal": "Snow Captain Toad Moon",
@@ -6921,7 +7029,8 @@
       "progression": [
         "l"
       ],
-      "orden": 283
+      "orden": 283,
+      "weighting": 95
     },
     {
       "goal": "Snow Hint Art Moon",
@@ -6940,7 +7049,8 @@
       "progression": [
         "l"
       ],
-      "orden": 284
+      "orden": 284,
+      "weighting": 95
     },
     {
       "goal": "Snow Moon Rock",
@@ -6959,7 +7069,8 @@
       "progression": [
         "l"
       ],
-      "orden": 285
+      "orden": 285,
+      "weighting": 95
     },
     {
       "goal": "Snow Multi-Moon",
@@ -6978,7 +7089,8 @@
       "progression": [
         "l"
       ],
-      "orden": 286
+      "orden": 286,
+      "weighting": 95
     },
     {
       "goal": "Snow Shop Moon",
@@ -6997,7 +7109,8 @@
       "progression": [
         "l"
       ],
-      "orden": 287
+      "orden": 287,
+      "weighting": 95
     },
     {
       "goal": "Snow Talkatoo",
@@ -7016,7 +7129,8 @@
       "progression": [
         "l"
       ],
-      "orden": 288
+      "orden": 288,
+      "weighting": 95
     },
     {
       "goal": "Wooded Captain Toad Moon",
@@ -7036,7 +7150,7 @@
         "m"
       ],
       "orden": 289,
-      "weighting": 80
+      "weighting": 68
     },
     {
       "goal": "Wooded Hint Art Moon",
@@ -7053,9 +7167,10 @@
         "smo/moonhintart.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 290
+      "orden": 290,
+      "weighting": 88
     },
     {
       "goal": "Wooded Moon Rock",
@@ -7072,9 +7187,10 @@
         "smo/moonrock.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 291
+      "orden": 291,
+      "weighting": 88
     },
     {
       "goal": "Wooded Outfit Door Moon",
@@ -7091,9 +7207,10 @@
         "smo/moonoutfitwooded.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 292
+      "orden": 292,
+      "weighting": 88
     },
     {
       "goal": "Wooded Shop Moon",
@@ -7110,9 +7227,10 @@
         "smo/moonshop.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 293
+      "orden": 293,
+      "weighting": 88
     },
     {
       "goal": "Wooded Talkatoo",
@@ -7129,9 +7247,10 @@
         "smo/moontalkatoo.webp"
       ],
       "progression": [
-        "e"
+        "m"
       ],
-      "orden": 294
+      "orden": 294,
+      "weighting": 88
     },
     {
       "goal": "Wooded Warp-Painting Moon",
@@ -7148,11 +7267,11 @@
         "smo/moonpaintingwooded.webp"
       ],
       "progression": [
-        "m",
-        "l"
+        "l",
+        "n"
       ],
       "orden": 295,
-      "weighting": 90
+      "weighting": 73
     }
   ],
   "limits": {

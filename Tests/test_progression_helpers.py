@@ -8,6 +8,7 @@ from apply_progression_accessibility import (
     FORK_LATE_KINGDOMS,
     FORK_MID_KINGDOMS,
     KINGDOM_BORDER_PROGRESSION,
+    _set_objective_range_fields,
     apply_objective,
     expand_zones_forward,
     goal_availability_rank,
@@ -23,7 +24,7 @@ from apply_progression_accessibility import (
 )
 from catalog_lib import STORY_ORDER, _CLOUD_KINGDOM
 
-# Combos mono-reino: Lost=m y Metro=l (sin puente m,l).
+# Combos mono-reino: Cap/Cascade=e; Sand=e,m; Lake/Wooded/Lost=m; Metro=l; …
 ALLOWED_BORDER_COMBOS = {
     ("e",),
     ("m",),
@@ -43,6 +44,28 @@ class UniqueHelpersTests(unittest.TestCase):
 
     def test_unique_progression_fallback(self) -> None:
         self.assertEqual(unique_progression(["x", "y"]), ["m"])
+
+
+class SetObjectiveRangeFieldsTests(unittest.TestCase):
+    def test_ambos_con_3_umbrales(self) -> None:
+        """range≥3 → progressive_ranges + individual_limit=2 (anti-gratis)."""
+        obj: dict[str, Any] = {}
+        _set_objective_range_fields(obj, ["e"], [1, 3, 5, 7])
+        self.assertTrue(obj.get("progressive_ranges"))
+        self.assertEqual(obj.get("individual_limit"), 2)
+
+    def test_sin_atributos_si_2_umbrales_aunque_varias_zonas(self) -> None:
+        """1 sola copia: progressive_ranges no aplica."""
+        obj: dict[str, Any] = {}
+        _set_objective_range_fields(obj, ["e", "l"], [2, 4])
+        self.assertNotIn("progressive_ranges", obj)
+        self.assertNotIn("individual_limit", obj)
+
+    def test_sin_atributos_si_2_umbrales_y_1_zona(self) -> None:
+        obj: dict[str, Any] = {}
+        _set_objective_range_fields(obj, ["e"], [2, 4])
+        self.assertNotIn("progressive_ranges", obj)
+        self.assertNotIn("individual_limit", obj)
 
 
 class KingdomZoneTests(unittest.TestCase):
@@ -82,8 +105,8 @@ class KingdomBorderProgressionTests(unittest.TestCase):
         for kingdom, prog in KINGDOM_BORDER_PROGRESSION.items():
             by_combo.setdefault(tuple(prog), []).append(kingdom)
         self.assertEqual(sorted(by_combo[("e",)]), ["cap", "cascade"])
-        self.assertEqual(sorted(by_combo[("e", "m")]), ["lake", "sand", "wooded"])
-        self.assertEqual(sorted(by_combo[("m",)]), ["lost"])
+        self.assertEqual(sorted(by_combo[("e", "m")]), ["sand"])
+        self.assertEqual(sorted(by_combo[("m",)]), ["lake", "lost", "wooded"])
         self.assertEqual(sorted(by_combo[("l",)]), ["metro"])
         self.assertEqual(
             sorted(by_combo[("l", "n")]),
@@ -92,10 +115,10 @@ class KingdomBorderProgressionTests(unittest.TestCase):
         self.assertEqual(sorted(by_combo[("n",)]), ["bowser", "moon", "ruined"])
 
     def test_no_lone_invalid_borders(self) -> None:
-        """Solo lost=m y metro=l como zona suelta; no otros m/l solos."""
+        """m suelto = lake/wooded/lost; l suelto = metro."""
         for kingdom, prog in KINGDOM_BORDER_PROGRESSION.items():
             with self.subTest(kingdom=kingdom):
-                if kingdom == "lost":
+                if kingdom in {"lake", "wooded", "lost"}:
                     self.assertEqual(prog, ["m"])
                 elif kingdom == "metro":
                     self.assertEqual(prog, ["l"])
@@ -174,29 +197,38 @@ class MonoKingdomProgressionTests(unittest.TestCase):
 
 
 class WeightingTests(unittest.TestCase):
-    def test_fork_mid_lake_wooded_lower_than_sand(self) -> None:
+    def test_mid_pace_lake_before_lost(self) -> None:
+        """Al abrir Mid, Lake/Wooded pesan más que Lost/Cloud (lockout)."""
         self.assertEqual(FORK_MID_KINGDOMS, frozenset({"lake", "wooded"}))
-        self.assertEqual(
-            weighting_for_progression(["e", "m"], kingdoms={"sand"}), 100
-        )
-        self.assertEqual(
-            weighting_for_progression(["e", "m"], kingdoms={"lake"}), 70
-        )
-        self.assertEqual(
-            weighting_for_progression(["e", "m"], kingdoms={"wooded"}), 70
-        )
+        sand = weighting_for_progression(["e", "m"], kingdoms={"sand"})
+        lake = weighting_for_progression(["m"], kingdoms={"lake"})
+        wooded = weighting_for_progression(["m"], kingdoms={"wooded"})
+        lost = weighting_for_progression(["m"], kingdoms={"lost"})
+        self.assertEqual(sand, 100)
+        self.assertGreater(lake, wooded)
+        self.assertGreater(wooded, lost)
+        self.assertGreaterEqual(lake, 90)
+        self.assertLessEqual(lost, 75)
 
-    def test_fork_late_luncheon_lower_than_snow(self) -> None:
+    def test_cloud_bowser_extra_penalty(self) -> None:
+        lost = weighting_for_progression(["m"], kingdoms={"lost"})
+        cloud = weighting_for_progression(
+            ["m"],
+            kingdoms={"lost"},
+            goal="Defeat Bowser in Cloud Kingdom",
+        )
+        self.assertLess(cloud, lost)
+        self.assertEqual(cloud, 55)  # 100 - 30 pace - 15 extra
+
+    def test_late_pace_snow_before_luncheon(self) -> None:
         self.assertEqual(FORK_LATE_KINGDOMS, frozenset({"luncheon", "mushroom"}))
-        self.assertEqual(
-            weighting_for_progression(["l", "n"], kingdoms={"snow"}), 95
-        )
-        self.assertEqual(
-            weighting_for_progression(["l", "n"], kingdoms={"seaside"}), 95
-        )
-        self.assertEqual(
-            weighting_for_progression(["l", "n"], kingdoms={"luncheon"}), 75
-        )
+        snow = weighting_for_progression(["l", "n"], kingdoms={"snow"})
+        seaside = weighting_for_progression(["l", "n"], kingdoms={"seaside"})
+        luncheon = weighting_for_progression(["l", "n"], kingdoms={"luncheon"})
+        self.assertGreater(snow, seaside)
+        self.assertGreater(seaside, luncheon)
+        self.assertGreaterEqual(snow, 85)
+        self.assertLessEqual(luncheon, 80)
 
     def test_availability_penalty_within_bridge(self) -> None:
         self.assertEqual(
@@ -217,19 +249,21 @@ class WeightingTests(unittest.TestCase):
             ),
             80,
         )
-        # Lake base sigue por debajo de Sand mid (fork Mid).
-        self.assertEqual(
-            weighting_for_progression(
-                ["e", "m"], kingdoms={"lake"}, availability_rank=0
-            ),
-            70,
-        )
+        # Sand base (100) por encima de Lake Mid; Sand mid aún ≥ Lost Mid.
         self.assertGreater(
+            weighting_for_progression(
+                ["e", "m"], kingdoms={"sand"}, availability_rank=0
+            ),
+            weighting_for_progression(
+                ["m"], kingdoms={"lake"}, availability_rank=0
+            ),
+        )
+        self.assertGreaterEqual(
             weighting_for_progression(
                 ["e", "m"], kingdoms={"sand"}, availability_rank=1
             ),
             weighting_for_progression(
-                ["e", "m"], kingdoms={"lake"}, availability_rank=0
+                ["m"], kingdoms={"lost"}, availability_rank=0
             ),
         )
 
@@ -238,16 +272,19 @@ class WeightingTests(unittest.TestCase):
             weighting_for_progression(
                 ["e", "m", "l", "n"], availability_rank=2
             ),
-            55,
+            40,
         )
 
     def test_bridge_weights(self) -> None:
         self.assertEqual(weighting_for_progression(["m", "l"]), 100)
         self.assertEqual(weighting_for_progression(["l", "n"]), 95)
-        self.assertEqual(weighting_for_progression(["n"]), 60)
+        self.assertEqual(weighting_for_progression(["n"]), 70)
         self.assertEqual(
-            weighting_for_progression(["e", "m", "l", "n"]), 55
+            weighting_for_progression(["e", "m", "l", "n"]), 40
         )
+        self.assertEqual(weighting_for_progression(["e", "l"]), 65)
+        self.assertEqual(weighting_for_progression(["e", "n"]), 55)
+        self.assertEqual(weighting_for_progression(["m", "n"]), 70)
 
     def test_revisit_maps_to_next_kingdom(self) -> None:
         cap = {"kingdom": "cap", "moon": 1, "availability": "revisit"}
@@ -270,7 +307,67 @@ class WeightingTests(unittest.TestCase):
             ["l"],
         )
         self.assertEqual(
-            weighting_for_progression(["l"], kingdoms={"metro"}), 100
+            weighting_for_progression(["l"], kingdoms={"metro"}), 92
+        )
+
+    def test_sand_multi_moon_thresholds_ignore_odyssey_units(self) -> None:
+        """2 Multi-Moons = 2 objetivos; mid_story no cae en Early por ×3."""
+        from apply_progression_accessibility import (
+            limiting_availability_for_threshold,
+            mono_kingdom_progression,
+            progression_letter_for_threshold,
+        )
+
+        moons = [
+            {
+                "kingdom": "sand",
+                "moon": 3,
+                "availability": "base",
+                "odyssey_units": 3,
+            },
+            {
+                "kingdom": "sand",
+                "moon": 4,
+                "availability": "mid_story",
+                "odyssey_units": 3,
+            },
+        ]
+        goal = "{{X}} Sand Multi-Moon[[s]]"
+        self.assertEqual(
+            limiting_availability_for_threshold(
+                moons, 1, "sand", goal=goal
+            ),
+            "base",
+        )
+        self.assertEqual(
+            limiting_availability_for_threshold(
+                moons, 2, "sand", goal=goal
+            ),
+            "mid_story",
+        )
+        self.assertEqual(
+            progression_letter_for_threshold(
+                "sand", moons, 2, goal=goal
+            ),
+            "m",
+        )
+        self.assertEqual(
+            mono_kingdom_progression(
+                "sand", goal=goal, ranges=[1, 2], moons=moons
+            ),
+            ["e", "m"],
+        )
+
+    def test_revisit_uses_second_bridge_zone(self) -> None:
+        from apply_progression_accessibility import (
+            progression_from_kingdom_availability,
+        )
+
+        self.assertEqual(
+            progression_from_kingdom_availability("sand", "revisit"), "m"
+        )
+        self.assertEqual(
+            progression_from_kingdom_availability("cap", "revisit"), "e"
         )
 
     def test_goal_availability_rank_min_range(self) -> None:
@@ -333,7 +430,9 @@ class ProgressionOverrideFixedGoalsTests(unittest.TestCase):
             "Cascade Warp-Painting Moon": ["l", "n"],
             "Lake Hint Art Moon": ["m"],
             "Defeat Bowser in Cloud Kingdom": ["m"],
-            "Correct Wooded Sphynx Question": ["e"],
+            "Correct Wooded Sphynx Question": ["m"],
+            # Sand WP / Lake base: primera llave Mid, no Early.
+            "{{X}} Key Moon[[s]]": ["m", "l", "n"],
         }
         for goal, expected in cases.items():
             with self.subTest(goal=goal):

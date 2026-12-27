@@ -13,6 +13,8 @@ Campos por goal:
 - early/mid/late/endgame: copia índice (puede repetir goals de reino/blank).
 - Multi-reino con max(range) < tamaño del pool → kingdom blank
   (el umbral no fija el reino; overrides curados siguen aplicando).
+  Globales con libertad de elección: fallback, no varios reinos a la vez.
+  Un solo reino + blanks OK si un umbral es inequívoco (p. ej. Minigame 2→sand).
 - Multi-reino con max(range) == pool → el último umbral se sella al reino
   del último item si seguía blank (p. ej. Special Seed 3 → seaside).
 - Warp-Painting con varias entradas → blank_reino + progression de entrada
@@ -235,33 +237,45 @@ def kingdom_run_boundaries(items: list[dict]) -> set[int]:
 
 
 # Excepciones curadas: template → {range_value: kingdom}.
-# Solo asignaciones completas (todos los umbrales con reino). Si falta alguno,
-# homogenize_kingdoms deja la goal entera en blank.
+# Umbrales omitidos quedan blank (pares rango+progresión independientes).
+# Varios reinos distintos + algún blank → homogenize deja toda la goal en blank
+# (globales con libertad de elección → fallback, no reinos mezclados).
+# Un solo reino + blanks OK (p. ej. Minigame 2→sand; 4/6/8 blank).
 # Cheep Cheep: lake + seaside + seaside (pool 2+5); Combined m,l → m / m,l / l.
-# Critter: cascade + sand + lost.
+# Critter: sand Chincho + lost Fuzzy (cascade Burrbo → T-Rex; lost#6 no cuenta).
 # Destructible: sand/wooded/lost (Bowser fuera del range).
 # Dorrie: lake + seaside + seaside (familia fauna con kingdom).
-# Ground Pound (global): blank_reino — pool 41, range max 28 (< pool).
+# Ground Pound (global): blank_reino — pool 41, lim max 28 (< pool).
 # Lurker/Rumble: sand + sand + seaside + seaside.
 # Shiny Rock: cascade + wooded + wooded + moon.
 # Tourist: orden de visita (no historia) metro → cascade → luncheon → moon.
-# Levers: sand + sand + wooded + metro (umbrales 2/3/4/5; cap queda en 1).
+# Levers: Cap gratis + luncheon lejos → range [2,3,4].
+# Ruta típica: sand 8-bit → wooded → metro día (umbrales 2/3/4).
+# P-Switches: lista en historia (Sand→Lake→Metro); 2 Lake base ≈ gratis
+# → Combined range [2,3,4]. Umbrales por ruta: Lake×2 → Sand WP → Metro WP.
 # Spark Pylon: cap + metro (Bowser fuera del range; no hace falta la 5ª).
 # Seed Moon NTT: siempre sand (pool multi tiene metro/seaside; no hace falta).
 # Metro Checkpoints: 5 night (base→lost) cubren 3/5; 7/9 necesitan día → metro.
 KINGDOM_OVERRIDES: dict[str, dict[int, str]] = {
     "{{X}} Cheep Cheep Moons": {2: "lake", 4: "seaside", 6: "seaside"},
-    "{{X}} Critter Moon[[s]]": {1: "cascade", 2: "sand", 3: "lost"},
+    "{{X}} Critter Moon[[s]]": {1: "sand", 2: "lost"},
     "{{X}} Destructible Block Moon[[s]]": {1: "sand", 3: "wooded", 5: "lost"},
     "{{X}} Dorrie Moon[[s]]": {1: "lake", 2: "seaside", 3: "seaside"},
-# Lurker/Rumble: sand#52 base + sand#23 wp + seaside×2.
+    # Lurker/Rumble: sand#52 base + sand#23 wp + seaside×2.
     "{{X}} Lurker/Rumble Moon[[s]]": {1: "sand", 2: "sand", 3: "seaside", 4: "seaside"},
     "{{X}} Metro Checkpoints": {3: "lost", 5: "lost", 7: "metro", 9: "metro"},
+    # Early: solo sand (Slots + Trace-Walking); umbrales altos = elección libre.
+    "{{X}} Minigame Moons": {2: "sand"},
+    # Early: solo cactus sand (#36+#40); wooded/lost/… ya son mid+.
+    "{{X}} Flora Moons": {2: "sand"},
     "{{X}} Seed Moon (No Time Travel)": {1: "sand"},
     "{{X}} Shiny Rock Moon[[s]]": {1: "cascade", 2: "wooded", 3: "wooded", 4: "moon"},
     "{{X}} Spark Pylon Moons": {2: "cap", 4: "metro"},
     "{{X}} Tourist Moon[[s]]": {1: "metro", 2: "cascade", 3: "luncheon", 4: "moon"},
-    "Activate {{X}} Levers": {2: "sand", 3: "sand", 4: "wooded", 5: "metro"},
+    "Activate {{X}} Levers": {2: "sand", 3: "wooded", 4: "metro"},
+    # Ruta ≠ orden lista (Sand WP primero en historia, Lake más rápida).
+    # 2 Lake ≈ gratis → range 2–4; umbrales: Lake×2 → Sand WP → Metro WP.
+    "Activate {{X}} P-Switches": {2: "lake", 3: "sand", 4: "metro"},
 }
 
 # Solo overrides curados (ignora auto multi-reino del pool).
@@ -274,17 +288,25 @@ CURATED_ONLY_TEMPLATES = frozenset(KINGDOM_OVERRIDES)
 # Special Seed / Rocket Flower (umbrales sin reino); Ledge Grab snow.
 # Tourist: solo l/n (nunca e/m del reino, p.ej. cascade); orden visita.
 PROGRESSION_OVERRIDES: dict[str, dict[int, str | list[str]]] = {
-    # Cap gratis; sand 8-bit/e; sand Moe-Eye wp→m; wooded base→e; metro→l.
-    "Activate {{X}} Levers": {2: "e", 3: "m", 4: "e", 5: "l"},
+    # Cap gratis + luncheon lejos; sand 8-bit/e; wooded/m; metro día/l.
+    "Activate {{X}} Levers": {2: "e", 3: "m", 4: "l"},
+    # Lake×2/m; Sand WP/m; Metro TC2/l. Range [2,3,4] (Lakes ≈ gratis).
+    "Activate {{X}} P-Switches": {2: "m", 3: "m", 4: "l"},
     # Lost gratis; metro/seaside Late (TC1 base→l, no Night); moon→n.
     "Activate {{X}} Ground-Pound Switches": {2: "l", 3: "l", 4: "n"},
     "{{X}} Glydon Moon[[s]]": {1: "m", 2: "l", 3: "n"},
+    # Cascade Burrbo → T-Rex; Critter = sueltas sand wp + lost base.
+    "{{X}} Critter Moon[[s]]": {1: "m", 2: "m"},
     "{{X}} Ledge Grab Moons": {3: "l"},
     "{{X}} Rocket Flower Moons": {2: "l", 4: "n", 6: "n"},
     # Ice Cave 4 → e; 8/11 necesitan templo → m.
     "{{X}} Sand Ice Regional Coins": {4: "e", 8: "m", 11: "m"},
     "{{X}} Special Seed Moon[[s]]": {1: "m", 2: "m", 3: "l"},
     "{{X}} Tourist Moon[[s]]": {1: "l", 2: "l", 3: "n", 4: "n"},
+    # Sand WP / Lake base → Mid; no Early. 3ª ≈ Metro Late; 4ª Night.
+    "{{X}} Key Moon[[s]]": {1: "m", 2: "m", 3: "l", 4: "n"},
+    # 1 por reino; early = 3 (Cap+Cascade+Sand); pasos +2.
+    "{{X}} Talkatoos": {3: "e", 5: "m", 7: "l", 9: "n"},
 }
 
 # Fijas / 1-umbral: si hay varias zonas candidatas, usar la tardia.
@@ -295,9 +317,9 @@ DELAYED_GOAL_FRAGMENTS = (
 )
 
 # Multi-reino / bosses / tours 1-por-reino: forzar kingdom vacio.
-# Paraguas Flora/Fauna/Nature (agregados): sin kingdom; familias (Dorrie, …) si.
-# Special Seed: lake/wooded/seaside intercambiables en 1–2; umbral 3 (=pool)
-# se sella a seaside en seal_full_pool_last_kingdom.
+# Paraguas Fauna/Nature (agregados): sin kingdom; Flora early (2) → sand curado.
+# Familias (Dorrie, …) sí tienen kingdom. Special Seed: lake/wooded/seaside
+# intercambiables en 1–2; umbral 3 (=pool) se sella a seaside.
 # Warp-Painting fijas con varias entradas posibles → blank_reino + progression
 # de entrada (lista); Metro (Sand→Night) y Mushroom (Luncheon) sí tienen reino.
 FORCE_BLANK_TEMPLATES = frozenset(
@@ -325,7 +347,6 @@ FORCE_BLANK_TEMPLATES = frozenset(
         "All Regional Coins in {{X}} Large Kingdom",
         "All Regional Coins in {{X}} Small Kingdom[[s]]",
         "{{X}} Fauna Moons",
-        "{{X}} Flora Moons",
         "{{X}} Ground Pound Moons",
         "{{X}} Nature Moons",
         "{{X}} Special Seed Moon[[s]]",
@@ -394,14 +415,18 @@ def lock_blank_tail(kingdoms: list[str]) -> list[str]:
 
 
 def homogenize_kingdoms(kingdoms: list[str]) -> list[str]:
-    """Por goal: o todos con kingdom o todos blank (sin umbrales mixtos).
+    """Evita varios reinos distintos mezclados con blank en la misma goal.
+
+    - Un solo reino + blanks → OK (umbral claro; el resto fallback).
+    - Varios reinos todos rellenos → OK (Beanstalk, Fire Bro, curados).
+    - Varios reinos + algún blank → todo blank (global con elección libre).
 
     El sello full-pool (``seal_full_pool_last_kingdom``) puede dejar blank* +
     último reino después de esto.
     """
-    has_k = any(kingdoms)
+    nonzero = {k for k in kingdoms if k}
     has_blank = any(not k for k in kingdoms)
-    if has_k and has_blank:
+    if len(nonzero) > 1 and has_blank:
         return [""] * len(kingdoms)
     return kingdoms
 
@@ -620,6 +645,31 @@ def clamp_prog_to_kingdom_border(
     return prog
 
 
+def clamp_lockout_to_kingdom_border(
+    kingdom: str, lockout: str | list[str]
+) -> str | list[str]:
+    """Lockout no anterior al puente del reino (p. ej. Wooded ≠ Early).
+
+    El solape progressive_ranges puede meter ``e`` en umbrales Mid+; el
+    simulador usa lockout para elegibilidad → Wooded en step 1.
+    """
+    if not kingdom:
+        return lockout
+    border = list(KINGDOM_BORDER_PROGRESSION.get(kingdom) or [])
+    if not border:
+        return lockout
+    min_i = min(ZONE_ORDER.index(z) for z in border if z in ZONE_ORDER)
+    raw = lockout if isinstance(lockout, list) else ([lockout] if lockout else [])
+    zs = [
+        z
+        for z in raw
+        if isinstance(z, str) and z in ZONE_ORDER and ZONE_ORDER.index(z) >= min_i
+    ]
+    if not zs:
+        zs = list(border)
+    return compact_progression_value(zs)
+
+
 def pool_kingdoms(items: list[dict]) -> set[str]:
     return {str(m["kingdom"]) for m in items if m.get("kingdom")}
 
@@ -674,6 +724,7 @@ def refine_progression_from_availability(
         threshold,
         multi_kingdom=multi_kingdom,
         border=border,
+        goal=template or goal_text,
     )
 
 
@@ -887,6 +938,8 @@ def _append_individual_row(
     lo = lockout_prog
     if lockout_inverted_vs_progression(prog_v, lo):
         lo = prog_v
+    if kingdom_v:
+        lo = clamp_lockout_to_kingdom_border(kingdom_v, lo)
     rows.append(
         {
             "goal": goal_text,
@@ -1160,7 +1213,9 @@ def main() -> None:
             "Con reino, overlap en progression → lista. "
             "Sin reino → blank_reino (totales/globales y multi-zona). "
             "blank_reino no se duplica en grupos de reino. "
-            "Multi-reino con max(range) < pool → kingdom blank; "
+            "Multi-reino con max(range) < pool → kingdom blank "
+            "(globales con elección libre; override puede fijar un umbral "
+            "inequívoco, p. ej. Minigame 2→sand, y dejar el resto blank). "
             "max(range)==pool sella el último umbral blank al reino final. "
             "Warp-Painting entrada ambigua → blank_reino + progression lista."
         ),

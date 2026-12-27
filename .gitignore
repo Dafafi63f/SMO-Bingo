@@ -16,6 +16,7 @@ Thumbs.db
 Files/.regenerate_state.json
 Catalog/review_findings.json
 Catalog/zonas_revision.json
+Simulator/Data/
 .coverage
 coverage.xml
 htmlcov/

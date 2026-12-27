@@ -1976,18 +1976,15 @@ OBJECTIVE_MOON_GROUP_SPECS: dict[str, dict[str, Any]] = {
     "critter": {
         "goal": "{{X}} Critter Moon[[s]]",
         "moons": [
-            ("cascade", 12),  # Dinosaur Nest: Big Cleanup! (Burrbo)
-            ("sand", 49),     # Under the Mummy's Curse (Chincho)
-            ("lost", 5),      # Over the Fuzzies, Above the Swamp
-            ("lost", 6),      # Avoiding Fuzzies Inside the Wall
+            ("sand", 49),  # Under the Mummy's Curse (Chincho) — world_peace → Mid
+            ("lost", 5),   # Over the Fuzzies, Above the Swamp — base → Mid
         ],
-        "moon_tag": "critter",
+        "apply_moon_tag": False,
         "note": (
-            "Cajon lunas sueltas criatura/enemigo: Burrbo, Chincho, Fuzzy×2. "
-            "Tag concreta critter (n=4 ≥ umbral). "
-            "Stairface → stairface_ogre (#1+#14+#16). Sin Sheep (Sand Sheep Moon). "
-            "Sin cascade#13 Running Wild (no Burrbo). "
-            "n=4 → rango [1, 2, 3] (progression e/l)."
+            "Sueltas: Chincho (sand#49) + Fuzzy (lost#5). "
+            "cascade#12 Burrbo ya en T-Rex — fuera. lost#6 (8-bit) no cuenta. "
+            "n=2 → sin tag concreta critter (minoritaria). "
+            "rango [1, 2]; progression Mid."
         ),
     },
     "trapped_chest": {

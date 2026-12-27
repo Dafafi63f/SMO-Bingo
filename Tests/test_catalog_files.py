@@ -308,8 +308,8 @@ class CatalogFilesExistTests(unittest.TestCase):
             "captura": 44,
             "grupo": 130,
             "lista": 50,
-            "tag": 99,
-            "luna": 99,
+            "tag": 98,
+            "luna": 98,
             "zona": 95,
         }.items():
             self.assertEqual(n_palabras_by_uso[uso], want)
@@ -391,7 +391,7 @@ class CatalogFilesExistTests(unittest.TestCase):
             groups_by_id["bowser"]["n"]["lista"],
         )
         self.assertEqual(len(caps_data.get("captures") or []), 46)
-        self.assertEqual(len(tags_data.get("tags") or []), 99)
+        self.assertEqual(len(tags_data.get("tags") or []), 98)
         # goal/luna: sin conteo fijo de catálogo; varían con otros usos.
         self.assertNotIn("n_goals", data)
         self.assertNotIn("n_lunas", data)

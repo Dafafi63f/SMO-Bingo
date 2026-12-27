@@ -1,6 +1,6 @@
 {
   "_definition": "Inventario de tags de Power Moons in-scope. Fuente de tags permitidas para Catalog/lunas-objetivos.json. Campos: id, tag, rol, lunas, pct_lunas, n_goals, goals[] (Combined con >=1 luna de la tag en su pool), moons[{kingdom,moon,name,disponibilidad,goal}] (goal=true si cuenta para alguna de goals[]; false = solo tag), avisos (solo si aplican). Reglas incompatibles/multi/implica: catalog_lib.py. Concurrencia: consola al regenerar.",
-  "n_tags": 99,
+  "n_tags": 98,
   "tags": [
     {
       "id": 1,
@@ -446,21 +446,6 @@
     },
     {
       "id": 19,
-      "tag": "critter",
-      "rol": "context",
-      "lunas": 4,
-      "pct_lunas": 0.9,
-      "n_goals": 1,
-      "goals": ["{{X}} Critter Moon[[s]]"],
-      "moons": [
-        {"kingdom": "cascade", "moon": 12, "name": "Dinosaur Nest: Big Cleanup!", "disponibilidad": "world_peace", "goal": true},
-        {"kingdom": "sand", "moon": 49, "name": "Under the Mummy's Curse", "disponibilidad": "world_peace", "goal": true},
-        {"kingdom": "lost", "moon": 5, "name": "Over the Fuzzies, Above the Swamp", "disponibilidad": "base", "goal": true},
-        {"kingdom": "lost", "moon": 6, "name": "Avoiding Fuzzies Inside the Wall", "disponibilidad": "base", "goal": true}
-      ]
-    },
-    {
-      "id": 20,
       "tag": "deep_woods",
       "rol": "context",
       "lunas": 9,
@@ -480,7 +465,7 @@
       ]
     },
     {
-      "id": 21,
+      "id": 20,
       "tag": "dorrie",
       "rol": "context",
       "lunas": 3,
@@ -495,7 +480,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 22,
+      "id": 21,
       "tag": "fauna",
       "rol": "context",
       "lunas": 3,
@@ -513,7 +498,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 23,
+      "id": 22,
       "tag": "fire_piranha_plant",
       "rol": "context",
       "lunas": 3,
@@ -528,7 +513,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 24,
+      "id": 23,
       "tag": "flora",
       "rol": "context",
       "lunas": 4,
@@ -547,7 +532,7 @@
       ]
     },
     {
-      "id": 25,
+      "id": 24,
       "tag": "frog",
       "rol": "context",
       "lunas": 4,
@@ -562,7 +547,7 @@
       ]
     },
     {
-      "id": 26,
+      "id": 25,
       "tag": "girder",
       "rol": "context",
       "lunas": 4,
@@ -577,7 +562,7 @@
       ]
     },
     {
-      "id": 27,
+      "id": 26,
       "tag": "glydon",
       "rol": "context",
       "lunas": 3,
@@ -592,7 +577,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 28,
+      "id": 27,
       "tag": "goomba",
       "rol": "context",
       "lunas": 9,
@@ -615,7 +600,7 @@
       ]
     },
     {
-      "id": 29,
+      "id": 28,
       "tag": "ground_pound",
       "rol": "obtain",
       "lunas": 41,
@@ -673,7 +658,7 @@
       ]
     },
     {
-      "id": 30,
+      "id": 29,
       "tag": "gushen",
       "rol": "context",
       "lunas": 9,
@@ -693,7 +678,7 @@
       ]
     },
     {
-      "id": 31,
+      "id": 30,
       "tag": "hammer_bro",
       "rol": "context",
       "lunas": 4,
@@ -708,7 +693,7 @@
       ]
     },
     {
-      "id": 32,
+      "id": 31,
       "tag": "hidden_timer",
       "rol": "context",
       "lunas": 3,
@@ -723,7 +708,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 33,
+      "id": 32,
       "tag": "hint_art",
       "rol": "context",
       "lunas": 6,
@@ -748,7 +733,7 @@
       ]
     },
     {
-      "id": 34,
+      "id": 33,
       "tag": "ice",
       "rol": "context",
       "lunas": 4,
@@ -763,7 +748,7 @@
       ]
     },
     {
-      "id": 35,
+      "id": 34,
       "tag": "jaxi",
       "rol": "context",
       "lunas": 6,
@@ -780,7 +765,7 @@
       ]
     },
     {
-      "id": 36,
+      "id": 35,
       "tag": "jizo",
       "rol": "context",
       "lunas": 4,
@@ -795,7 +780,7 @@
       ]
     },
     {
-      "id": 37,
+      "id": 36,
       "tag": "key",
       "rol": "context",
       "lunas": 8,
@@ -814,7 +799,7 @@
       ]
     },
     {
-      "id": 38,
+      "id": 37,
       "tag": "komboo",
       "rol": "context",
       "lunas": 4,
@@ -829,7 +814,7 @@
       ]
     },
     {
-      "id": 39,
+      "id": 38,
       "tag": "lake",
       "rol": "kingdom",
       "lunas": 27,
@@ -876,7 +861,7 @@
       ]
     },
     {
-      "id": 40,
+      "id": 39,
       "tag": "lakitu_fishing",
       "rol": "context",
       "lunas": 5,
@@ -892,7 +877,7 @@
       ]
     },
     {
-      "id": 41,
+      "id": 40,
       "tag": "lantern",
       "rol": "context",
       "lunas": 3,
@@ -907,7 +892,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 42,
+      "id": 41,
       "tag": "lava_bubble",
       "rol": "context",
       "lunas": 8,
@@ -926,7 +911,7 @@
       ]
     },
     {
-      "id": 43,
+      "id": 42,
       "tag": "ledge_grab",
       "rol": "context",
       "lunas": 3,
@@ -941,7 +926,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 44,
+      "id": 43,
       "tag": "lost",
       "rol": "kingdom",
       "lunas": 21,
@@ -980,7 +965,7 @@
       ]
     },
     {
-      "id": 45,
+      "id": 44,
       "tag": "luncheon",
       "rol": "kingdom",
       "lunas": 50,
@@ -1060,7 +1045,7 @@
       ]
     },
     {
-      "id": 46,
+      "id": 45,
       "tag": "lurker_rumble",
       "rol": "context",
       "lunas": 4,
@@ -1075,7 +1060,7 @@
       ]
     },
     {
-      "id": 47,
+      "id": 46,
       "tag": "manhole",
       "rol": "context",
       "lunas": 4,
@@ -1090,7 +1075,7 @@
       ]
     },
     {
-      "id": 48,
+      "id": 47,
       "tag": "mario",
       "rol": "action",
       "lunas": 23,
@@ -1124,7 +1109,7 @@
       ]
     },
     {
-      "id": 49,
+      "id": 48,
       "tag": "maw_ray",
       "rol": "context",
       "lunas": 4,
@@ -1139,7 +1124,7 @@
       ]
     },
     {
-      "id": 50,
+      "id": 49,
       "tag": "metro",
       "rol": "kingdom",
       "lunas": 53,
@@ -1223,7 +1208,7 @@
       ]
     },
     {
-      "id": 51,
+      "id": 50,
       "tag": "mini_rocket",
       "rol": "context",
       "lunas": 8,
@@ -1242,7 +1227,7 @@
       ]
     },
     {
-      "id": 52,
+      "id": 51,
       "tag": "minigame",
       "rol": "context",
       "lunas": 12,
@@ -1271,7 +1256,7 @@
       ]
     },
     {
-      "id": 53,
+      "id": 52,
       "tag": "moe_eye",
       "rol": "context",
       "lunas": 4,
@@ -1286,7 +1271,7 @@
       ]
     },
     {
-      "id": 54,
+      "id": 53,
       "tag": "moon",
       "rol": "kingdom",
       "lunas": 15,
@@ -1318,7 +1303,7 @@
       ]
     },
     {
-      "id": 55,
+      "id": 54,
       "tag": "moon_shard",
       "rol": "obtain",
       "lunas": 16,
@@ -1345,7 +1330,7 @@
       ]
     },
     {
-      "id": 56,
+      "id": 55,
       "tag": "multi_moon",
       "rol": "story",
       "lunas": 14,
@@ -1378,7 +1363,7 @@
       ]
     },
     {
-      "id": 57,
+      "id": 56,
       "tag": "music_note",
       "rol": "obtain",
       "lunas": 13,
@@ -1402,7 +1387,7 @@
       ]
     },
     {
-      "id": 58,
+      "id": 57,
       "tag": "night",
       "rol": "context",
       "lunas": 6,
@@ -1425,7 +1410,7 @@
       ]
     },
     {
-      "id": 59,
+      "id": 58,
       "tag": "npc",
       "rol": "context",
       "lunas": 14,
@@ -1454,7 +1439,7 @@
       ]
     },
     {
-      "id": 60,
+      "id": 59,
       "tag": "nut",
       "rol": "context",
       "lunas": 12,
@@ -1477,7 +1462,7 @@
       ]
     },
     {
-      "id": 61,
+      "id": 60,
       "tag": "oasis",
       "rol": "context",
       "lunas": 6,
@@ -1494,7 +1479,7 @@
       ]
     },
     {
-      "id": 62,
+      "id": 61,
       "tag": "outfit_door",
       "rol": "context",
       "lunas": 12,
@@ -1527,7 +1512,7 @@
       ]
     },
     {
-      "id": 63,
+      "id": 62,
       "tag": "overworld",
       "rol": "context",
       "lunas": 15,
@@ -1553,7 +1538,7 @@
       ]
     },
     {
-      "id": 64,
+      "id": 63,
       "tag": "painting",
       "rol": "context",
       "lunas": 7,
@@ -1580,7 +1565,7 @@
       ]
     },
     {
-      "id": 65,
+      "id": 64,
       "tag": "paragoomba",
       "rol": "context",
       "lunas": 4,
@@ -1595,7 +1580,7 @@
       ]
     },
     {
-      "id": 66,
+      "id": 65,
       "tag": "pipe",
       "rol": "context",
       "lunas": 3,
@@ -1610,7 +1595,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 67,
+      "id": 66,
       "tag": "pokio",
       "rol": "context",
       "lunas": 8,
@@ -1632,7 +1617,7 @@
       ]
     },
     {
-      "id": 68,
+      "id": 67,
       "tag": "poochy",
       "rol": "context",
       "lunas": 4,
@@ -1647,7 +1632,7 @@
       ]
     },
     {
-      "id": 69,
+      "id": 68,
       "tag": "pyramid",
       "rol": "context",
       "lunas": 6,
@@ -1664,7 +1649,7 @@
       ]
     },
     {
-      "id": 70,
+      "id": 69,
       "tag": "rabbit",
       "rol": "context",
       "lunas": 7,
@@ -1682,7 +1667,7 @@
       ]
     },
     {
-      "id": 71,
+      "id": 70,
       "tag": "rocket_flower",
       "rol": "context",
       "lunas": 6,
@@ -1699,7 +1684,7 @@
       ]
     },
     {
-      "id": 72,
+      "id": 71,
       "tag": "ruined",
       "rol": "kingdom",
       "lunas": 4,
@@ -1714,7 +1699,7 @@
       ]
     },
     {
-      "id": 73,
+      "id": 72,
       "tag": "ruins",
       "rol": "context",
       "lunas": 10,
@@ -1735,7 +1720,7 @@
       ]
     },
     {
-      "id": 74,
+      "id": 73,
       "tag": "sand",
       "rol": "kingdom",
       "lunas": 62,
@@ -1827,7 +1812,7 @@
       ]
     },
     {
-      "id": 75,
+      "id": 74,
       "tag": "seaside",
       "rol": "kingdom",
       "lunas": 49,
@@ -1901,7 +1886,7 @@
       ]
     },
     {
-      "id": 76,
+      "id": 75,
       "tag": "seeds",
       "rol": "context",
       "lunas": 15,
@@ -1932,7 +1917,7 @@
       ]
     },
     {
-      "id": 77,
+      "id": 76,
       "tag": "sherm",
       "rol": "context",
       "lunas": 8,
@@ -1951,7 +1936,7 @@
       ]
     },
     {
-      "id": 78,
+      "id": 77,
       "tag": "shiny_rocks",
       "rol": "obtain",
       "lunas": 4,
@@ -1966,7 +1951,7 @@
       ]
     },
     {
-      "id": 79,
+      "id": 78,
       "tag": "shiveria",
       "rol": "context",
       "lunas": 18,
@@ -2005,7 +1990,7 @@
       ]
     },
     {
-      "id": 80,
+      "id": 79,
       "tag": "shop",
       "rol": "context",
       "lunas": 11,
@@ -2040,7 +2025,7 @@
       ]
     },
     {
-      "id": 81,
+      "id": 80,
       "tag": "snow",
       "rol": "kingdom",
       "lunas": 33,
@@ -2100,7 +2085,7 @@
       ]
     },
     {
-      "id": 82,
+      "id": 81,
       "tag": "spark_pylon",
       "rol": "context",
       "lunas": 5,
@@ -2116,7 +2101,7 @@
       ]
     },
     {
-      "id": 83,
+      "id": 82,
       "tag": "sphynx",
       "rol": "context",
       "lunas": 4,
@@ -2134,7 +2119,7 @@
       ]
     },
     {
-      "id": 84,
+      "id": 83,
       "tag": "stairface_ogre",
       "rol": "context",
       "lunas": 3,
@@ -2149,7 +2134,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 85,
+      "id": 84,
       "tag": "story_moon",
       "rol": "story",
       "lunas": 24,
@@ -2193,7 +2178,7 @@
       ]
     },
     {
-      "id": 86,
+      "id": 85,
       "tag": "sub_area",
       "rol": "context",
       "lunas": 62,
@@ -2302,7 +2287,7 @@
       ]
     },
     {
-      "id": 87,
+      "id": 86,
       "tag": "swinging_pole",
       "rol": "context",
       "lunas": 3,
@@ -2317,7 +2302,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 88,
+      "id": 87,
       "tag": "switch",
       "rol": "context",
       "lunas": 3,
@@ -2332,7 +2317,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 89,
+      "id": 88,
       "tag": "t_rex",
       "rol": "context",
       "lunas": 6,
@@ -2349,7 +2334,7 @@
       ]
     },
     {
-      "id": 90,
+      "id": 89,
       "tag": "timer_challenge",
       "rol": "obtain",
       "lunas": 23,
@@ -2383,7 +2368,7 @@
       ]
     },
     {
-      "id": 91,
+      "id": 90,
       "tag": "tostarena",
       "rol": "context",
       "lunas": 14,
@@ -2408,7 +2393,7 @@
       ]
     },
     {
-      "id": 92,
+      "id": 91,
       "tag": "trash",
       "rol": "context",
       "lunas": 4,
@@ -2423,7 +2408,7 @@
       ]
     },
     {
-      "id": 93,
+      "id": 92,
       "tag": "treasure_chest",
       "rol": "obtain",
       "lunas": 23,
@@ -2461,7 +2446,7 @@
       ]
     },
     {
-      "id": 94,
+      "id": 93,
       "tag": "tropical_wiggler",
       "rol": "context",
       "lunas": 6,
@@ -2478,7 +2463,7 @@
       ]
     },
     {
-      "id": 95,
+      "id": 94,
       "tag": "ty_foo",
       "rol": "context",
       "lunas": 3,
@@ -2493,7 +2478,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 96,
+      "id": 95,
       "tag": "uproot",
       "rol": "context",
       "lunas": 3,
@@ -2508,7 +2493,7 @@
       "avisos": ["rara_luna(<=3)"]
     },
     {
-      "id": 97,
+      "id": 96,
       "tag": "wooded",
       "rol": "kingdom",
       "lunas": 50,
@@ -2584,7 +2569,7 @@
       ]
     },
     {
-      "id": 98,
+      "id": 97,
       "tag": "wooden_crates",
       "rol": "context",
       "lunas": 4,
@@ -2599,7 +2584,7 @@
       ]
     },
     {
-      "id": 99,
+      "id": 98,
       "tag": "zipper",
       "rol": "context",
       "lunas": 3,

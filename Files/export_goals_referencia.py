@@ -1288,9 +1288,12 @@ _GOAL_RECORD_KEY_ORDER = (
     # Identidad
     "orden",
     "goal",
-    # Combined / Rush
+    # Combined / Rush (metadatos de balance en hub; no van al JSON lockout)
     "range",
     "progression",
+    "kingdom",
+    "disponibilidad",
+    "rush",
     "individual_limit",
     "progressive_ranges",
     # Tablero / presentación
@@ -1420,6 +1423,19 @@ def build_goal_record(
         record["moons"] = moon_detail
     if lista:
         record["lista"] = _sorted_lista_for_goal(goal, lista)
+
+    # Metadatos Rush (hub only): kingdom / disponibilidad / rush.
+    from rush_meta import compute_rush_fields
+
+    pool_items = moon_detail or lista or []
+    rush_fields = compute_rush_fields(
+        obj,
+        board_categories=board,
+        pool_items=pool_items,
+        kingdom_hint=kd,
+    )
+    record.update(rush_fields)
+
     return finalize_goal_record_order(record), moonish
 
 
@@ -1471,8 +1487,11 @@ def main() -> None:
         {
             "_definition": (
                 "Hub por goal Combined. Completo aquí: range/progression/weighting, "
-                "board/line_categories, icons, tooltip; tags[] solo si pool=moons "
-                "(intersección temática del pool / moon_tag del grupo). "
+                "kingdom/disponibilidad/rush (metadatos Rush de balance; no van al "
+                "JSON lockout), board/line_categories, icons, tooltip; tags[] solo "
+                "si pool=moons (intersección temática del pool / moon_tag del grupo). "
+                "rush = entero Z*1e7+K*1e5+D*1e4+B*100+T (textos→códigos; "
+                "varias goals pueden compartir el mismo rush). "
                 "moons[].tag=true si la luna lleva esas tags; false = en el pool "
                 "pero sin la tag (p. ej. apply_moon_tag=False o sub_area caída). "
                 "Pool: moons[] o lista[] (no ambos). "
@@ -1495,6 +1514,9 @@ def main() -> None:
                     "goal",
                     "range",
                     "progression",
+                    "kingdom",
+                    "disponibilidad",
+                    "rush",
                     "weighting",
                     "board_categories",
                     "line_categories",

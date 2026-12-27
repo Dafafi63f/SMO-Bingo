@@ -1,0 +1,4 @@
+# Dependencias del simulador Rush (pygame-ce, como el TFG / Escape Room).
+# Uso: pip install -r Simulator/requirements.txt
+
+pygame-ce==2.5.7

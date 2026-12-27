@@ -1,9 +1,11 @@
 """Ajusta progression/range del Combined para Rush/Ascend/Summit.
 
 Lockout schema: progression = zonas unicas e/m/l/n (sin repetidos).
-No se alinea a len(range); progressive_ranges escala los umbrales
-dentro de esas zonas solo si hay 2+ progression (si solo hay una zona,
-los valores de range son equiprobables).
+No se alinea a len(range). ``progressive_ranges`` solo con
+``individual_limit`` 2 (range ≥3): fuerza umbrales ascendentes si
+salen 2 copias (anti-gratis alto→bajo). Con 1 sola copia el flag no
+aplica (el umbral se elige al azar del range). Con 2+ progression y
+sin PR, el simulador reparte umbral↔zona por índice.
 
 Con lunas (grupo bingo mas especifico):
   Cada luna aporta la zona de su reino. Un solo reino → progression de frontera
@@ -23,6 +25,8 @@ Regla de producto (totales / moontype multi-reino):
   (Blocks / Hint-Arts / contador Warp-Painting → m,l,n). Si solo cubren
   2–3 zonas, progression = esas.
   Prefijo de reino / puente frontera → 1–2 zonas (no forzar emln).
+  Puente 2 zonas: base→1ª; mid_story/world_peace/revisit→2ª (kingdom+disponibilidad
+  del pool). Multi-Moon[[s]] cuenta 1/objetivo (no odyssey_units) al repartir umbrales.
   Overrides puntuales (Tourist, Minigame, Seeds, Warp-Painting, Lake Hint Art, …) ganan.
   Tras el pase principal: {{X}} Foo Regional Coins hereda progression de
   {{X}} Foo Moons / Moon[[s]] (salvo override; p. ej. Sand Jaxi/Ruins Regional=e).
@@ -128,7 +132,7 @@ RANGE_PRESERVE: dict[str, list[int]] = {
     "{{X}} Total Multi-Moons": [3, 6, 9, 12],
     "{{X}} Bullet Bill Moons": [2, 4],
     "{{X}} Cheep Cheep Moons": [2, 4, 6],
-    "{{X}} Critter Moon[[s]]": [1, 2, 3],
+    "{{X}} Critter Moon[[s]]": [1, 2],
     "{{X}} Dorrie Moon[[s]]": [1, 2, 3],
     "{{X}} Rabbit Chase Moon[[s]]": [1, 3, 5],
     "{{X}} Rocket Flower Moons": [2, 4, 6],
@@ -157,6 +161,12 @@ RANGE_PRESERVE: dict[str, list[int]] = {
     "{{X}} Snow Shiveria Moons": [4, 8, 12],
     "{{X}} Snow Overworld Moons": [4, 8, 12],
     "{{X}} Metro Night Moons": [2, 4, 6],  # 5 noche base + #51 pintura
+    # Talkatoos: 1/reino; early máx. Cap+Cascade+Sand → 3.
+    "{{X}} Talkatoos": [3, 5, 7, 9],
+    # Lista curada (Lake≈gratis en 2); no acumulado [1,2,3] por reinos.
+    "Activate {{X}} P-Switches": [2, 3, 4],
+    "Activate {{X}} Levers": [2, 3, 4],
+    "Activate {{X}} Ground-Pound Switches": [2, 3, 4],
 }
 
 PROGRESSION_OVERRIDES: dict[str, list[str]] = {
@@ -169,12 +179,14 @@ PROGRESSION_OVERRIDES: dict[str, list[str]] = {
     # Sin m/l sueltos: puente adyacente (e,m / m,l / l,n).
     # Metro WP: cuenta en Night → individuales lost/m (entrada Sand = Mid).
     "Metro Warp-Painting Moon": ["m"],
-    # Lake None→base (e) o Wooded Flower Thieves→mid (m); puente e,m.
-    "Sand Warp-Painting Moon": ["e", "m"],  # entra desde Lake/Wooded (1º fork)
-    "Luncheon Warp-Painting Moon": ["e", "m"],  # entra desde Lake/Wooded (2º)
+    # Entrada desde Lake/Wooded → Mid (no Early: al principio solo Cap/Cascade/Sand).
+    "Sand Warp-Painting Moon": ["m"],
+    "Luncheon Warp-Painting Moon": ["m"],
     "Cascade Warp-Painting Moon": ["l", "n"],  # entra desde Snow/Seaside
-    "Lake Warp-Painting Moon": ["m", "l"],  # entra desde Metro (m,l) o Snow/Seaside
-    "Wooded Warp-Painting Moon": ["m", "l"],  # entra desde Metro o Snow/Seaside
+    # Lake/Wooded: pintura en Metro día (l) o Snow/Seaside (l,n) — no Mid.
+    # (Metro borde es solo Late; Pest/noche no es la entrada a estas pinturas.)
+    "Lake Warp-Painting Moon": ["l", "n"],
+    "Wooded Warp-Painting Moon": ["l", "n"],
     "Mushroom Warp-Painting Moon": ["l"],  # entra desde Luncheon; luna base → l
     # Techos: e=1 (solo Lake base) m=3 l=6 n=7 → rango [2,3,4] desde Mid.
     "{{X}} Warp-Painting Moons": ["m", "l", "n"],
@@ -183,8 +195,9 @@ PROGRESSION_OVERRIDES: dict[str, list[str]] = {
     GOAL_CAPPY_MOONS: ["e", "m", "l", "n"],
     # Turista: solo Late/Night (l,n), sin e/m del reino (cascade≠e).
     GOAL_TOURIST_MOONS: ["l", "n"],
-    # key: sand(e) + lost(l) + metro(l) + luncheon×2(n)
-    "{{X}} Key Moon[[s]]": ["e", "m", "l", "n"],
+    # key: sand WP (m) + lake base (m) + lost (m) + metro WP (l) + luncheon/bowser/moon (n).
+    # Primera llave nunca Early (Sand TC2 = world_peace; Lake Unzip = base Mid).
+    "{{X}} Key Moon[[s]]": ["m", "l", "n"],
     # Mirar Hint-Arts: primeras en Lake/Wooded → sin Early (min 2).
     "Look at {{X}} Hint-Arts": ["m", "l", "n"],
     # Hint Art de Lake: world_peace → Mid.
@@ -213,29 +226,35 @@ PROGRESSION_OVERRIDES: dict[str, list[str]] = {
     "{{X}} Metro Multi-Moon[[s]]": ["m", "l"],
     # Checkpoints Metro: 3/5 night lost/m; 7/9 día metro/l.
     "{{X}} Metro Checkpoints": ["m", "l"],
-    "Correct Wooded Sphynx Question": ["e"],
+    "Correct Wooded Sphynx Question": ["m"],
     "Correct Moon Sphynx Question": ["n"],
     "Defeat Bowser in Cloud Kingdom": ["m"],
     "Defeat Madame Broode in Moon Kingdom": ["n"],
     "Defeat Ruined Dragon": ["n"],
+    # Lost: boss Cappy; no abrir Early.
+    "Save Cappy From Klepto": ["m"],
     # Totales / pools multi-reino que tocan las 4 zonas → siempre emln
-    # (da igual len(range)); weighting ~55. No restringir a e,m.
+    # (da igual len(range)); weighting ~40. No restringir a e,m.
     "All Regional Coins in {{X}} Small Kingdom[[s]]": ["e", "m", "l", "n"],
     # --- Multi-reino / curados: compacto desde individuales (avail→borde) ---
     "{{X}} Beanstalk Moons": ["m", "n"],
     "{{X}} Cactus/Tree Moons": ["e"],
     "{{X}} Cage Moon[[s]]": ["m"],
     "{{X}} Cheep Cheep Moons": ["m", "l"],
+    # Critter: sand#49 wp + lost#5 base → Mid (cascade Burrbo → T-Rex; lost#6 fuera).
+    "{{X}} Critter Moon[[s]]": ["m"],
     "{{X}} Destructible Block Moon[[s]]": ["e", "m"],
     "{{X}} Dog Moon[[s]]": ["m", "n"],
-    "{{X}} Dorrie Moon[[s]]": ["e", "l", "n"],
-    GOAL_FIRE_BRO_MOONS: ["e", "l"],
+    "{{X}} Dorrie Moon[[s]]": ["m", "l", "n"],
+    GOAL_FIRE_BRO_MOONS: ["m", "l"],
     # Glydon: wooded/m + lost→l (puente) + seaside/n; range [1,2,3].
     "{{X}} Glydon Moon[[s]]": ["m", "l", "n"],
+    # Goomba: Cap/Cascade sin captura; Sand #48 mid_story + #35 world_peace → sin Early.
+    "{{X}} Goomba Moon[[s]]": ["m", "l", "n"],
     "{{X}} Ground Pound Moons": ["m", "l"],
     "{{X}} Hidden Timer Moon[[s]]": ["e", "l"],
-    # Checkpoints Wooded: 2 base→e; 4+ mid/wp→m (Iron Road mid route).
-    "{{X}} Wooded Checkpoints": ["e", "m"],
+    # Checkpoints Wooded: Mid (no Early; al principio solo Cap/Cascade/Sand).
+    "{{X}} Wooded Checkpoints": ["m"],
     # Checkpoints Luncheon: 2–4 base→l; 6–8 Peak Climb mid→n.
     "{{X}} Luncheon Checkpoints": ["l", "n"],
     "{{X}} Koopa Trace-Walking Moon[[s]]": ["e", "n"],
@@ -270,6 +289,8 @@ PROGRESSION_OVERRIDES: dict[str, list[str]] = {
     "{{X}} Wooden Crate Moon[[s]]": ["e", "l"],
     "Activate {{X}} Ground-Pound Switches": ["l", "n"],
     "Activate {{X}} Levers": ["e", "m", "l"],
+    # Lake base≈2; Sand mid≈3; Metro≈4. Sin umbral 1.
+    "Activate {{X}} P-Switches": ["m", "l"],
     "Call Jaxi from {{X}} Stand[[s]]": ["e"],
     # Minigame: trofeos + carrera Snow (Bound Bowl / Class S).
     GOAL_MINIGAME_MOONS: ["e", "m", "l", "n"],
@@ -336,9 +357,10 @@ def covers_all_progression_zones(zones_hit: set[str]) -> bool:
 
 # Puentes mono-reino (un reino ancla por combo de progression):
 # Puente continuo (sin m ni l sueltos en mono-reino):
-#   e: Cap+Cascade                         (2)
-#   e,m: Sand+Lake+Wooded                  (3; Lake/Wooded peso menor en Rush)
-#   m: Lost (+Cloud Kingdom + Metro noche hasta 1ª multi)
+#   e: Cap+Cascade                         (2) — apertura Rush Early
+#   e,m: Sand                              (3er reino; puente Early↔Mid)
+#   m: Lake+Wooded+Lost (+Cloud / Metro noche)
+#      Lake/Wooded ya no llevan e: al principio solo Cap/Cascade/Sand.
 #   l: Metro día (sin Endgame; n queda para Snow/Seaside/Luncheon/…)
 #   l,n: Snow+Seaside+Luncheon(+Mushroom)
 #   n: Ruined+Bowser+Moon
@@ -347,8 +369,8 @@ KINGDOM_BORDER_PROGRESSION: dict[str, list[str]] = {
     "cap": ["e"],
     "cascade": ["e"],
     "sand": ["e", "m"],
-    "lake": ["e", "m"],
-    "wooded": ["e", "m"],
+    "lake": ["m"],
+    "wooded": ["m"],
     "lost": ["m"],
     "metro": ["l"],
     "snow": ["l", "n"],
@@ -360,10 +382,35 @@ KINGDOM_BORDER_PROGRESSION: dict[str, list[str]] = {
     "moon": ["n"],
 }
 
-# Fork Mid: mismo puente e,m que Sand, pero no deben abrir Rush Early.
+# Peso Lockout = base(zonas) − pace(reino) − avail − extras.
+# Lockout solo tiene e/m/l/n + weighting: dentro de la misma zona, reinos
+# narrativos más tardíos pesan menos para que al abrir Mid/Late el pool
+# se llene antes con Lake/Wooded o Snow/Seaside que con Lost/Cloud/Luncheon.
+PACE_PENALTY_BY_KINGDOM: dict[str, int] = {
+    "sand": 0,
+    "lake": 5,
+    "wooded": 12,
+    "lost": 30,  # Cloud / Metro noche / Lost
+    "metro": 8,  # Metro día (empieza Late)
+    "snow": 5,
+    "seaside": 10,
+    "luncheon": 22,
+    "mushroom": 25,
+    "ruined": 5,
+    "bowser": 12,
+    "moon": 20,
+}
+# Castigos extra por goal (encima del pace del reino).
+WEIGHT_GOAL_EXTRA_PENALTY: dict[str, int] = {
+    # Boss entre Wooded y Lost: Mid válido, pero no debe salir al abrir Mid.
+    "Defeat Bowser in Cloud Kingdom": 15,
+    "Save Cappy From Klepto": 8,
+}
+# Overrides absolutos (raro; preferir pace + extra).
+WEIGHT_OVERRIDES: dict[str, int] = {}
+
+# Compat tests / docs: reinos Mid/Late “fork” (ya no bajan el base; usa pace).
 FORK_MID_KINGDOMS = frozenset({"lake", "wooded"})
-# Fork Late: mismo puente l,n que Snow/Seaside; Luncheon/Mushroom pesan menos.
-# Metro día es solo l (sin n).
 FORK_LATE_KINGDOMS = frozenset({"luncheon", "mushroom"})
 
 # revisit = base del siguiente reino (peso / momento de run).
@@ -379,13 +426,15 @@ WEIGHT_KINGDOM_ALIAS: dict[str, str] = {
 }
 
 # Disponibilidad → momento de run (menor = antes).
-# revisit no va aquí: se remapea a base del siguiente reino.
+# En puentes de 2 zonas: base → 1ª; mid_story / world_peace / revisit → 2ª.
 AVAILABILITY_RANK: dict[str, int] = {
     "base": 0,
+    "revisit": 1,
     "mid_story": 1,
     "world_peace": 2,
-    "postgame": 3,
 }
+# Ventanas que usan la 2ª zona del puente mono-reino (si existe).
+SECOND_ZONE_AVAILABILITIES = frozenset({"mid_story", "world_peace", "revisit"})
 # Resta al peso del puente: base > mid_story > world_peace dentro del mismo progression.
 AVAILABILITY_WEIGHT_PENALTY: dict[int, int] = {
     0: 0,
@@ -394,6 +443,9 @@ AVAILABILITY_WEIGHT_PENALTY: dict[int, int] = {
     3: 30,
 }
 
+# Pesos base Lockout (= simulador). Totales emln bajos para no ahogar
+# Early/Endgame; n puro un poco más alto; puentes con hueco (e,l / e,n / m,n)
+# por debajo de los adyacentes (e,m / m,l / l,n).
 _EXACT_ZONE_BASE_WEIGHT: dict[frozenset[str], int] = {
     frozenset({"e"}): 100,
     frozenset({"m"}): 100,
@@ -403,8 +455,11 @@ _EXACT_ZONE_BASE_WEIGHT: dict[frozenset[str], int] = {
     frozenset({"l", "n"}): 95,
     frozenset({"e", "m", "l"}): 85,
     frozenset({"m", "l", "n"}): 85,
-    frozenset({"e", "m", "l", "n"}): 55,
-    frozenset({"n"}): 60,
+    frozenset({"e", "m", "l", "n"}): 40,
+    frozenset({"n"}): 70,
+    frozenset({"e", "l"}): 65,
+    frozenset({"e", "n"}): 55,
+    frozenset({"m", "n"}): 70,
 }
 
 
@@ -455,24 +510,34 @@ def narrow_moons_for_fixed_goal(goal: str, moons: list[dict]) -> list[dict]:
 
 
 def item_availability_label(m: dict, registry: dict | None = None) -> str:
-    """base / mid_story / world_peace / revisit (revisit ≈ base del puente)."""
+    """base / mid_story / world_peace / revisit."""
     return moon_availability(m, registry)
 
 
 def _availability_rank_label(availability: str) -> int:
     av = (availability or "base").strip().lower()
-    if av == "revisit":
-        return AVAILABILITY_RANK["base"]
     return AVAILABILITY_RANK.get(av, 2)
 
 
-def _item_threshold_weight(m: dict) -> int:
-    """Unidades que aporta el ítem al umbral (lunas=1; clusters regional=total)."""
+def _counts_multi_moon_objectives(goal: str | None) -> bool:
+    """True si {{X}} cuenta Multi-Moons (objetivos), no unidades Odyssey ×3."""
+    return bool(goal) and "Multi-Moon" in goal
+
+
+def _item_threshold_weight(m: dict, *, goal: str | None = None) -> int:
+    """Unidades que aporta el ítem al umbral.
+
+    - Clusters regional: ``total`` monedas.
+    - Goals ``Multi-Moon[[s]]``: 1 por multiluna (no odyssey_units).
+    - Resto: ``odyssey_units`` si existe, si no 1.
+    """
     if m.get("total") is not None:
         try:
             return max(1, int(m["total"]))
         except (TypeError, ValueError):
             return 1
+    if _counts_multi_moon_objectives(goal):
+        return 1
     if m.get("odyssey_units") is not None:
         try:
             return max(1, int(m["odyssey_units"]))
@@ -496,13 +561,18 @@ def _limiting_availability_from_pool(
 
 
 def _limiting_multi_kingdom(
-    items: list[dict], need: int, kingdom: str, registry: dict | None
+    items: list[dict],
+    need: int,
+    kingdom: str,
+    registry: dict | None,
+    *,
+    goal: str | None = None,
 ) -> str:
     taken: list[dict] = []
     acc = 0
     for m in items:
         taken.append(m)
-        acc += _item_threshold_weight(m)
+        acc += _item_threshold_weight(m, goal=goal)
         if acc >= need:
             break
     matched = [m for m in taken if str(m.get("kingdom") or "") == kingdom]
@@ -511,7 +581,12 @@ def _limiting_multi_kingdom(
 
 
 def _limiting_mono_kingdom(
-    items: list[dict], need: int, kingdom: str, registry: dict | None
+    items: list[dict],
+    need: int,
+    kingdom: str,
+    registry: dict | None,
+    *,
+    goal: str | None = None,
 ) -> str:
     k_moons = [
         m for m in items if kingdom and str(m.get("kingdom") or "") == kingdom
@@ -522,7 +597,7 @@ def _limiting_mono_kingdom(
     acc = 0
     for m in ranked:
         taken.append(m)
-        acc += _item_threshold_weight(m)
+        acc += _item_threshold_weight(m, goal=goal)
         if acc >= need:
             break
     return _limiting_availability_from_pool(taken, registry)
@@ -535,12 +610,13 @@ def limiting_availability_for_threshold(
     *,
     registry: dict | None = None,
     multi_kingdom: bool = False,
+    goal: str | None = None,
 ) -> str:
     """Disponibilidad limitante para el umbral.
 
     - Mono-reino: las unidades más fáciles del reino hasta cubrir el umbral
       (base cuenta aunque el JSON liste mid/wp antes). Clusters regionales
-      aportan ``total`` monedas.
+      aportan ``total`` monedas. Multi-Moon[[s]] cuenta 1 por objetivo.
     - Multi-reino: prefijo acumulativo del pool hasta el umbral; la más
       tardía del reino (o del prefijo) manda.
     """
@@ -552,8 +628,10 @@ def limiting_availability_for_threshold(
     if need < 1:
         return "base"
     if multi_kingdom and kingdom:
-        return _limiting_multi_kingdom(items, need, kingdom, registry)
-    return _limiting_mono_kingdom(items, need, kingdom, registry)
+        return _limiting_multi_kingdom(
+            items, need, kingdom, registry, goal=goal
+        )
+    return _limiting_mono_kingdom(items, need, kingdom, registry, goal=goal)
 
 
 # Tourist: siempre Late/Night; no hereda e/m del reino (p.ej. cascade).
@@ -566,7 +644,7 @@ def progression_from_kingdom_availability(
     *,
     border: list[str] | None = None,
 ) -> str:
-    """1ª zona del puente si base/revisit; 2ª si mid_story/world_peace."""
+    """Puente mono-reino: base → 1ª zona; mid_story/world_peace/revisit → 2ª."""
     zones = list(border) if border is not None else list(
         KINGDOM_BORDER_PROGRESSION.get(kingdom) or []
     )
@@ -576,9 +654,7 @@ def progression_from_kingdom_availability(
         return ""
     second = next(zone_iter, None)
     av = (availability or "base").strip().lower()
-    if av == "revisit":
-        av = "base"
-    if av in {"mid_story", "world_peace"} and second is not None:
+    if av in SECOND_ZONE_AVAILABILITIES and second is not None:
         return second
     return first
 
@@ -591,6 +667,7 @@ def progression_letter_for_threshold(
     registry: dict | None = None,
     multi_kingdom: bool = False,
     border: list[str] | None = None,
+    goal: str | None = None,
 ) -> str:
     """Letra e/m/l/n del umbral: reino + disponibilidad limitante."""
     if not kingdom:
@@ -601,6 +678,7 @@ def progression_letter_for_threshold(
         kingdom,
         registry=registry,
         multi_kingdom=multi_kingdom,
+        goal=goal,
     )
     return progression_from_kingdom_availability(
         kingdom, avail, border=border
@@ -620,8 +698,8 @@ def mono_kingdom_progression(
 
     - 1 zona de borde → esa zona.
     - Warp-Painting → None (overrides / reino de entrada; no destino).
-    - Varios rangos → letras por umbral (base→1ª, mid/wp→2ª) compactadas.
-    - Fija / 1 rango: base → 1ª zona; mid_story / world_peace / … → 2ª.
+    - Varios rangos → letras por umbral (base→1ª; mid/wp/revisit→2ª) compactadas.
+    - Fija / 1 rango: base → 1ª zona; mid_story / world_peace / revisit → 2ª.
     """
     if "Warp-Painting" in goal:
         return None
@@ -635,7 +713,11 @@ def mono_kingdom_progression(
     if n_range >= 2 and pool and ranges:
         letters = [
             progression_letter_for_threshold(
-                kingdom, pool, int(thr), registry=registry
+                kingdom,
+                pool,
+                int(thr),
+                registry=registry,
+                goal=goal,
             )
             for thr in ranges
         ]
@@ -992,14 +1074,9 @@ def earliest_disponibilidad(raw, default: str = "base") -> str:
     labels = _coerce_disponibilidad_labels(raw)
     if not labels:
         return default
+
     def _availability_rank(av: str) -> int:
-        if av in {"base", "revisit"}:
-            return 0
-        if av == "mid_story":
-            return 1
-        if av == "world_peace":
-            return 2
-        return 3
+        return AVAILABILITY_RANK.get(av, 3)
 
     return min(labels, key=_availability_rank)
 
@@ -1038,15 +1115,13 @@ def alias_weight_kingdom(kingdom: str) -> str:
 
 
 def moon_availability_rank(moon: dict, registry: dict | None = None) -> int:
-    """Rank 0..3: revisit cuenta como base (del siguiente reino)."""
+    """Rank 0..3 según disponibilidad (revisit ≈ mid_story para zona del puente)."""
     avail = moon_availability(moon, registry)
-    if avail == "revisit":
-        return AVAILABILITY_RANK["base"]
     return AVAILABILITY_RANK.get(avail, 2)
 
 
 def goal_moons_needed(obj: dict, moons: list[dict]) -> int:
-    """Cuántas lunas del pool hacen falta para el umbral más bajo (o 1 si fija)."""
+    """Cuántas unidades del pool hacen falta para el umbral más bajo (o 1 si fija)."""
     ranges = obj.get("range")
     if ranges:
         return max(1, min(int(x) for x in ranges))
@@ -1056,12 +1131,20 @@ def goal_moons_needed(obj: dict, moons: list[dict]) -> int:
 def _limiting_moons(
     obj: dict, moons: list[dict], registry: dict | None = None
 ) -> list[dict]:
-    """Lunas del umbral mínimo, las más tempranas primero."""
+    """Ítems del umbral mínimo, los más tempranos primero (peso según goal)."""
     if not moons:
         return []
     need = goal_moons_needed(obj, moons)
+    goal = str(obj.get("goal") or "")
     ordered = sorted(moons, key=lambda m: moon_availability_rank(m, registry))
-    return ordered[: min(need, len(ordered))]
+    taken: list[dict] = []
+    acc = 0
+    for m in ordered:
+        taken.append(m)
+        acc += _item_threshold_weight(m, goal=goal)
+        if acc >= need:
+            break
+    return taken
 
 
 def goal_availability_rank(
@@ -1122,12 +1205,9 @@ def weighting_progression(
 
 
 def _base_weight_for_zones(zones: set[str], ks: set[str]) -> int:
+    del ks  # el sesgo por reino va en pace; aquí solo el combo de zonas
     if not zones:
         return 100
-    if zones == {"e", "m"} and ks and ks <= FORK_MID_KINGDOMS:
-        return 70
-    if zones == {"l", "n"} and ks and ks <= FORK_LATE_KINGDOMS:
-        return 75
     exact = _EXACT_ZONE_BASE_WEIGHT.get(frozenset(zones))
     if exact is not None:
         return exact
@@ -1138,19 +1218,40 @@ def _base_weight_for_zones(zones: set[str], ks: set[str]) -> int:
     return 70
 
 
+def _pace_penalty(kingdoms: set[str]) -> int:
+    """Castigo por reino narrativo tardío (max si multi-reino)."""
+    if not kingdoms:
+        return 0
+    return max(
+        int(PACE_PENALTY_BY_KINGDOM.get(k, 15)) for k in kingdoms
+    )
+
+
+def _goal_extra_penalty(goal: str | None) -> int:
+    if not goal:
+        return 0
+    return int(WEIGHT_GOAL_EXTRA_PENALTY.get(goal, 0))
+
+
 def weighting_for_progression(
     progression: list[str],
     *,
     kingdoms: set[str] | None = None,
     availability_rank: int = 0,
+    goal: str | None = None,
 ) -> int:
-    """Peso Lockout (1-100) segun zonas, fork de reino y momento base/mid/wp.
+    """Peso Lockout (1–100) para compensar que solo hay e/m/l/n.
 
-    Prioriza puentes adyacentes (e,m / m,l / l,n). Lake/Wooded (e,m) y
-    Luncheon/Mushroom (l,n) pesan menos que el otro brazo del fork.
-    Dentro del mismo progression: base > mid_story > world_peace (más peso =
-    más probable en el pool → Rush se llena antes con goals tempranas).
+    Fórmula:
+      base(zonas) − pace(reino) − avail − extra(goal)  ∈ [1, 100]
+
+    - ``progression``: cuándo PUEDE salir (borde de reino / override).
+    - ``weighting``: sesgo del pool cuando esa zona abre (Lake antes que
+      Lost/Cloud; Snow antes que Luncheon). Totales emln sin pace.
     """
+    if goal and goal in WEIGHT_OVERRIDES:
+        return max(1, min(100, int(WEIGHT_OVERRIDES[goal])))
+
     zones = set(progression or [])
     ks = {str(k) for k in (kingdoms or set())}
     base = _base_weight_for_zones(zones, ks)
@@ -1159,7 +1260,9 @@ def weighting_for_progression(
         return base
 
     penalty = AVAILABILITY_WEIGHT_PENALTY.get(int(availability_rank), 20)
-    return max(1, min(100, base - penalty))
+    pace = _pace_penalty(ks)
+    extra = _goal_extra_penalty(goal)
+    return max(1, min(100, base - pace - penalty - extra))
 
 
 def sort_key(objective: dict) -> tuple:
@@ -1217,15 +1320,13 @@ def _set_objective_range_fields(
         obj.pop("individual_limit", None)
         return
     obj["range"] = new_r
-    # progressive_ranges solo si hay varios umbrales Y varios progression
-    if len(new_r) > 1 and len(new_p) > 1:
-        obj["progressive_ranges"] = True
-    else:
-        obj.pop("progressive_ranges", None)
-    # individual_limit solo con 3+ umbrales
+    # progressive_ranges solo con individual_limit 2 (pueden coexistir 2 copias).
+    # Con 1 copia el flag no aporta: umbral al azar del range.
     if len(new_r) >= 3:
+        obj["progressive_ranges"] = True
         obj["individual_limit"] = 2
     else:
+        obj.pop("progressive_ranges", None)
         obj.pop("individual_limit", None)
 
 
@@ -1235,11 +1336,15 @@ def _kingdoms_for_weighting(
     moons: list[dict],
     story_order: list[str],
 ) -> set[str]:
+    """Reinos para pace: si el goal ancla un reino (Cloud→lost), ese manda."""
+    fb = fallback_kingdoms(goal, obj, story_order)
+    if len(fb) == 1:
+        return fb
     if moons:
         return {
             str(m["kingdom"]) for m in moons if m.get("kingdom") in story_order
         }
-    return fallback_kingdoms(goal, obj, story_order)
+    return fb
 
 
 def _reweight_objective(
@@ -1251,15 +1356,22 @@ def _reweight_objective(
     registry: dict | None,
 ) -> tuple[int, int]:
     fallback_ks = _kingdoms_for_weighting(goal, obj, moons, story_order)
-    kingdoms = weighting_kingdoms(
-        obj, moons, fallback_ks, registry=registry
-    )
+    # Un solo reino ancla: no dejar que un pool sucio (p. ej. bosses) pise el pace.
+    if len(fallback_ks) == 1:
+        kingdoms = {alias_weight_kingdom(next(iter(fallback_ks)))}
+    else:
+        kingdoms = weighting_kingdoms(
+            obj, moons, fallback_ks, registry=registry
+        )
     avail_rank = goal_availability_rank(obj, moons, registry=registry)
     weight_prog = weighting_progression(
         new_p, obj, moons, kingdoms, registry=registry
     )
     new_w = weighting_for_progression(
-        weight_prog, kingdoms=kingdoms, availability_rank=avail_rank
+        weight_prog,
+        kingdoms=kingdoms,
+        availability_rank=avail_rank,
+        goal=goal,
     )
     old_w = _apply_weighting(obj, new_w)
     return old_w, new_w
@@ -1466,8 +1578,8 @@ def main() -> None:
 
     registry = build_matrix_moon_registry()
 
-    stamp_combined_filename_today()
-    data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    path = stamp_combined_filename_today()
+    data = json.loads(path.read_text(encoding="utf-8"))
     changed = _update_all_objectives(
         data["objectives"],
         goal_moons=goal_moons,
@@ -1484,7 +1596,7 @@ def main() -> None:
     )
     changed.extend(synced)
 
-    JSON_PATH.write_text(
+    path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 

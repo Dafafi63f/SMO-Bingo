@@ -225,4 +225,5 @@ SINGLE_VALUE_OK = {
     "{{X}} Wedding Moons",
     "{{X}} Lost Trapeetle Moons",
     "All Regional Coins in {{X}} Large Kingdom",
+    "{{X}} Sand Tostarena Regional Coins",
 }

@@ -18,6 +18,7 @@ from export_goals_individuales import (
     expand_goal,
     flatten_goals,
     group_id_for,
+    homogenize_kingdoms,
     is_kingdomless_group,
     progressions_for_entries,
     refine_multi_kingdom_progression,
@@ -118,6 +119,28 @@ class SealFullPoolLastKingdomTests(unittest.TestCase):
         )
 
 
+class HomogenizeKingdomsTests(unittest.TestCase):
+    def test_single_kingdom_with_blanks_kept(self) -> None:
+        # Minigame-style: umbral claro + resto fallback.
+        self.assertEqual(
+            homogenize_kingdoms(["sand", "", "", ""]),
+            ["sand", "", "", ""],
+        )
+
+    def test_multi_kingdom_all_filled_kept(self) -> None:
+        self.assertEqual(
+            homogenize_kingdoms(["wooded", "snow", "bowser"]),
+            ["wooded", "snow", "bowser"],
+        )
+
+    def test_multi_kingdom_mixed_with_blank_cleared(self) -> None:
+        # Global con elección libre: no varios reinos a la vez.
+        self.assertEqual(
+            homogenize_kingdoms(["sand", "", "metro", ""]),
+            ["", "", "", ""],
+        )
+
+
 class RefineMultiKingdomProgressionTests(unittest.TestCase):
     def test_border_by_availability(self) -> None:
         self.assertEqual(
@@ -127,10 +150,26 @@ class RefineMultiKingdomProgressionTests(unittest.TestCase):
             progression_from_kingdom_availability("luncheon", "mid_story"), "n"
         )
         self.assertEqual(
-            progression_from_kingdom_availability("wooded", "base"), "e"
+            progression_from_kingdom_availability("luncheon", "revisit"), "n"
+        )
+        self.assertEqual(
+            progression_from_kingdom_availability("sand", "base"), "e"
+        )
+        self.assertEqual(
+            progression_from_kingdom_availability("sand", "mid_story"), "m"
+        )
+        self.assertEqual(
+            progression_from_kingdom_availability("sand", "revisit"), "m"
+        )
+        self.assertEqual(
+            progression_from_kingdom_availability("wooded", "base"), "m"
         )
         self.assertEqual(
             progression_from_kingdom_availability("lost", "world_peace"), "m"
+        )
+        # Cap solo tiene e: revisit no inventa una 2ª zona.
+        self.assertEqual(
+            progression_from_kingdom_availability("cap", "revisit"), "e"
         )
 
     def test_fire_bro_style_refine(self) -> None:
@@ -188,7 +227,7 @@ class RefineMultiKingdomProgressionTests(unittest.TestCase):
         )
 
     def test_mono_kingdom_uses_easiest_n(self) -> None:
-        """Mono: umbral alcanzable solo con base → 1ª zona (ignora orden JSON)."""
+        """Mono Lake: umbral base → única zona Mid (ya no Early)."""
         items = (
             [{"kingdom": "lake", "disponibilidad": "world_peace"}] * 3
             + [{"kingdom": "lake", "disponibilidad": "base"}] * 20
@@ -204,7 +243,7 @@ class RefineMultiKingdomProgressionTests(unittest.TestCase):
                 multi_kingdom=False,
                 weighted=False,
             ),
-            "e",
+            "m",
         )
 
     def test_mono_kingdom_keeps_lockout(self) -> None:
@@ -232,11 +271,11 @@ class ResolveBlankProgressionTests(unittest.TestCase):
                 "wooded",
                 "",
                 goal_text="6 Deep Woods Moons",
-                template_prog=["e", "m"],
+                template_prog=["m"],
                 _n_range=3,
                 _template_has_mapped_prog=True,
             ),
-            ("wooded", "e"),
+            ("wooded", "m"),
         )
 
     def test_fixed_fill_first(self) -> None:
@@ -280,17 +319,17 @@ class ResolveBlankProgressionTests(unittest.TestCase):
         )
 
     def test_moon_rock_like_talkatoo_first_zone(self) -> None:
-        """Moon Rock = llegar; misma zona temprana que Talkatoo."""
+        """Moon Rock = llegar; misma zona Mid que Talkatoo (Lake sin Early)."""
         self.assertEqual(
             resolve_blank_progression(
                 "lake",
                 "",
                 goal_text="Lake Moon Rock",
-                template_prog=["e", "m"],
+                template_prog=["m"],
                 _n_range=0,
                 _template_has_mapped_prog=False,
             ),
-            ("lake", "e"),
+            ("lake", "m"),
         )
 
     def test_warp_intersection(self) -> None:
@@ -501,16 +540,15 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
 
     def test_deep_woods_and_lake_moons_mapping(self) -> None:
         by_goal = {row["goal"]: row for row in self.goals}
-        # Deep Woods: todo base → e (sin overlap de progressive_ranges).
-        self.assertEqual(by_goal["4 Deep Woods Moons"]["progression"], "e")
+        # Deep Woods / Lake: Mid (no Early: al principio solo Cap/Cascade/Sand).
+        self.assertEqual(by_goal["4 Deep Woods Moons"]["progression"], "m")
         self.assertEqual(by_goal["6 Deep Woods Moons"]["kingdom"], "wooded")
-        self.assertEqual(by_goal["6 Deep Woods Moons"]["progression"], "e")
-        self.assertEqual(by_goal["8 Deep Woods Moons"]["progression"], "e")
-        # Lake: base_n≥18 → todos Early.
-        self.assertEqual(by_goal["12 Lake Moons"]["progression"], "e")
-        self.assertEqual(by_goal["14 Lake Moons"]["progression"], "e")
-        self.assertEqual(by_goal["16 Lake Moons"]["progression"], "e")
-        self.assertEqual(by_goal["18 Lake Moons"]["progression"], "e")
+        self.assertEqual(by_goal["6 Deep Woods Moons"]["progression"], "m")
+        self.assertEqual(by_goal["8 Deep Woods Moons"]["progression"], "m")
+        self.assertEqual(by_goal["12 Lake Moons"]["progression"], "m")
+        self.assertEqual(by_goal["14 Lake Moons"]["progression"], "m")
+        self.assertEqual(by_goal["16 Lake Moons"]["progression"], "m")
+        self.assertEqual(by_goal["18 Lake Moons"]["progression"], "m")
 
     def test_total_multi_moons_four_zone_mapping(self) -> None:
         """3×4 dejaba todo blank; range [3,6,9,12] → e/m/l/n limpio."""
@@ -529,15 +567,15 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
 
     def test_blank_progresion_policy_samples(self) -> None:
         by_goal = {row["goal"]: row for row in self.goals}
-        # Deep Woods: avail base → e (ya no overlap 3×2).
+        # Deep Woods: avail base → m (borde wooded sin Early).
         woods6 = next(
             r for r in self.goals if r["goal"] == "6 Deep Woods Moons"
         )
         self.assertEqual(woods6["kingdom"], "wooded")
-        self.assertEqual(woods6["progression"], "e")
-        # Dorrie: lake/e; seaside base/l; seaside+wp/n.
+        self.assertEqual(woods6["progression"], "m")
+        # Dorrie: lake/m; seaside base/l; seaside+wp/n.
         self.assertEqual(by_goal["1 Dorrie Moon"]["kingdom"], "lake")
-        self.assertEqual(by_goal["1 Dorrie Moon"]["progression"], "e")
+        self.assertEqual(by_goal["1 Dorrie Moon"]["progression"], "m")
         dorrie2 = [
             r for r in self.goals if r["goal"] == "2 Dorrie Moons"
         ]
@@ -554,7 +592,7 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         )
         self.assertEqual(turnip2["kingdom"], "luncheon")
         self.assertEqual(turnip2["progression"], "l")
-        # Shiny Rock: cascade/e, wooded base/e, moon/n.
+        # Shiny Rock: cascade/e, wooded base/m, moon/n.
         shiny = {
             r["goal"]: r
             for r in self.goals
@@ -569,15 +607,20 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         self.assertEqual(shiny["1 Shiny Rock Moon"]["kingdom"], "cascade")
         self.assertEqual(shiny["1 Shiny Rock Moon"]["progression"], "e")
         self.assertEqual(shiny["2 Shiny Rock Moons"]["kingdom"], "wooded")
-        self.assertEqual(shiny["2 Shiny Rock Moons"]["progression"], "e")
+        self.assertEqual(shiny["2 Shiny Rock Moons"]["progression"], "m")
         self.assertEqual(shiny["3 Shiny Rock Moons"]["kingdom"], "wooded")
-        self.assertEqual(shiny["3 Shiny Rock Moons"]["progression"], "e")
+        self.assertEqual(shiny["3 Shiny Rock Moons"]["progression"], "m")
         self.assertEqual(shiny["4 Shiny Rock Moons"]["kingdom"], "moon")
         self.assertEqual(shiny["4 Shiny Rock Moons"]["progression"], "n")
-        # Paraguas Fauna/Flora/Nature: sin reino → grupos de zona.
+        # Paraguas Fauna/Nature: sin reino → grupos de zona.
         self.assertEqual(by_goal["3 Fauna Moons"]["kingdom"], "")
-        self.assertEqual(by_goal["2 Flora Moons"]["kingdom"], "")
         self.assertEqual(by_goal["5 Nature Moons"]["kingdom"], "")
+        # Flora: early inequívoco (2 cactus sand); umbrales altos = elección libre.
+        self.assertEqual(by_goal["2 Flora Moons"]["kingdom"], "sand")
+        self.assertEqual(by_goal["2 Flora Moons"]["progression"], "e")
+        self.assertEqual(by_goal["4 Flora Moons"]["kingdom"], "")
+        self.assertEqual(by_goal["6 Flora Moons"]["kingdom"], "")
+        self.assertEqual(by_goal["8 Flora Moons"]["kingdom"], "")
         # Sin reino + progression vacía → blank_reino (lockout puede tener zonas).
         broodal3 = [r for r in self.goals if r["goal"] == "3 Broodal Fights"]
         self.assertEqual(len(broodal3), 1)
@@ -634,34 +677,33 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         self.assertEqual(gp7[0]["kingdom"], "")
         self.assertEqual(gp7[0]["progression"], "m")
         self.assertEqual(by_goal["2 Sand Ground Pound Moons"]["kingdom"], "sand")
-        # Lake base → Early (no Mid del techo).
+        # Lake base → Mid (no Early: Cap/Cascade/Sand abren Rush).
         self.assertEqual(by_goal["2 Ledge Grab Moons"]["kingdom"], "lake")
-        self.assertEqual(by_goal["2 Ledge Grab Moons"]["progression"], "e")
+        self.assertEqual(by_goal["2 Ledge Grab Moons"]["progression"], "m")
         self.assertEqual(by_goal["2 Wooden Crate Moons"]["kingdom"], "lake")
-        self.assertEqual(by_goal["2 Wooden Crate Moons"]["progression"], "e")
+        self.assertEqual(by_goal["2 Wooden Crate Moons"]["progression"], "m")
         # Multi-reino: avail→borde.
         self.assertEqual(by_goal["1 Fire Bro Moon"]["kingdom"], "wooded")
-        self.assertEqual(by_goal["1 Fire Bro Moon"]["progression"], "e")
+        self.assertEqual(by_goal["1 Fire Bro Moon"]["progression"], "m")
         self.assertEqual(by_goal["2 Fire Bro Moons"]["kingdom"], "luncheon")
         self.assertEqual(by_goal["2 Fire Bro Moons"]["progression"], "l")
         self.assertEqual(by_goal["3 Cactus/Tree Moons"]["kingdom"], "wooded")
-        self.assertEqual(by_goal["3 Cactus/Tree Moons"]["progression"], "e")
+        self.assertEqual(by_goal["3 Cactus/Tree Moons"]["progression"], "m")
         # Cheep: catálogo m/l/l; página Lockout 3×2 → m / [m,l] / l.
         self.assertEqual(by_goal["2 Cheep Cheep Moons"]["kingdom"], "lake")
         self.assertEqual(by_goal["2 Cheep Cheep Moons"]["progression"], "m")
         self.assertEqual(by_goal["2 Cheep Cheep Moons"]["lockout"], "m")
         self.assertEqual(by_goal["4 Cheep Cheep Moons"]["kingdom"], "seaside")
         self.assertEqual(by_goal["4 Cheep Cheep Moons"]["progression"], "l")
-        self.assertEqual(
-            by_goal["4 Cheep Cheep Moons"]["lockout"], ["m", "l"]
-        )
+        # Seaside puente l,n: lockout no puede incluir Mid (antes [m,l] por solape).
+        self.assertEqual(by_goal["4 Cheep Cheep Moons"]["lockout"], "l")
         self.assertEqual(by_goal["6 Cheep Cheep Moons"]["kingdom"], "seaside")
         self.assertEqual(by_goal["6 Cheep Cheep Moons"]["progression"], "l")
         self.assertEqual(by_goal["6 Cheep Cheep Moons"]["lockout"], "l")
-        # Lake Moons: Combined solo e → página = catálogo.
-        self.assertEqual(by_goal["12 Lake Moons"]["progression"], "e")
-        self.assertEqual(by_goal["12 Lake Moons"]["lockout"], "e")
-        self.assertEqual(by_goal["18 Lake Moons"]["lockout"], "e")
+        # Lake Moons: Combined solo m → página = catálogo.
+        self.assertEqual(by_goal["12 Lake Moons"]["progression"], "m")
+        self.assertEqual(by_goal["12 Lake Moons"]["lockout"], "m")
+        self.assertEqual(by_goal["18 Lake Moons"]["lockout"], "m")
         # 2 NPC: aggregate blank_reino; limitante Mid (1ª Lake base + 2ª Lake wp).
         self.assertEqual(by_goal["2 NPC Moons"]["kingdom"], "")
         self.assertEqual(by_goal["2 NPC Moons"]["progression"], "m")
@@ -682,6 +724,10 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         self.assertEqual(by_goal["5 Lost Tropical Wiggler Moons"]["progression"], "m")
         # Mono 2 zonas: base fija → 1ª; mid/wp fija → 2ª.
         self.assertEqual(by_goal["Sand Shop Moon"]["progression"], "e")
+        self.assertEqual(by_goal["1 Sand Multi-Moon"]["progression"], "e")
+        self.assertEqual(by_goal["1 Sand Multi-Moon"]["lockout"], "e")
+        self.assertEqual(by_goal["2 Sand Multi-Moons"]["progression"], "m")
+        self.assertEqual(by_goal["2 Sand Multi-Moons"]["lockout"], "m")
         self.assertEqual(by_goal["Wooded Captain Toad Moon"]["progression"], "m")
         self.assertEqual(by_goal["Sand Captain Toad Moon"]["progression"], "m")
         self.assertEqual(by_goal["Snow Shop Moon"]["progression"], "l")
@@ -720,10 +766,10 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         self.assertEqual(by_goal["Metro Warp-Painting Moon"]["progression"], "m")
         # Pinturas con varias entradas → blank_reino + progression de entrada.
         for g, zones in (
-            ("Sand Warp-Painting Moon", ["e", "m"]),
-            ("Luncheon Warp-Painting Moon", ["e", "m"]),
-            ("Lake Warp-Painting Moon", ["m", "l"]),
-            ("Wooded Warp-Painting Moon", ["m", "l"]),
+            ("Sand Warp-Painting Moon", "m"),
+            ("Luncheon Warp-Painting Moon", "m"),
+            ("Lake Warp-Painting Moon", ["l", "n"]),
+            ("Wooded Warp-Painting Moon", ["l", "n"]),
             ("Cascade Warp-Painting Moon", ["l", "n"]),
         ):
             row = by_goal[g]
@@ -734,22 +780,51 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
             by_goal["Mushroom Warp-Painting Moon"]["kingdom"], "luncheon"
         )
         self.assertEqual(by_goal["Mushroom Warp-Painting Moon"]["progression"], "l")
-        # Critter: cascade wp→e (solo e); sand wp→m; lost→m.
-        self.assertEqual(by_goal["2 Critter Moons"]["kingdom"], "sand")
+        # Critter: sand Chincho + lost Fuzzy → Mid; cascade Burrbo en T-Rex; lost#6 no cuenta.
+        self.assertEqual(by_goal["1 Critter Moon"]["kingdom"], "sand")
+        self.assertEqual(by_goal["1 Critter Moon"]["progression"], "m")
+        self.assertEqual(by_goal["2 Critter Moons"]["kingdom"], "lost")
         self.assertEqual(by_goal["2 Critter Moons"]["progression"], "m")
-        self.assertEqual(by_goal["3 Critter Moons"]["progression"], "m")
+        self.assertNotIn("3 Critter Moons", by_goal)
         # Lurker/Rumble: sand#52 base→e; sand#23 wp→m (tras sync orden).
         self.assertEqual(by_goal["1 Lurker/Rumble Moon"]["kingdom"], "sand")
         self.assertEqual(by_goal["1 Lurker/Rumble Moon"]["progression"], "e")
         self.assertEqual(by_goal["2 Lurker/Rumble Moons"]["kingdom"], "sand")
         self.assertEqual(by_goal["2 Lurker/Rumble Moons"]["progression"], "m")
-        # Levers: sand 8-bit/e; sand Moe-Eye wp→m; wooded/e; metro/l.
+        # Levers: range [2,3,4] (Cap gratis + luncheon lejos).
+        # sand/e; wooded/m (sin Moe-Eye WP); metro día/l.
+        self.assertNotIn("Activate 5 Levers", by_goal)
         self.assertEqual(by_goal["Activate 2 Levers"]["kingdom"], "sand")
         self.assertEqual(by_goal["Activate 2 Levers"]["progression"], "e")
-        self.assertEqual(by_goal["Activate 3 Levers"]["kingdom"], "sand")
+        self.assertEqual(by_goal["Activate 3 Levers"]["kingdom"], "wooded")
         self.assertEqual(by_goal["Activate 3 Levers"]["progression"], "m")
-        self.assertEqual(by_goal["Activate 4 Levers"]["progression"], "e")
-        self.assertEqual(by_goal["Activate 5 Levers"]["progression"], "l")
+        self.assertEqual(by_goal["Activate 4 Levers"]["kingdom"], "metro")
+        self.assertEqual(by_goal["Activate 4 Levers"]["progression"], "l")
+        # P-Switches: range [2,3,4] (2 Lake ≈ gratis). Ruta Lake→Sand WP→Metro;
+        # lista sigue en historia (Sand antes que Lake).
+        self.assertNotIn("Activate 1 P-Switches", by_goal)
+        self.assertEqual(by_goal["Activate 2 P-Switches"]["kingdom"], "lake")
+        self.assertEqual(by_goal["Activate 2 P-Switches"]["progression"], "m")
+        self.assertEqual(by_goal["Activate 3 P-Switches"]["kingdom"], "sand")
+        self.assertEqual(by_goal["Activate 3 P-Switches"]["progression"], "m")
+        self.assertEqual(by_goal["Activate 4 P-Switches"]["kingdom"], "metro")
+        self.assertEqual(by_goal["Activate 4 P-Switches"]["progression"], "l")
+        from catalog_lib import CATALOG_DIR
+
+        ref = json.loads(
+            (CATALOG_DIR / "goals_referencia.json").read_text(encoding="utf-8")
+        )
+        g_lv = next(
+            g for g in ref["goals"] if g["goal"] == "Activate {{X}} Levers"
+        )
+        self.assertEqual(g_lv.get("range"), [2, 3, 4])
+        g_ps = next(
+            g for g in ref["goals"] if g["goal"] == "Activate {{X}} P-Switches"
+        )
+        self.assertEqual(g_ps.get("range"), [2, 3, 4])
+        lista_ps = g_ps.get("lista") or []
+        self.assertEqual(lista_ps[0]["kingdom"], "sand")  # historia: Sand antes
+        self.assertEqual(lista_ps[1]["kingdom"], "lake")
         # GP Switches: seaside TC1 Late (l), no overlap l,n.
         self.assertEqual(
             by_goal["Activate 3 Ground-Pound Switches"]["progression"], "l"
@@ -760,10 +835,23 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         # Hint Art Seaside/Snow: luna base → l (no n del puente).
         self.assertEqual(by_goal["Seaside Hint Art Moon"]["progression"], "l")
         self.assertEqual(by_goal["Snow Hint Art Moon"]["progression"], "l")
+        # Key Moons: primera = Sand WP / Lake base → Mid (nunca Early).
+        self.assertEqual(by_goal["1 Key Moon"]["progression"], "m")
+        self.assertEqual(by_goal["1 Key Moon"]["kingdom"], "")
+        self.assertEqual(by_goal["2 Key Moons"]["progression"], "m")
+        self.assertEqual(by_goal["3 Key Moons"]["progression"], "l")
+        self.assertEqual(by_goal["4 Key Moons"]["progression"], "n")
         # Glydon: m / l / n (Combined m,l,n; lost puente a Late).
         self.assertEqual(by_goal["1 Glydon Moon"]["progression"], "m")
         self.assertEqual(by_goal["2 Glydon Moons"]["progression"], "l")
         self.assertEqual(by_goal["3 Glydon Moons"]["progression"], "n")
+        # Goomba: Cap/Cascade sin captura; Sand #48 mid + #35 wp → umbral 1 Mid.
+        self.assertEqual(by_goal["1 Goomba Moon"]["progression"], "m")
+        self.assertEqual(by_goal["1 Goomba Moon"]["lockout"], "m")
+        self.assertEqual(by_goal["3 Goomba Moons"]["lockout"], ["m", "l"])
+        self.assertEqual(by_goal["5 Goomba Moons"]["lockout"], ["l", "n"])
+        self.assertEqual(by_goal["7 Goomba Moons"]["progression"], "n")
+        self.assertEqual(by_goal["7 Goomba Moons"]["lockout"], "n")
         # Regionals (lista sin avail): progression = emparejado Combined, no e falso.
         # Sand Ice: Ice Cave 4 → e; 8/11 templo → m.
         self.assertEqual(by_goal["4 Sand Ice Regional Coins"]["progression"], "e")
@@ -772,21 +860,23 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         self.assertEqual(by_goal["4 Sand Jaxi Regional Coins"]["progression"], "e")
         self.assertEqual(by_goal["8 Sand Jaxi Regional Coins"]["progression"], "e")
         self.assertEqual(by_goal["12 Sand Jaxi Regional Coins"]["progression"], "e")
-        self.assertEqual(by_goal["4 Sand Ruins Regional Coins"]["progression"], "e")
-        self.assertEqual(by_goal["8 Sand Ruins Regional Coins"]["progression"], "e")
+        # Sin umbral 4 (casi gratis); range 6/9/12/15 (no 16).
+        self.assertNotIn("4 Sand Ruins Regional Coins", by_goal)
+        self.assertNotIn("16 Sand Ruins Regional Coins", by_goal)
+        self.assertEqual(by_goal["6 Sand Ruins Regional Coins"]["progression"], "e")
+        self.assertEqual(by_goal["9 Sand Ruins Regional Coins"]["progression"], "e")
         self.assertEqual(by_goal["12 Sand Ruins Regional Coins"]["progression"], "e")
-        self.assertEqual(by_goal["16 Sand Ruins Regional Coins"]["progression"], "e")
+        self.assertEqual(by_goal["15 Sand Ruins Regional Coins"]["progression"], "e")
         self.assertEqual(by_goal["45 Sand Regional Coins"]["progression"], "e")
         # Totales de reino: Combined progression (regionals no refinan por avail).
-        self.assertEqual(by_goal["30 Lake Regional Coins"]["progression"], "e")
+        self.assertEqual(by_goal["30 Lake Regional Coins"]["progression"], "m")
         self.assertEqual(by_goal["45 Seaside Regional Coins"]["progression"], "l")
         self.assertEqual(by_goal["30 Luncheon Regional Coins"]["progression"], "l")
         self.assertEqual(by_goal["45 Luncheon Regional Coins"]["progression"], "l")
         self.assertEqual(by_goal["20 Snow Regional Coins"]["progression"], "l")
         # Combined [l,n] + progressive_ranges: 20/25→l, 30/35→n.
         self.assertEqual(by_goal["35 Snow Regional Coins"]["progression"], "n")
-        self.assertEqual(by_goal["50 Wooded Regional Coins"]["progression"], "e")
-        # Combined [e,m] + progressive_ranges: 50/55→e, 60/65→m.
+        self.assertEqual(by_goal["50 Wooded Regional Coins"]["progression"], "m")
         self.assertEqual(by_goal["65 Wooded Regional Coins"]["progression"], "m")
         self.assertEqual(
             by_goal["10 Snow Shiveria Regional Coins"]["progression"], "l"
@@ -795,11 +885,13 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
             by_goal["30 Snow Shiveria Regional Coins"]["progression"], "l"
         )
         # Fijas rellenadas.
-        self.assertEqual(by_goal["Lake Moon Rock"]["progression"], "e")
-        self.assertEqual(by_goal["Lake Talkatoo"]["progression"], "e")
-        # Destructible: sand/e; wooded mid/wp→m; lost/m.
+        self.assertEqual(by_goal["Lake Moon Rock"]["progression"], "m")
+        self.assertEqual(by_goal["Lake Talkatoo"]["progression"], "m")
+        # Destructible: sand/e; wooded mid/wp→m (sin Early); lost/m.
         self.assertEqual(by_goal["1 Destructible Block Moon"]["progression"], "e")
         self.assertEqual(by_goal["3 Destructible Block Moons"]["progression"], "m")
+        self.assertEqual(by_goal["3 Destructible Block Moons"]["lockout"], "m")
+        self.assertEqual(by_goal["3 Destructible Block Moons"]["kingdom"], "wooded")
         self.assertEqual(by_goal["5 Destructible Block Moons"]["progression"], "m")
         # Spark Pylon curado: cap/metro (Bowser fuera; no hace falta la 5ª).
         self.assertEqual(by_goal["2 Spark Pylon Moons"]["kingdom"], "cap")
@@ -813,6 +905,12 @@ class GoalsIndividualesCatalogTests(unittest.TestCase):
         self.assertEqual(
             by_goal["1 Seed Moon (No Time Travel)"]["progression"], "e"
         )
+        # Minigame: solo early inequívoco → sand; umbrales altos = elección libre.
+        self.assertEqual(by_goal["2 Minigame Moons"]["kingdom"], "sand")
+        self.assertEqual(by_goal["2 Minigame Moons"]["progression"], "e")
+        self.assertEqual(by_goal["4 Minigame Moons"]["kingdom"], "")
+        self.assertEqual(by_goal["6 Minigame Moons"]["kingdom"], "")
+        self.assertEqual(by_goal["8 Minigame Moons"]["kingdom"], "")
         # Rabbit: max(range) < pool → sin reino (grupo de zona).
         rabbit = {
             r["goal"]: r

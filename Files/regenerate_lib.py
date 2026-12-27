@@ -6,6 +6,7 @@ Si nada relevante cambió desde la última corrida, se omiten pasos (y sus depen
 """
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import time
@@ -69,6 +70,27 @@ def fingerprint_paths(
                     cache[rel] = digest
             out[rel] = digest
     return dict(sorted(out.items()))
+
+
+def invalidate_fingerprint_cache(
+    patterns: tuple[str, ...],
+    cache: dict[str, str] | None,
+) -> None:
+    """Quita del caché las rutas que un paso acaba de poder reescribir."""
+    if not cache:
+        return
+    to_drop: list[str] = []
+    for rel in cache:
+        for pattern in patterns:
+            if any(ch in pattern for ch in "*?[]"):
+                if fnmatch.fnmatch(rel, pattern):
+                    to_drop.append(rel)
+                    break
+            elif rel == pattern:
+                to_drop.append(rel)
+                break
+    for rel in to_drop:
+        cache.pop(rel, None)
 
 
 def outputs_ready(outputs: tuple[str, ...]) -> bool:
@@ -523,10 +545,25 @@ def _execute_pipeline_step(
     if code != 0:
         print(f"  FALLO ({code}) tras {elapsed:.1f}s")
         return code, False
+    invalidate_fingerprint_cache(step.outputs, fp_cache)
+    if step.id == "stamp_combined":
+        invalidate_fingerprint_cache(step.inputs, fp_cache)
     record_step_success(step, state, fp_cache)
     save_state(state)
     print(f"  ok ({elapsed:.1f}s)")
     return None, _step_success_marks_dirty(step, before_combined)
+
+
+def snapshot_state_fingerprints(
+    steps: list[RegenerateStep],
+    state: dict[str, Any],
+) -> None:
+    """Alinea huellas al árbol final: un paso posterior puede reescribir inputs previos."""
+    fp_cache: dict[str, str] = {}
+    recorded = state.setdefault("steps", {})
+    for step in steps:
+        if step.id in recorded:
+            record_step_success(step, state, fp_cache)
 
 
 def run_pipeline(
@@ -572,5 +609,6 @@ def run_pipeline(
         ran += 1
 
     if not dry_run and ran:
+        snapshot_state_fingerprints(steps, state)
         save_state(state)
     return 0, ran, skipped, total

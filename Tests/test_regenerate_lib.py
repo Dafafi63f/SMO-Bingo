@@ -9,8 +9,11 @@ from unittest.mock import patch
 from regenerate_lib import (
     RegenerateStep,
     build_steps,
+    fingerprint_paths,
+    invalidate_fingerprint_cache,
     load_state,
     record_step_success,
+    snapshot_state_fingerprints,
     step_input_fingerprint,
     step_needs_run,
 )
@@ -89,6 +92,54 @@ class RegenerateLibTests(unittest.TestCase):
         fps = step_input_fingerprint(step)
         self.assertNotIn("Catalog/palabras_inventario.json", fps)
         self.assertIn("Files/regenerate_lib.py", fps)
+
+    def test_invalidate_cache_sees_rewritten_output(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "out.json"
+            target.write_text("a", encoding="utf-8")
+            cache: dict[str, str] = {}
+            with patch("regenerate_lib.ROOT", root):
+                first = fingerprint_paths(("out.json",), cache)
+                target.write_text("b", encoding="utf-8")
+                stale = fingerprint_paths(("out.json",), cache)
+                self.assertEqual(first, stale)
+                invalidate_fingerprint_cache(("out.json",), cache)
+                fresh = fingerprint_paths(("out.json",), cache)
+            self.assertNotEqual(first, fresh)
+
+    def test_snapshot_realigns_inputs_after_later_rewrite(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hub = root / "hub.json"
+            hub.write_text("v1", encoding="utf-8")
+            step = RegenerateStep(
+                "individuales",
+                "individuales",
+                ("hub.json",),
+                ("out.json",),
+                lambda: 0,
+            )
+            (root / "out.json").write_text("ok", encoding="utf-8")
+            state: dict = {"version": 1, "steps": {}}
+            with patch("regenerate_lib.ROOT", root):
+                record_step_success(step, state)
+                hub.write_text("v2", encoding="utf-8")
+                needs, reason = step_needs_run(
+                    step, state=state, force=False, upstream_dirty=False
+                )
+                self.assertTrue(needs)
+                self.assertIn("inputs changed", reason)
+                snapshot_state_fingerprints([step], state)
+                needs, reason = step_needs_run(
+                    step, state=state, force=False, upstream_dirty=False
+                )
+            self.assertFalse(needs)
+            self.assertEqual(reason, "up to date")
 
     def test_load_state_missing_file(self) -> None:
         with patch("regenerate_lib.STATE_PATH", Path("/nonexistent/state.json")):

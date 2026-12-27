@@ -19,6 +19,9 @@ Descarga estable (Release GitHub): [Super-Mario-Odyssey-Combined.json](https://g
 Datos derivados (grupos, líneas, icons, referencia, zonas): `Catalog/`.
 Colas de revisión (`zonas_revision`, `review_findings`) son **locales** (gitignored).
 
+Comparación **qué ve la página vs qué es solo el simulador local**:
+`Simulator/README.md` → sección *Lockout.live vs local*.
+
 ## Restricciones al crear una goal (lockout.live)
 
 Referencia oficial: [Schema Reference](https://wiki.lockout.live/lockout/creators/schema). Resumen práctico para Combined / cualquier set SMO:
@@ -39,7 +42,7 @@ Referencia oficial: [Schema Reference](https://wiki.lockout.live/lockout/creator
 | Campo | Límites | Notas |
 |---|---|---|
 | `individual_limit` | 1–99; **≤ `len(range)`** | Cuántas veces puede salir la misma goal (cada copia usa un valor distinto de `range`). Sin `range` ⇒ efectivo 1. |
-| `progressive_ranges` | bool | Si true: umbrales bajos en posiciones tempranas, altos en tardías. Solo tiene sentido con **varios** valores en `range` (y en Combined solo lo activamos si además hay 2+ `progression`). Lockout reparte umbrales↔zonas por **solape de intervalos** en `[0,1)`: zona `e` de `m` cubre `[e/m,(e+1)/m)` y umbral `r` de `n` cubre `[r/n,(r+1)/n)`; entran si se solapan. Ejemplos: `n=3,m=2` → e={0,1}, m={1,2} (el del medio en overlap); `n=4,m=2` → e={0,1}, m={2,3} (**sin** overlap). En `goals_individuales`: `progression` = avail→borde; `lockout` = este emparejado (str o lista). Sin reino → `blank_reino` (aunque `progression` vaya vacío). Con reino, overlap en `progression` → lista. Multi-reino con `max(range) <` pool → kingdom blank; `max(range)==pool` sella el último umbral blank al reino final. Warp-Painting con varias entradas → `blank_reino` + progression de entrada (lista); Metro/Mushroom conservan reino. |
+| `progressive_ranges` | bool | Si true: umbrales bajos en posiciones tempranas, altos en tardías cuando la goal puede salir **más de una vez**. En Combined solo con `individual_limit=2` (`len(range)≥3`); con 1 copia el atributo no se escribe. Lockout reparte umbrales↔zonas por **solape de intervalos** en `[0,1)`: zona `e` de `m` cubre `[e/m,(e+1)/m)` y umbral `r` de `n` cubre `[r/n,(r+1)/n)`; entran si se solapan. Ejemplos: `n=3,m=2` → e={0,1}, m={1,2} (el del medio en overlap); `n=4,m=2` → e={0,1}, m={2,3} (**sin** overlap). En `goals_individuales`: `progression` = avail→borde; `lockout` = este emparejado (str o lista). Sin reino → `blank_reino` (aunque `progression` vaya vacío). Con reino, overlap en `progression` → lista. Multi-reino con `max(range) <` pool → kingdom blank (globales con elección libre; override puede fijar un umbral inequívoco, p. ej. Minigame 2→sand, y dejar el resto blank); `max(range)==pool` sella el último umbral blank al reino final. Warp-Painting con varias entradas → `blank_reino` + progression de entrada (lista); Metro/Mushroom conservan reino. |
 | `weighting` | 1–100 (default 100) | Probabilidad de entrar al pool de generación. |
 | `tooltip` | ≤ 120 chars; admite `{{X}}` | Texto al hover. |
 | `tag` | ≤ 20, `snake_case`, en `tag_names` | Exclusión: como máximo una goal del tag en el tablero. |
@@ -74,24 +77,54 @@ catálogo) y **`lockout`** (emparejado Lockout de Combined con
 `progressive_ranges`; str o lista si overlap). Pueden diferir (Cheep
 `m`/`l`/`l` vs `m`/`["m","l"]`/`l`) o coincidir (Lake Moons todo `e`).
 Combined compacta las letras de `progression` (p. ej. Cheep → `["m","l"]`).
-Cap/Cascade `e` (2); Sand/Lake/Wooded `e,m` (3);
-Lost (+Cloud Kingdom + Metro noche hasta 1ª multi) borde `m,l` (goals del
-tramo Mid a menudo solo `m`);
+Cap/Cascade `e` (2); Sand `e,m` (3);
+Lake/Wooded/Lost (+Cloud Kingdom + Metro noche hasta 1ª multi) en `m`
+(Lake/Wooded **sin** `e`: al principio de Rush solo Cap/Cascade/Sand);
 Metro día / Snow/Seaside/Luncheon(+Mushroom) `l,n`;
 Ruined/Bowser/Moon `n`.
 Techo Mid (`run_tier_ceiling.m`) = **lost** para que Rush tras Wooded
 siga en ese tramo (no salte a Metro día).
-Lake/Wooded conservan el puente `e,m` pero con **weighting 70** (Sand/Cap/Cascade a 100) para no abrir Rush Early.
-Luncheon/Mushroom en `l,n` van a **75** (Snow/Seaside/Metro día a 95): mismo rol de fork Late.
-Dentro de un mismo `progression`, el peso baja según disponibilidad del umbral mínimo del pool: **base → mid_story (−10) → world_peace (−20)** (más peso = más probable en el pool).
-`revisit` = **base del siguiente reino** (Cap/Cascade→Sand; Lost→Metro): Cap/Cascade pesan con Sand; Lost revisit usa el puente Metro (`l,n`) para el peso.
+
+**Lockout solo tiene `progression` + `weighting`.** Cálculo interno
+(`Files/apply_progression_accessibility.py`):
+
+| Campo | Rol |
+|---|---|
+| `progression` | Cuándo **puede** salir (borde de reino + disponibilidad + overrides) |
+| `weighting` | `base(zonas) − pace(reino) − avail − extra(goal)` |
+
+Así, al abrir Mid el pool favorece Lake (pace bajo) frente a Lost/Cloud
+(pace alto + extra en bosses). Igual en Late: Snow/Seaside > Luncheon.
+Dentro del mismo puente: **base → mid_story/revisit (−10) → world_peace (−20)**.
+`revisit` = **2ª zona del puente** para progression; para **peso** sigue siendo
+base del siguiente reino (Cap/Cascade→Sand; Lost→Metro).
+Puentes con hueco (`e,l` / `e,n` / `m,n`) pesan menos que los adyacentes
+(`e,m` / `m,l` / `l,n`); Endgame puro (`n`) ~70 frente a totales emln ~40.
+
+**Disponibilidad → zona (puente de 2 letras):** el pool del hub
+(`moons[]` / `lista[]` con `kingdom` + `disponibilidad`) manda. Con borde
+de 2 zonas (Sand `e,m`, Luncheon `l,n`, …):
+
+| Disponibilidad | Zona |
+|---|---|
+| `base` | 1ª |
+| `mid_story` / `world_peace` / `revisit` | 2ª |
+
+Así **2 Sand Multi-Moons** (Hole mid_story) no entra en Early. Goals
+`Multi-Moon[[s]]` cuentan 1 por multiluna al repartir umbrales (no ×3 Odyssey).
+
+En el hub `goals_referencia` (no en Combined): campos **`kingdom`**,
+**`disponibilidad`** y **`rush`** (entero `Z*1e7+K*1e5+D*1e4+B*100+T`;
+cada texto entra por tabla campo→código en `Files/rush_meta.py`). Varias
+goals pueden compartir el mismo `rush`.
 
 | Ejemplo | `range` | `progression` | Lectura |
 |---|---|---|---|
 | Lost Butterfly / Metro Night Moons | fijo / `[2,4,6]` | `m` | Tramo Mid (Lost / Cloud / Metro noche) → board **lost** |
 | Metro Taxi / Moons (día) | … | `l,n` | Metro día (Late↔Endgame) |
-| Sand Story Moons | `[2]` | `e,m` | Puente Early↔Mid (weight 100) |
-| Lake / Wooded … | fijo/`{{X}}` | `e,m` | Mismo puente; weight 70 (no primer Rush) |
+| Sand Story Moons | `[2]` | `e` | Story base → Early |
+| 2 Sand Multi-Moons | (umbrales `[1,2]`) | `e`/`m` | 1=base→e; 2=mid_story→m |
+| Lake / Wooded … | fijo/`{{X}}` | `m` | Mid; weight 70 (no abren Early) |
 | Seaside Uproot Moons | `[2]` | `l,n` | Puente Late↔Endgame (Snow/Seaside/…) |
 | Luncheon / Mushroom … | fijo/`{{X}}` | `l,n` | Mismo puente |
 | All Regional Coins… Large/Small Kingdom | `[1]` / `[1,2]` | `e,m,l,n` | Totales multi-zona |
@@ -102,7 +135,7 @@ Eso **no es un error de schema**. El puente vive en `progression` (y weighting),
 
 Independiente de `len(range)`:
 
-1. **Totales / agregados** (`Total Moons`, `Unique Captures`, `All … in {{X}} Kingdoms`, Large/Small Regional, …) → siempre `e,m,l,n` (weighting ~55).
+1. **Totales / agregados** (`Total Moons`, `Unique Captures`, `All … in {{X}} Kingdoms`, Large/Small Regional, …) → siempre `e,m,l,n` (weighting ~40; bajos para no ahogar Early/Endgame).
 2. **Moontype** (u otros pools transversales) con reinos en las **4 zonas naturales** → `e,m,l,n` (ej. Ground Pound, Treasure Chest, Destructible Blocks, Outfit Door), **salvo** si el min del `range` no es completable en Early (Hint-Arts / Warp-Painting → `m,l,n`).
 3. Moontype con muchos reinos pero solo 2–3 zonas naturales → progression = esas zonas (Poochy/Rocket Flower `l,n`; Rabbit Chase `m,l,n`).
 4. Prefijo de reino (`Sand Ground Pound`, …) → puente mono-reino, no global.
@@ -134,4 +167,4 @@ Export derivado de `goals_referencia.json` para consultar cada template con rein
 - Regenerar: `python Files/export_goals_individuales.py` o `regenerate_all.py`.
 - Índice de catálogos: `Catalog/README.md`.
 
-Cambios y pendientes del repo: [`README.md`](../README.md#cambios-recientes-2026-09).
+Cambios y pendientes del repo: [`README.md`](../README.md#cambios-recientes).

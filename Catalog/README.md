@@ -6,7 +6,7 @@ JSON derivados y fuentes manuales del proyecto SMO Bingo. **No editar a mano** l
 
 | Ruta | Rol |
 |---|---|
-| `../Bingos/Super Mario Odyssey-Combined-YYYY-MM-DD.json` | Objetivos lockout.live (editar aquí; actual ≈ `2026-09-13`) |
+| `../Bingos/Super Mario Odyssey-Combined-YYYY-MM-DD.json` | Objetivos lockout.live (editar aquí; actual ≈ `2026-12-27`) |
 
 ## Revisión vs fuente (agentes)
 
@@ -92,8 +92,8 @@ Lunas: `zone` solo al curar/ver en `zonas_inventario` (no en `lunas-objetivos`).
 Por cada template Combined (bloques en orden):
 
 1. **Identidad** — `orden`, `goal`
-2. **Combined/Rush** — `range`, `progression`, …
-3. **Tablero** — categorías, icons
+2. **Combined/Rush** — `range`, `progression`, **`kingdom`**, **`disponibilidad`**, **`rush`** (entero ponderado; textos → códigos), limits…
+3. **Tablero** — categorías, icons, weighting, tooltip
 4. **Pool** — `bingo_groups`, `notas`, `individuales[]`, **`pool`**
 5. **Tags (solo `pool=moons`)** — `tags[]` = intersección temática del pool
    (o `moon_tag` del grupo si `apply_moon_tag=False`). En cada fila de
@@ -101,6 +101,12 @@ Por cada template Combined (bloques en orden):
    `false` = está en el pool pero sin la tag (espejo de `goal=false` en
    capturas/tags cuando la luna es solo-tag).
 6. **Detalle pool** — `pool_summary` / `lista_summary` (incl. `n_moons`) → `moons[]` o `lista[]` al final
+
+`kingdom` / `disponibilidad` / `rush` son **solo hub** (lockout no admite custom).
+`rush = Z*1e7 + K*1e5 + D*1e4 + B*100 + T` con tablas texto→código en
+`Files/rush_meta.py` (zona, reino, disponibilidad, familia de tablero, tag).
+Varias goals pueden compartir `rush`; el resto de campos las distingue.
+Regenerar con `export_goals_referencia.py`.
 
 Regenerar resúmenes: `python Files/export_goals_referencia.py` + `enrich_goals_referencia.py`.
 

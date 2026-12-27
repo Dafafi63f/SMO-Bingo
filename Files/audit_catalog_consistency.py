@@ -50,6 +50,17 @@ def _check_individuales_vs_referencia() -> None:
     flat_n = int(ind.get("n_goals") or 0)
     if flat_n <= 0:
         CRITICAL.append("goals_individuales n_goals inválido o vacío")
+    goals = [g for g in (ref.get("goals") or []) if isinstance(g, dict)]
+    con_ind = sum(1 for g in goals if g.get("individuales"))
+    if goals and con_ind == 0:
+        CRITICAL.append(
+            "goals_referencia sin individuales[]: correr "
+            "Files/enrich_goals_referencia.py (o export_goals_individuales)"
+        )
+    elif goals and con_ind < ref_n:
+        WARN.append(
+            f"goals_referencia individuales[] parcial: {con_ind}/{ref_n} templates"
+        )
 
 
 def _check_lockout_inverted() -> None:
