@@ -26,6 +26,10 @@ from Grafico.tema import (
 from Grafico.texto import dibujar_texto
 from Grafico.ui import Boton, colores_boton, tooltip_de_botones
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # Misma fila que el TFG: pausa · diarios · info · feedback · opciones.
 # Ayuda (A) e historial (H) siguen por teclado / desde info.
 TIPOS_BARRA: tuple[str, ...] = (

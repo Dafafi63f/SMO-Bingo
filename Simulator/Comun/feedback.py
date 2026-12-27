@@ -22,6 +22,10 @@ from Comun.rutas import (
     ruta_feedback_para_usuario,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 CATEGORIAS_FEEDBACK: list[tuple[str, str]] = [
     ("bug", "Error o fallo del juego"),
     ("sugerencia", "Sugerencia de mejora"),

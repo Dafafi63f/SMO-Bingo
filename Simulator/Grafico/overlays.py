@@ -33,6 +33,10 @@ from Grafico.ui import (
     rects_botones_apilados,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 __all__ = [
     "OverlayOpciones",
     "OverlayPanel",

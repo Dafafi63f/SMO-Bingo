@@ -12,6 +12,10 @@ from unittest.mock import patch
 
 from Tests.simulator_support import ensure_simulator_path
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 ensure_simulator_path()
 
 from Comun.emojis_ui import con_emoji, etiqueta  # noqa: E402

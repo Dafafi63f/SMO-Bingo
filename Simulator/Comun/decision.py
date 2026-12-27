@@ -45,6 +45,10 @@ from Comun.rush_hub import (
 )
 from Comun.zonas import progreso_posicion, zona_cubre
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # --- Pesos (v2) ---------------------------------------------------------------
 
 PESO_ZONA = 3.5          # Z vs momento de la run + progression

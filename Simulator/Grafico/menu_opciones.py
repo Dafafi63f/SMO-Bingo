@@ -44,6 +44,10 @@ from Grafico.ui import (
     rect_boton_etiqueta,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 _LBL_DATOS_COMPACTO = "Datos locales:"
 
 

@@ -9,6 +9,10 @@ from typing import Literal
 
 import pygame
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 FamiliaFuente = Literal["texto", "simbolos", "emoji"]
 
 _CACHE: dict[tuple[FamiliaFuente, int, bool], pygame.font.Font] = {}

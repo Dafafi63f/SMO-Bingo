@@ -51,6 +51,10 @@ from Grafico.ui import (
     texto_portapapeles,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 _PAD_PANEL = 20
 _ALTO_CTRL = 40
 _ANCHO_BTN_CICLO = 44

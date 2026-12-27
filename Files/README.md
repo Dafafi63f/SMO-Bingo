@@ -18,7 +18,8 @@ volver a forzar una corrida completa sin `--force`.
 
 | Script | Rol |
 |--------|-----|
-| `catalog_lib.py` | Helpers compartidos (paths, Combined, tags, caches) |
+| `catalog_lib.py` | Helpers compartidos (paths, Combined, tags, caches en memoria) |
+| `propia_cache.py` | Cada módulo borra solo su bytecode al salir |
 | `goal_list_lib.py` | `goal_lists.json` (ids, zone strip, listas contables) |
 | `ranges_tools.py` | Rangos progresivos (`reasonable_range`, `SINGLE_VALUE_OK`) |
 | `sync_objective_moon_groups.py` | Specs → `bingo_groups` (goals Combined ↔ lunas); incl. grupos `wedding`, `bloom_flower`, `cappy`, … |

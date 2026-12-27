@@ -24,6 +24,10 @@ from apply_progression_accessibility import (
 )
 from catalog_lib import STORY_ORDER, _CLOUD_KINGDOM
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # Combos mono-reino: Cap/Cascade=e; Sand=e,m; Lake/Wooded/Lost=m; Metro=l; …
 ALLOWED_BORDER_COMBOS = {
     ("e",),

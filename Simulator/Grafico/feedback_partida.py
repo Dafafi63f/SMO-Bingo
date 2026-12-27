@@ -9,6 +9,10 @@ import pygame
 from Grafico.tema import ANCHO, COLOR_ERROR, COLOR_OK, COLOR_TEXTO_PANEL
 from Grafico.texto import dibujar_texto
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 SEGUNDOS_FEEDBACK_ACIERTO = 1.6
 SEGUNDOS_FEEDBACK_FALLO = 2.2
 

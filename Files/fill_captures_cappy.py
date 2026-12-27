@@ -38,6 +38,10 @@ from catalog_lib import (
 from export_lunas_tags import export_lunas, export_tags
 from mariowiki_guides import MARIOWIKI_URLS, load_capture_guides
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # Captura tiene prioridad sobre cappy si ambos aparecen.
 CAPTURE_PATTERNS = [
     re.compile(p, re.I)

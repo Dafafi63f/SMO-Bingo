@@ -57,6 +57,10 @@ from catalog_lib import (
 )
 from mariowiki_guides import load_capture_guides
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 OUT_JSON = CATALOG_DIR / "capturas_lunas.json"
 
 # Lista in-game in-scope (sin postgame / Picture Match).

@@ -7,6 +7,10 @@ from typing import Literal
 
 from Comun.preferencias import emojis_habilitados
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 PosicionEmoji = Literal["inicio", "fin", "simetrico"]
 
 

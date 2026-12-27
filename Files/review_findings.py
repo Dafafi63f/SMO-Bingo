@@ -39,6 +39,10 @@ from export_combined_meta import GOAL_ICON_REMAP
 # Reutiliza la auditoría CRITICAL/WARN existente.
 import audit_catalog_consistency as _audit
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 SEVERITY_INFO = "info"
 SEVERITY_REVIEW = "review"
 SEVERITY_WARN = "warn"

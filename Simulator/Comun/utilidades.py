@@ -23,6 +23,10 @@ from Comun.rutas import (
     ruta_preferencias,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 __all__ = [
     "ResumenBorrado",
     "borrar_txt_feedback",

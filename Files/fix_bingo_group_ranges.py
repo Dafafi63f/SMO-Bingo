@@ -32,6 +32,10 @@ from catalog_lib import (
     write_catalog_json,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 FULL_PROGRESSION = list(ZONE_ORDER)  # e, m, l, n
 RANGE_LEN = 4
 GOAL_X_PREFIX = "{{X}} "

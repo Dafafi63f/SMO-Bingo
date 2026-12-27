@@ -31,6 +31,10 @@ from goal_list_lib import (
     write_goal_lists,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 ZONAS_INVENTARIO_PATH = CATALOG_DIR / "zonas_inventario.json"
 LUNAS_PATH = CATALOG_DIR / "lunas-objetivos.json"
 

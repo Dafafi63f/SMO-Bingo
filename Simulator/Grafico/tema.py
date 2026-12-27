@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 ANCHO = 960
 ALTO = 720
 FPS = 60

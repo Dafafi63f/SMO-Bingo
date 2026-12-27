@@ -8,6 +8,10 @@ Mezcla por set (simulador): transición eee → … → nnn en 10 recetas
 
 from __future__ import annotations
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # Intervalos [lo, hi) en progreso 0–1. Solapes intencionados (wiki board-gen).
 ZONAS: dict[str, tuple[float, float]] = {
     "e": (0.0, 0.40),

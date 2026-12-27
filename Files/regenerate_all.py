@@ -24,6 +24,10 @@ import sys
 
 from regenerate_lib import run_pipeline
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)

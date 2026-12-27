@@ -67,6 +67,10 @@ from catalog_lib import (
 )
 from export_capturas_lunas import CAPTURE_LIST
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 FULL_ZONE_PROGRESSION = list(ZONE_ORDER)  # e, m, l, n
 
 GOAL_CAPPY_MOONS = "{{X}} Cappy Moons"

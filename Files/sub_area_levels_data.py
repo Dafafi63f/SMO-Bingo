@@ -9,6 +9,10 @@ Sin Wire Neighborhood / Cold Room / Simmering Room / Folding Screen
 
 from __future__ import annotations
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 SUB_AREA_LEVELS: list[dict] = [
     {
         "kingdom": "cap",

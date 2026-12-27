@@ -10,7 +10,7 @@ LIMPIAR (default)
   • Data/ regenerable (informes, historial, prefs, stats)
   • Nunca toca creador_privado.json (SMTP)
   • Nunca toca colas de revisión (zonas_revision, review_findings)
-  • caches (__pycache__, .regenerate_state.json)
+  • caches (__pycache__, .mypy_cache, .pytest_cache, .regenerate_state.json)
 
 REGENERAR
   • stamp Combined (colas de revisión: solo a mano vía Files/*.py)
@@ -30,6 +30,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DIR_FILES = ROOT / "Files"
 DIR_SIM = ROOT / "Simulator"
+_files_str = str(DIR_FILES)
+if _files_str not in sys.path:
+    sys.path.insert(0, _files_str)
+
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
 
 FICHERO_REGENERATE_STATE = ".regenerate_state.json"
 
@@ -108,6 +115,12 @@ def limpiar_caches_python() -> ResumenBorrado:
             continue
         if path.is_file():
             _borrar_path(path, resumen)
+    for nombre in (".mypy_cache", ".pytest_cache"):
+        for path in ROOT.rglob(nombre):
+            if any(part in skip for part in path.parts):
+                continue
+            if path.is_dir():
+                _borrar_path(path, resumen)
     return resumen
 
 
@@ -164,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser(
         "limpiar-caches",
-        help="Borra .regenerate_state.json + __pycache__ / *.pyc",
+        help="Borra .regenerate_state.json + __pycache__ / *.pyc / .mypy_cache / .pytest_cache",
     )
     sub.add_parser(
         "limpiar-simulador",

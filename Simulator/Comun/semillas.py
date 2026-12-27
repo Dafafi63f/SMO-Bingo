@@ -5,6 +5,10 @@ from __future__ import annotations
 import secrets
 from datetime import date, datetime, timezone
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 def semilla_diaria(d: date | None = None) -> int:
     """Entero estable por día civil (UTC), formato DDMMYYYY (p. ej. 14092026)."""

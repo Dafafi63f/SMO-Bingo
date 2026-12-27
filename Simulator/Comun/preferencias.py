@@ -13,6 +13,10 @@ from typing import Literal
 
 from Comun.rutas import ruta_preferencias
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 NOMBRE_DEFECTO = "Anonimo"
 DURACION_MIN_MIN = 5
 DURACION_MIN_MAX = 120

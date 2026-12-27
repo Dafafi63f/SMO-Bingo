@@ -6,6 +6,10 @@ import unittest
 from fix_bingo_group_ranges import invent_count_range, invent_count_range_for_len
 from ranges_tools import lockout_high_range_variance
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class InventCountRangeTests(unittest.TestCase):
     def test_tiny_pools(self) -> None:

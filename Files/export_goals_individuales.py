@@ -41,6 +41,10 @@ from catalog_lib import (
 )
 from fix_bingo_group_ranges import METRO_NIGHT_CHECKPOINT_NAMES
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 SRC = CATALOG_DIR / "goals_referencia.json"
 OUT = CATALOG_DIR / "goals_individuales.json"
 GOAL_PLURAL_SUFFIX = "[[s]]"

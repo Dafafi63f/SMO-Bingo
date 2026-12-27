@@ -19,6 +19,10 @@ from lockout_merch_icons import (
     sticker_kingdom,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class LockoutMerchIconsTests(unittest.TestCase):
     def test_combined_stickers_rotation_within_limit(self) -> None:

@@ -15,6 +15,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 FILES_DIR = Path(__file__).resolve().parent
 ROOT = FILES_DIR.parent
 STATE_PATH = FILES_DIR / ".regenerate_state.json"

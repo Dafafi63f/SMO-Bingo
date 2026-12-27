@@ -13,6 +13,10 @@ from Tests.simulator_support import (
     preparar_pygame_dummy,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 ensure_simulator_path()
 
 _REQUIERE_PYGAME = unittest.skipUnless(

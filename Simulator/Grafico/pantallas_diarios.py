@@ -30,6 +30,10 @@ from Grafico.ui import (
     rects_botones_apilados,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 Y_TITULO = Y_INICIO_TITULO
 # Como el TFG: título centrado en Y_TITULO; descripciones midtop debajo.
 Y_DESC_INICIO = Y_TITULO + 54

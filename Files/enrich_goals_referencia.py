@@ -11,6 +11,10 @@ from catalog_lib import CATALOG_DIR, load_catalog, write_catalog_json
 from export_goals_individuales import individuales_by_template
 from export_goals_referencia import finalize_goal_record_order
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 REF = CATALOG_DIR / "goals_referencia.json"
 
 

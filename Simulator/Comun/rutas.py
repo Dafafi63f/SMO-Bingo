@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 _FICHERO_CREADOR_PRIVADO = "creador_privado.json"
 _FICHERO_PREFERENCIAS = "preferencias.json"
 _FICHERO_HISTORIAL = "historial.json"

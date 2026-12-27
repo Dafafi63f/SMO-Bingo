@@ -14,6 +14,10 @@ No es regla dura del repo; ver Bingos/README.md.
 """
 from __future__ import annotations
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # ---------------------------------------------------------------------------
 # reasonable_ranges: valores progresivos con paso uniforme y sensato.
 # ---------------------------------------------------------------------------

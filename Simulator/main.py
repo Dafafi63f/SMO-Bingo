@@ -18,8 +18,15 @@ import sys
 from pathlib import Path
 
 _SIM = Path(__file__).resolve().parent
+_FILES = _SIM.parent / "Files"
 if str(_SIM) not in sys.path:
     sys.path.insert(0, str(_SIM))
+if str(_FILES) not in sys.path:
+    sys.path.insert(0, str(_FILES))
+
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
 
 
 def main() -> None:

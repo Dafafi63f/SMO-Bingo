@@ -24,6 +24,10 @@ from pathlib import Path
 
 from catalog_lib import CATALOG_DIR
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 SOUVENIR_LOCKOUT_COUNT = 13
 SOUVENIR_GAME_COUNT = 22
 STICKER_LOCKOUT_COUNT = 17

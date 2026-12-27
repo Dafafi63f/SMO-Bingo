@@ -31,6 +31,10 @@ from Comun.rush_hub import (
 )
 from Comun.zonas import plan_letras_tablero
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 TOTAL_GOALS = 90
 SETS_FRESCOS = 30
 SETS_RECIRCULO = 20

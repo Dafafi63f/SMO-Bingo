@@ -25,6 +25,10 @@ from catalog_lib import (
     write_catalog_json,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 USER_AGENT = "BingoMoonTagger/1.1 (captures/cappy; +https://www.mariowiki.com)"
 GUIDES_JSON = CATALOG_DIR / "mariowiki_capture_guides.json"
 

@@ -25,6 +25,10 @@ from fix_bingo_group_ranges import (
     PAINTING_CHECKPOINT_PROGRESSION,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 LISTS_PATH = CATALOG_DIR / "goal_lists.json"
 ZONAS_INVENTARIO_PATH = CATALOG_DIR / "zonas_inventario.json"
 # Capturas: capturas_lunas.json / CAPTURE_LIST (no lists.captures).

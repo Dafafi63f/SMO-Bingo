@@ -8,6 +8,10 @@ from catalog_lib import (
     ensure_unique_ascending_range,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class EnsureUniqueAscendingRangeTests(unittest.TestCase):
     def test_dedupes_and_sorts(self) -> None:

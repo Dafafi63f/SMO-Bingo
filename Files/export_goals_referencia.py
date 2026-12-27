@@ -48,6 +48,10 @@ from goal_list_lib import (
     sort_lista_items,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 OUT_JSON = CATALOG_DIR / "goals_referencia.json"
 
 NON_MOON_GOAL_MARKERS = (

@@ -107,7 +107,7 @@ python utilidades.py limpiar-local
 # CI local
 pip install -r requirements-dev.txt
 python -m unittest discover -s Tests -t . -v
-mypy .
+python comprobar_mypy.py
 pre-commit run --all-files
 ```
 
@@ -135,7 +135,7 @@ Archivos que **nunca** deben entrar: ver `.gitignore` (`Simulator/Data/`, colas,
 - Docs: no duplicar changelog fuera de `README.md`.
 - Tests: si tocas generador, decisión, mapa o hub `rush`, los tests del simulador y `test_rush_meta` tienen que seguir cubriendo el contrato de `Simulator/README.md` (cartas↔mapa).
 - UI pygame: verificar de verdad (tests dummy y, si el cambio es visual, arranque). Un screenshot no basta si cambió el flujo.
-- `Files/catalog_lib.py` borra al salir `__pycache__` y la carpeta `agent-tools` del proyecto Cursor de SMO. No ampliar ese acoplamiento.
+- Cada `.py` borra al salir solo su bytecode (`propia_cache`). `catalog_lib` limpia solo caches en memoria propias. `comprobar_mypy.py` corre mypy y borra `.mypy_cache`. No volver a un barrido global desde un solo módulo.
 
 ---
 

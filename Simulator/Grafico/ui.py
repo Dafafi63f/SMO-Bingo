@@ -34,6 +34,10 @@ from Grafico.tema import (
 )
 from Grafico.texto import dibujar_texto, envolver, medir_texto_mixto, texto_requiere_fuentes_mixtas
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 PADDING_BOTON_X = 14
 PADDING_BOTON_Y = 8
 MARGEN_INFERIOR_BOTONES = MARGEN

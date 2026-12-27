@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 def campo_texto_activo(*objetos: object | None) -> bool:
     """True si algún ``campo_*`` de los objetos tiene el foco."""

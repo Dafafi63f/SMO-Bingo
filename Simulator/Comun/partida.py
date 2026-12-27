@@ -9,6 +9,10 @@ from enum import Enum, auto
 from Comun.generador import SETS_FRESCOS, TOTAL_SETS, Celda, TableroRush
 from Comun.preferencias import ModoTimer
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class FasePartida(Enum):
     JUGANDO = auto()

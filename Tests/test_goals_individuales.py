@@ -26,6 +26,10 @@ from export_goals_individuales import (
     seal_full_pool_last_kingdom,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class ProgressionsForEntriesTests(unittest.TestCase):
     """Solape de intervalos lockout.live (GameEditor preview)."""

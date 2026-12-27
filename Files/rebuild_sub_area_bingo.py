@@ -45,6 +45,10 @@ from catalog_lib import (
 )
 from export_lunas_tags import export_lunas
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 OUT_GROUPS = BINGO_GROUPS_PATH
 
 SMO_PAGES: dict[str, str] = {

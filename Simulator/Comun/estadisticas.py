@@ -9,6 +9,10 @@ from typing import Any
 from Comun.partida import formatear_tiempo
 from Comun.rutas import ruta_estadisticas
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 __all__ = [
     "cargar_estadisticas",
     "formatear_panel_estadisticas",

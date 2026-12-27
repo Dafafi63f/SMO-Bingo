@@ -34,7 +34,7 @@ Python 3.14 para el bingo y CI (`.python-version`); herramientas de CI:
 pip install -r requirements-dev.txt
 pip install -r Simulator/requirements.txt   # tests gráficos del simulador
 python -m unittest discover -s Tests -t . -v
-mypy .
+python comprobar_mypy.py
 pre-commit run --all-files
 ```
 

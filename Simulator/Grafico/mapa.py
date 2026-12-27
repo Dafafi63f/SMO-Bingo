@@ -34,6 +34,10 @@ from Grafico.tema import (
 from Grafico.texto import dibujar_texto, dibujar_texto_centro
 from Grafico.ui import Boton, dibujar_panel, rect_boton_etiqueta, tooltip_de_botones
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 _COLOR_CELDA = (255, 255, 255)
 _COLOR_CELDA_HOVER = (235, 242, 255)
 _COLOR_CORRECTA = (120, 210, 150)

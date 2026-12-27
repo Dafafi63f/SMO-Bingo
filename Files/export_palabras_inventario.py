@@ -29,6 +29,10 @@ from catalog_lib import (
     write_catalog_json,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 OUT_JSON = CATALOG_DIR / "palabras_inventario.json"
 
 _FN_BINGO_LINEAS = "bingo_lineas.json"

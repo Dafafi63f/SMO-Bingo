@@ -35,6 +35,10 @@ from export_palabras_inventario import (
     parse_usos,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class CatalogFilesExistTests(unittest.TestCase):
     def test_core_catalog_files(self) -> None:

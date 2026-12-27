@@ -11,6 +11,10 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # Pesos (misma fórmula que Files/rush_meta.py).
 RUSH_W_ZONE = 10_000_000
 RUSH_W_KINGDOM = 100_000

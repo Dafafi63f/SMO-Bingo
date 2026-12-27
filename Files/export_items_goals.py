@@ -30,6 +30,10 @@ from goal_list_lib import (
     resolve_lista_item_source,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 OUT_PATH = CATALOG_DIR / "items_goals.json"
 REF_PATH = CATALOG_DIR / "goals_referencia.json"
 GOAL_TOTAL_STORY_MOONS = "{{X}} Total Story Moons"

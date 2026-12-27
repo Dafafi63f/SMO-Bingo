@@ -6,6 +6,10 @@ import os
 import sys
 from pathlib import Path
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 _ROOT = Path(__file__).resolve().parents[1]
 _SIM = _ROOT / "Simulator"
 

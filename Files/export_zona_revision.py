@@ -40,6 +40,10 @@ from export_zonas_inventario import (
 )
 from goal_list_lib import load_goal_lists, load_zonas_zone_index
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 OUT_PATH = CATALOG_DIR / "zonas_revision.json"
 
 STATUS_OK = "ok"

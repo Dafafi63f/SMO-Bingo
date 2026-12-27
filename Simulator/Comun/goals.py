@@ -6,6 +6,10 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 def _raiz_repo() -> Path:
     return Path(__file__).resolve().parents[2]

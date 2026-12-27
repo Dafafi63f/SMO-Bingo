@@ -1,12 +1,12 @@
 """Shared helpers for SMO bingo moon catalogs and tier counts.
 
-Cache policy: clear_runtime_caches() limpia caches en memoria (tags de
-captura/grupo, goal_lists, …), __pycache__/ del repo y el agent-tools
-temporal de Cursor para este proyecto. Se registra en atexit al importar
-este módulo, así que casi cualquier script del repo (todos importan
-catalog_lib) limpia solo al salir del proceso. Otros módulos pueden
-registrar su propio clear con register_cache_clear(fn) (p. ej.
-goal_list_lib). regenerate_all.py también la llama como último paso.
+Cache policy: clear_runtime_caches() limpia solo caches en memoria de este
+módulo (tags de captura/grupo, …). Otros módulos registran su propio clear
+con register_cache_clear(fn) (p. ej. goal_list_lib, mariowiki_guides).
+El bytecode de cada archivo lo borra ese archivo vía propia_cache.
+.mypy_cache lo borra comprobar_mypy.py al terminar mypy.
+Se registra en atexit al importar este módulo. regenerate_all.py también
+llama a clear_runtime_caches como último paso.
 """
 from __future__ import annotations
 
@@ -14,10 +14,13 @@ import atexit
 import json
 import os
 import re
-import shutil
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
 
 FILES_DIR = Path(__file__).resolve().parent
 ROOT = FILES_DIR.parent
@@ -965,14 +968,11 @@ def register_cache_clear(fn) -> None:
 
 
 def clear_runtime_caches() -> None:
-    """Limpia caches en memoria, __pycache__, .pytest_cache residual y agent-tools temporal.
+    """Limpia caches en memoria de catalog_lib y de módulos registrados.
 
-    Cuándo: tras cualquier script Python del repo (exports, sync, one-shots,
-    -c). Casi todos importan catalog_lib → se registra en atexit, así que al
-    salir del proceso se limpia solo. Si un comando NO importa catalog_lib,
-    ejecutar a mano:
-      python -c "from catalog_lib import clear_runtime_caches; clear_runtime_caches()"
-    regenerate_all.py ya limpia como último paso.
+    No borra __pycache__, .mypy_cache ni otras caches de disco ajenas.
+    Cada archivo borra su bytecode; comprobar_mypy.py borra .mypy_cache.
+    regenerate_all.py llama esto como último paso.
     """
     clear_group_context_tags_cache()
     clear_catalog_moon_caches()
@@ -981,25 +981,9 @@ def clear_runtime_caches() -> None:
             fn()
         except Exception:
             pass
-    for path in ROOT.rglob("__pycache__"):
-        if path.is_dir():
-            shutil.rmtree(path, ignore_errors=True)
-    for path in ROOT.rglob(".pytest_cache"):
-        if path.is_dir():
-            shutil.rmtree(path, ignore_errors=True)
-    agent_tools = (
-        Path.home()
-        / ".cursor"
-        / "projects"
-        / "c-Users-34681-Documents-Videojuegos-SMO-Bingo"
-        / "agent-tools"
-    )
-    if agent_tools.is_dir():
-        shutil.rmtree(agent_tools, ignore_errors=True)
 
 
-# Al importar catalog_lib: vaciar caches en memoria/__pycache__ al salir del
-# proceso (antes vivía en clear_caches.py; absorbido aquí).
+# Al importar catalog_lib: vaciar caches en memoria propias al salir.
 atexit.register(clear_runtime_caches)
 
 

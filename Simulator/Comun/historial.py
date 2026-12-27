@@ -10,6 +10,10 @@ from pathlib import Path
 from Comun.preferencias import guardar_informes_txt_habilitados
 from Comun.rutas import dir_datos, etiqueta_dir_datos_jugador, ruta_historial
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 _MAX = 20
 
 

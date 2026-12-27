@@ -69,6 +69,10 @@ from catalog_lib import (
     write_catalog_json,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # ---------------------------------------------------------------------------
 # tags: inventario de tags de lunas (unica fuente de tags permitidas).
 # ---------------------------------------------------------------------------

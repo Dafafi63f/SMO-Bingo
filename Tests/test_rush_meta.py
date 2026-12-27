@@ -19,6 +19,10 @@ from rush_meta import (
     text_code,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class RushMetaTests(unittest.TestCase):
     def test_text_code_tables(self) -> None:

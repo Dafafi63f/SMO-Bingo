@@ -78,6 +78,10 @@ from Grafico.ui import (
     tooltip_de_botones,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 # Espaciado del menú (ConfigOpcionesLibre del TFG).
 PADDING_PANEL = 14
 GAP_TRAS_TITULO = 32  # subtítulo centrado en Y_INICIO_TITULO + 32

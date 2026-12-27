@@ -36,6 +36,10 @@ from catalog_lib import (
     write_catalog_json,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 def _uniq(goals: list[str]) -> list[str]:
     return list(dict.fromkeys(goals))

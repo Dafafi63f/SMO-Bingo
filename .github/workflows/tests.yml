@@ -57,7 +57,7 @@ jobs:
         run: "pip install --only-binary :all: -r requirements-dev.txt"
 
       - name: Run MyPy
-        run: mypy .
+        run: python comprobar_mypy.py
 
   tests-summary:
     name: tests-summary

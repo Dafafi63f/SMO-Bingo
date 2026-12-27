@@ -34,6 +34,10 @@ from apply_progression_accessibility import (
 )
 from catalog_lib import STORY_ORDER, TAG_KINGDOM, ZONE_ORDER
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 DISPONIBILIDAD_LABELS = frozenset(
     {"base", "mid_story", "world_peace", "revisit"}
 )

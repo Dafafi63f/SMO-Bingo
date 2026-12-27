@@ -9,7 +9,7 @@ y para el **Simulador Rush** (`test_simulator_comun`, `test_simulator_grafico`).
 pip install -r requirements-dev.txt
 pip install -r Simulator/requirements.txt   # tests gráficos del simulador
 python -m unittest discover -s Tests -t . -v
-mypy .
+python comprobar_mypy.py
 pre-commit run --all-files
 ```
 

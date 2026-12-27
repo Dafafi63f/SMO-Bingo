@@ -40,6 +40,10 @@ from Grafico.pantallas_feedback import PantallaFeedback
 from Grafico.tema import ALTO, ANCHO, FPS, TITULO_VENTANA
 from Grafico.ui import dibujar_tooltip
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class Aplicacion:
     def __init__(self, combined: SetCombined) -> None:

@@ -6,6 +6,10 @@ import pygame
 
 from Grafico.fuentes import FamiliaFuente, crear_fuente
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 def _es_emoji(cp: int) -> bool:
     return (

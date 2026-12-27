@@ -17,6 +17,10 @@ from goal_list_lib import (
     collect_location_field_violations,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 CRITICAL: list[str] = []
 WARN: list[str] = []
 

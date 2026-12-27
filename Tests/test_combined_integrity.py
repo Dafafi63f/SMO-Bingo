@@ -7,6 +7,10 @@ from typing import Any, ClassVar
 
 from catalog_lib import JSON_PATH, ZONE_ORDER, load_active_combined_objectives
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 REQUIRED_FIELDS = (
     "goal",

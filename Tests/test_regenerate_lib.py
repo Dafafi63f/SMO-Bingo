@@ -18,6 +18,10 @@ from regenerate_lib import (
     step_needs_run,
 )
 
+from propia_cache import registrar_modulo
+
+registrar_modulo(__file__)
+
 
 class RegenerateLibTests(unittest.TestCase):
     def test_stamp_combined_always_runs(self) -> None:
@@ -156,6 +160,43 @@ class RegenerateLibTests(unittest.TestCase):
             with patch("regenerate_lib.STATE_PATH", path):
                 data = load_state()
             self.assertEqual(data["steps"], {})
+
+    def test_clear_runtime_caches_leaves_foreign_disk_caches(self) -> None:
+        from catalog_lib import ROOT, clear_runtime_caches
+
+        cache = ROOT / ".mypy_cache"
+        created = not cache.exists()
+        cache.mkdir(exist_ok=True)
+        marker = cache / "marker_keep.txt"
+        marker.write_text("tmp", encoding="utf-8")
+        try:
+            clear_runtime_caches()
+            self.assertTrue(marker.exists())
+        finally:
+            if marker.exists():
+                marker.unlink()
+            if created and cache.exists() and not any(cache.iterdir()):
+                cache.rmdir()
+
+    def test_propia_cache_borra_solo_su_bytecode(self) -> None:
+        import tempfile
+
+        from propia_cache import borrar_bytecode_de
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            cache = base / "__pycache__"
+            cache.mkdir()
+            propio = base / "alpha.py"
+            propio.write_text("# alpha\n", encoding="utf-8")
+            propio_pyc = cache / "alpha.cpython-314.pyc"
+            ajeno_pyc = cache / "beta.cpython-314.pyc"
+            propio_pyc.write_bytes(b"own")
+            ajeno_pyc.write_bytes(b"other")
+            borrar_bytecode_de(propio)
+            self.assertFalse(propio_pyc.exists())
+            self.assertTrue(ajeno_pyc.exists())
+            self.assertTrue(cache.exists())
 
 
 if __name__ == "__main__":
