@@ -25,7 +25,6 @@ BINGOS_DIR = ROOT / "Bingos"
 CATALOG_DIR = ROOT / "Catalog"
 CAPTURES_LUNAS_JSON = CATALOG_DIR / "capturas_lunas.json"
 MARIOWIKI_CAPTURE_GUIDES_JSON = "mariowiki_capture_guides.json"
-MOON_NAMES_WIKI_JSON = MARIOWIKI_CAPTURE_GUIDES_JSON
 GOAL_X = "{{X}}"
 _MOON_PLACEHOLDER_PREFIX = "Moon "
 
@@ -33,6 +32,8 @@ _MOON_PLACEHOLDER_PREFIX = "Moon "
 def _is_moon_number_placeholder(name: str) -> bool:
     rest = name[len(_MOON_PLACEHOLDER_PREFIX) :]
     return name.startswith(_MOON_PLACEHOLDER_PREFIX) and rest.isdigit()
+
+
 GOAL_X_PREFIX = "{{X}} "
 GOAL_UNIQUE_CAPTURES = "{{X}} Unique Captures"
 # Captura normal con ≥N lunas → tag concreta junto a `captures`.
@@ -85,11 +86,7 @@ CAPTURE_NAME_TO_TAG: dict[str, str] = {
     "Pokio": "pokio",
     "Jizo": "jizo",
 }
-SCOPE_PATH = CATALOG_DIR / "scope.json"  # legado
-META_PATH = CATALOG_DIR / "meta.json"  # legado → project.json
 PROJECT_PATH = CATALOG_DIR / "project.json"
-AVAILABILITY_PATH = CATALOG_DIR / "kingdom_availability.json"  # legado → project.json
-RANGE_TIERS_PATH = CATALOG_DIR / "kingdom_range_tiers.json"  # legado → project.json
 BINGOS_DIR.mkdir(exist_ok=True)
 # Combined: Super Mario Odyssey-Combined-YYYY-MM-DD.json (fecha = última update del repo).
 # Referencias lockout: misma fecha LOCKOUT_REFERENCE_DATE en todos (última update lockout.live).
@@ -444,8 +441,6 @@ PRIMARY_TAGS: dict[str, str] = {
     "captain_toad": "captain_toad",
 }
 
-VIRTUAL_PRIMARY_TAGS: dict[str, str] = {}
-
 # Grupos con >= este n_lunas pueden usar moon_tag particular (sin 'group').
 GROUP_LARGE_MIN = 15
 # Existencia tematica: >= GROUP_MIN_MOONS lunas O >=1 objetivo relacionado.
@@ -599,6 +594,8 @@ BOARD_LINE_TAG_ALIASES = frozenset({"bosses", "checkpoints"})
 # Slug → canónico en palabras_inventario (unifica capas bingo/grupo/tag/lista/captura).
 # TAG_ALIASES se aplica antes; aquí capturas, listas plurales y ids de grupo legacy.
 PALABRA_ALIASES: dict[str, str] = {
+    "cactus": "cactus_tree",
+    "tree": "cactus_tree",
     "cheep_cheep_snow_kingdom": "cheep_cheep",
     "cascade_chain_chomp": "chain_chomp",
     "sand_birds": "birds",
@@ -968,7 +965,7 @@ def register_cache_clear(fn) -> None:
 
 
 def clear_runtime_caches() -> None:
-    """Limpia caches en memoria, __pycache__, .pytest_cache y agent-tools temporal.
+    """Limpia caches en memoria, __pycache__, .pytest_cache residual y agent-tools temporal.
 
     Cuándo: tras cualquier script Python del repo (exports, sync, one-shots,
     -c). Casi todos importan catalog_lib → se registra en atexit, así que al
@@ -1192,10 +1189,6 @@ def merge_tags_safely(
 
 SKIP_CATALOGS = {
     "project.json",
-    "meta.json",  # legado
-    "kingdom_availability.json",  # legado
-    "kingdom_range_tiers.json",  # legado
-    MOON_NAMES_WIKI_JSON,
     MARIOWIKI_CAPTURE_GUIDES_JSON,
     "bingo_groups.json",  # grupos de objetivo; tags via apply_bingo_group_tags
     "bingo_lineas.json",  # categorias board/line Combined (no tags de luna)
@@ -1207,7 +1200,8 @@ SKIP_CATALOGS = {
     "zonas_inventario.json",  # inventario por zone (+ fuente zone)
     "zonas_revision.json",  # cola local de revisión (gitignored)
     "review_findings.json",  # hallazgos auto locales (gitignored)
-    "capturas_lunas.json",  # hub captura↔lunas/goals    "tags_inventario.json",  # inventario de tags
+    "capturas_lunas.json",  # hub captura↔lunas/goals
+    "tags_inventario.json",  # inventario de tags
     "palabras_inventario.json",  # slugs × usos (bingo/grupo/tag/…)
     "items_goals.json",  # ítem → goals Combined (id reino/source/nº)
     "lunas-objetivos.json",  # export tags por luna
@@ -1232,10 +1226,7 @@ CATALOG_GOAL_SET = set(CATALOG_GOALS.values())
 GOAL_TO_TAG: dict[str, str] = {
     goal: tag
     for stem, goal in CATALOG_GOALS.items()
-    for tag in (
-        PRIMARY_TAGS.get(stem) or VIRTUAL_PRIMARY_TAGS.get(stem),
-    )
-    if tag
+    if (tag := PRIMARY_TAGS.get(stem))
 }
 
 MATRIX_SKIP_TIPOS = {"reino_total", "reino_regional", "global"}
@@ -1272,22 +1263,9 @@ TIPO_SORT = {
 
 def load_project() -> dict:
     """Config unica: meta + availability + range_tiers."""
-    if PROJECT_PATH.exists():
-        return load_catalog(PROJECT_PATH)
-    # Compat: ensamblar desde archivos legados si existen
-    project: dict = {
-        "_definition": "Config unica (ensamblada desde legados).",
-        "meta": {},
-        "availability": {},
-        "range_tiers": {},
-    }
-    if META_PATH.exists():
-        project["meta"] = load_catalog(META_PATH)
-    if AVAILABILITY_PATH.exists():
-        project["availability"] = load_catalog(AVAILABILITY_PATH)
-    if RANGE_TIERS_PATH.exists():
-        project["range_tiers"] = load_catalog(RANGE_TIERS_PATH)
-    return project
+    if not PROJECT_PATH.exists():
+        raise FileNotFoundError(f"Falta {PROJECT_PATH}")
+    return load_catalog(PROJECT_PATH)
 
 
 def save_project(project: dict) -> None:
@@ -1300,9 +1278,6 @@ def load_scope() -> set[str]:
     allowed = meta.get("scope_allowed")
     if allowed:
         return set(allowed)
-    if SCOPE_PATH.exists():
-        with open(SCOPE_PATH, encoding="utf-8") as f:
-            return set(json.load(f)["allowed"])
     return {"base", "mid_story", "revisit", "world_peace"}
 
 
@@ -1311,9 +1286,6 @@ def load_meta() -> dict:
     meta = project.get("meta")
     if meta:
         return meta
-    if META_PATH.exists():
-        with open(META_PATH, encoding="utf-8") as f:
-            return json.load(f)
     return {}
 
 
@@ -1329,8 +1301,6 @@ def load_kingdom_availability() -> dict:
     avail = project.get("availability")
     if avail:
         return avail
-    if AVAILABILITY_PATH.exists():
-        return load_catalog(AVAILABILITY_PATH)
     return {}
 
 
@@ -1339,8 +1309,6 @@ def load_range_tiers() -> dict:
     tiers = project.get("range_tiers")
     if tiers:
         return tiers
-    if RANGE_TIERS_PATH.exists():
-        return load_catalog(RANGE_TIERS_PATH)
     return {}
 
 
@@ -4173,11 +4141,6 @@ def build_matrix_moon_registry() -> dict[tuple[str, int], dict]:
 
     _MATRIX_MOON_REGISTRY_CACHE = registry
     return registry
-
-
-def build_full_moon_registry() -> dict[tuple[str, int], dict]:
-    """Alias de build_matrix_moon_registry."""
-    return build_matrix_moon_registry()
 
 
 def kingdom_index(story_order: list[str], kingdom: str) -> int:

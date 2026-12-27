@@ -10,28 +10,21 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 
 ## Encargo actual (27/12/2026)
 
-**Objetivo:** el cierre local ya está hecho (pipeline, CI y docs). Falta **commit y push solo si el usuario lo pide**. Luego, en commits siguientes, curación y pulido. No empezar features nuevas en el commit de cierre.
+**Objetivo:** Combined `2026-12-27` y el prototipo Rush ya están en `origin/main` (`d05f42d`). El usuario pidió alinear textos del repo y subir los cambios. Zonas aparcadas.
 
-Último commit en `origin/main`: `3e374db` (2026-09-14).  
-Working tree: **sucio**, listo para un commit seguro cuando lo pidan.
+Último commit publicado: `d05f42d`. Tras este encargo el working tree se commitea y se sube a `origin/main`.
 
 ### Hechos comprobados ese día
 
 | Pieza | Estado |
 |-------|--------|
-| Combined en disco | `Bingos/Super Mario Odyssey-Combined-2026-12-27.json` (295 objectives). **Untracked.** Stamp del pipeline (fecha de hoy); el set venía de `2026-10-05`. |
-| Combined en git | `Bingos/Super Mario Odyssey-Combined-2026-09-13.json` aparece como **deleted** en el working tree |
-| Catálogo | JSON de `Catalog/` regenerados. Audit: 0 CRITICAL, 0 WARN |
-| Pipeline | Dry-run: solo stamp (always); resto al día. Huellas del incremental corregidas en `regenerate_lib.py` |
-| Simulador | Carpeta `Simulator/` **untracked** (prototipo Rush pygame, cartas↔mapa) |
-| CLI raíz | `utilidades.py` **untracked** |
-| Rush hub | `Files/rush_meta.py` + `Tests/test_rush_meta.py` **untracked** |
-| Tests sim | `Tests/test_simulator_*.py`, `Tests/simulator_support.py` **untracked** |
-| CI local | unittest 297 OK, mypy limpio, pre-commit OK (Python **3.14** en este PC) |
-| `.gitignore` | Incluye `Simulator/Data/` (sin commit) |
-| Docs | README / Catalog / Files alineados: Combined `2026-12-27`, simulador ya no figura como “por crear” |
-| Cola zonas | `Catalog/zonas_revision.json` local: **1016** `pendiente`, **0** `ok`. No curar en el commit de cierre |
-| Hallazgos | `Catalog/review_findings.json` local: **16** (10 `review`, 6 `info`). No auto-arreglar |
+| Combined | `Bingos/Super Mario Odyssey-Combined-2026-12-27.json` (295 objectives), publicado |
+| Catálogo | Audit: 0 CRITICAL, 0 WARN |
+| Simulador | Prototipo Rush local en `Simulator/` |
+| CI local | unittest + mypy + pre-commit en Python **3.14** de este PC |
+| GitHub CI | Tests #46 y SonarCloud #45 fallaron tras el push; el usuario lo dejó para más adelante |
+| Cola zonas | `Catalog/zonas_revision.json` local: **1016** `pendiente`, **0** `ok`. Aparcada |
+| Hallazgos | `Catalog/review_findings.json` local: **16** (5 `review`, 11 `info`). Los 5 `review` son zonas. No auto-arreglar |
 | Secretos | `Simulator/Data/creador_privado.json` existe (SMTP). Está gitignored. **No leer en voz alta, no versionar, no copiar** |
 | Python | Repo/CI: **3.12** (`.python-version`, `mypy.ini`). En este PC el usuario quiere el `python` más nuevo (**3.14**). No subir la versión del repo salvo que lo pida |
 | Remoto | `https://github.com/Dafafi63f/SMO-Bingo.git` · rama `main` |
@@ -39,12 +32,12 @@ Working tree: **sucio**, listo para un commit seguro cuando lo pidan.
 ### Qué queda
 
 1. **No descartar** el working tree.
-2. Si el usuario pide commit/push: comprobar otra vez que **no** entran `Simulator/Data/**`, colas locales, `.regenerate_state.json`, caches. Un commit (o dos: código+datos / docs). No force-push. Tras push a `main`, Release Combined debe publicar el JSON `2026-12-27`.
-3. Después: curar `zonas_revision.json` y revisar `review_findings.json`; pulir bugs del simulador.
+2. Subir a GitHub lo pedido: limpieza, detectores, aliases y textos. No deben entrar `Simulator/Data/**`, colas locales, `.regenerate_state.json` ni caches. No force-push.
+3. Zonas aparcadas. Hallazgos que no son de zonas quedaron en `info`. Pulir el simulador cuando el usuario lo pida. GitHub CI del push anterior sigue aplazado.
 
 ### Fuera de este encargo (no hacer ahora)
 
-- Curar a mano las 1016 zonas `pendiente` dentro del commit de cierre.
+- Curar a mano las 1016 zonas `pendiente`.
 - Reabrir decisiones cerradas del README (Wedding 80, Nature sin tag, tours/paraguas, etc.).
 - Clonar el generador oficial de lockout.live ni buscar paridad 1:1.
 - Portar la vista mapa al TFG / Escape Room (eso es otro repo).

@@ -24,8 +24,9 @@ volver a forzar una corrida completa sin `--force`.
 | `sync_objective_moon_groups.py` | Specs → `bingo_groups` (goals Combined ↔ lunas); incl. grupos `wedding`, `bloom_flower`, `cappy`, … |
 | `apply_progression_accessibility.py` | `progression`/`weighting` Combined + normalize grupos |
 | `export_combined_meta.py` | `bingo_lineas` / `goal_icons` / `goal_tooltips` (+ `GOAL_ICON_REMAP`) |
-| `export_capturas_lunas.py` | `capturas_lunas.json` |
-| `export_lunas_tags.py` | `lunas-objetivos` + `tags_inventario` |
+| `export_capturas_lunas.py` | `capturas_lunas.json` (usa `fill_captures_cappy.py` para el pool) |
+| `fill_captures_cappy.py` | Tags captures/cappy/mario; entra en el paso `capturas_lunas` |
+| `export_lunas_tags.py` | `lunas-objetivos.json` + `lunas-objetivos.csv` + `tags_inventario` |
 | `export_goals_referencia.py` | Hub `goals_referencia.json` |
 | `rush_meta.py` | `kingdom` / `disponibilidad` / `rush` del hub (no es paso propio; lo usa el export de referencia) |
 | `export_goals_individuales.py` | `goals_individuales.json` (+ enriquece el hub) |
@@ -41,9 +42,9 @@ correr enrich / `export_goals_individuales`. El audit marca CRITICAL si el hub
 queda a 0. El simulador también lee `goals_individuales.json` por si el hub
 está desactualizado.
 
-## Ocasionales / revisión local
+## Revisión local
 
-No van en `regenerate_all`. Salidas gitignored (temporales).
+No van en `regenerate_all`. Las colas son gitignored.
 
 ```bash
 python Files/audit_catalog_consistency.py
@@ -57,7 +58,13 @@ python Files/review_findings.py --write
 | `export_zona_revision.py` | Cola local `zonas_revision.json` |
 | `review_findings.py` | Detectores → `review_findings.json` |
 | `audit_catalog_consistency.py` | CRITICAL/WARN entre catálogos derivados |
-| `fill_captures_cappy.py` | Tags captures/cappy/mario desde Mario Wiki |
+
+## CLI ocasional
+
+Fuera del camino habitual de `regenerate_all`. Escriben catálogo o datos versionados.
+
+| Script | Rol |
+|--------|-----|
 | `rebuild_sub_area_bingo.py` | Grupo `sub_area` + pares Level |
 | `sub_area_levels_data.py` | Datos de pares Level (no viven en `goal_lists`) |
 | `fix_bingo_group_ranges.py` | Recalcula `range` de objectives en `bingo_groups` |

@@ -44,7 +44,6 @@ from catalog_lib import (
     write_sub_area_levels_data,
 )
 from export_lunas_tags import export_lunas
-from goal_list_lib import LISTS_PATH, load_goal_lists, write_goal_lists
 
 OUT_GROUPS = BINGO_GROUPS_PATH
 
@@ -367,18 +366,6 @@ def _process_kingdom_levels(
 def _write_sub_area_goal_lists(levels: list[dict]) -> None:
     """Persiste pares Level en sub_area_levels_data.py (no goal_lists)."""
     write_sub_area_levels_data(levels)
-    # Por si quedó lists.sub_area_levels legado en goal_lists.json.
-    if not LISTS_PATH.exists():
-        return
-    lists_data = load_goal_lists()
-    lists = dict(lists_data.get("lists") or {})
-    if "sub_area_levels" not in lists:
-        return
-    lists.pop("sub_area_levels", None)
-    lists_data["lists"] = {k: lists[k] for k in sorted(lists.keys())}
-    lists_data.pop("n_sub_area_levels", None)
-    lists_data.pop("sub_area_levels", None)
-    write_goal_lists(lists_data)
 
 
 def _sync_sub_area_groups(

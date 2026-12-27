@@ -317,7 +317,8 @@ def _build_capture_sin_luna_captura_counts() -> dict[str, int]:
             continue
         parsed = _sin_luna_count_for_row(row)
         if parsed:
-            out[parsed[0]] = parsed[1]
+            word, n = parsed
+            out[word] = int(out.get(word) or 0) + int(n)
     return out
 
 
@@ -551,8 +552,10 @@ def _canon(word: str | None, uso: str, moon_tag: str | None = None) -> str | Non
 def _capture_row_palabra(row: dict) -> str | None:
     capture_name = str(row.get("capture") or "").strip()
     if capture_name:
-        return _slug(capture_name)
-    return _slug(row.get("moon_tag"))
+        slug = _slug(capture_name)
+        return _canon(slug, "captura") or slug
+    slug = _slug(row.get("moon_tag"))
+    return _canon(slug, "captura") or slug
 
 
 def _build_grupo_ids() -> set[str]:
@@ -859,8 +862,8 @@ def _collect_captura_has_flags() -> tuple[dict[str, bool], dict[str, bool]]:
         n_moons = int(row.get("n_moons") or 0)
         if n_moons <= 0:
             n_moons = len(row.get("moons") or [])
-        captura_has_goal[word] = n_obj > 0
-        captura_has_luna[word] = n_moons > 0
+        captura_has_goal[word] = bool(captura_has_goal.get(word)) or n_obj > 0
+        captura_has_luna[word] = bool(captura_has_luna.get(word)) or n_moons > 0
     return captura_has_goal, captura_has_luna
 
 
@@ -1717,7 +1720,8 @@ def _palabras_inventario_payload(
             "tienen cada uso. n_by_uso: Σ valores por uso. captura: pool "
             "captures (163 lunas) + capturas sin luna (+1 goal fija; "
             "binoculars=n_lista); se omite si el conteo es 0. tag=luna. "
-            "No editar."
+            "Alias de captura: cactus/tree → cactus_tree; "
+            "cheep_cheep_snow_kingdom → cheep_cheep. No editar."
         ),
         "_note": "Regenerar: python Files/export_palabras_inventario.py "
         "(o regenerate_all.py).",

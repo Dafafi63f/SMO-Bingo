@@ -59,6 +59,11 @@ class CatalogFilesExistTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"Falta {path}")
                 json.loads(path.read_text(encoding="utf-8"))
 
+    def test_skip_catalogs_includes_tags_inventario(self) -> None:
+        from catalog_lib import SKIP_CATALOGS
+
+        self.assertIn("tags_inventario.json", SKIP_CATALOGS)
+
     def test_bingo_lineas_goal_cat_counts(self) -> None:
         data = json.loads((CATALOG_DIR / "bingo_lineas.json").read_text(encoding="utf-8"))
         self.assertEqual(
@@ -199,7 +204,7 @@ class CatalogFilesExistTests(unittest.TestCase):
         self.assertNotIn("tag", artistic)
         self.assertNotIn("luna", artistic)
         self.assertEqual(by_word["artistic"]["n_usos"], 31)
-        # Capturas: 46 filas; uso captura omitido si pool=0 (taxi/tree); Σ = hub 163 + sin luna.
+        # Capturas: 46 filas; uso captura omitido si pool=0 (taxi); Σ = hub 163 + sin luna.
         self.assertIn("captura", parse_usos(by_word["chain_chomp"]["usos"]))
         self.assertIn("grupo", parse_usos(by_word["chain_chomp"]["usos"]))
         self.assertEqual(
@@ -227,10 +232,12 @@ class CatalogFilesExistTests(unittest.TestCase):
         )
         self.assertEqual(data["n_by_uso"]["captura"], 182)
         captura_words = [w for w in words if "captura" in parse_usos(w["usos"])]
-        self.assertEqual(len(captura_words), 44)
-        self.assertEqual(data["n_palabras_by_uso"]["captura"], 44)
+        self.assertEqual(len(captura_words), 43)
+        self.assertEqual(data["n_palabras_by_uso"]["captura"], 43)
         self.assertNotIn("captura", parse_usos(by_word["taxi"]["usos"]))
-        self.assertNotIn("captura", parse_usos(by_word["tree"]["usos"]))
+        self.assertNotIn("cactus", by_word)
+        self.assertNotIn("tree", by_word)
+        self.assertNotIn("cheep_cheep_snow_kingdom", by_word)
         lists_data = json.loads(
             (CATALOG_DIR / "goal_lists.json").read_text(encoding="utf-8")
         )["lists"]
@@ -305,7 +312,7 @@ class CatalogFilesExistTests(unittest.TestCase):
             )
         for uso, want in {
             "bingo": 24,
-            "captura": 44,
+            "captura": 43,
             "grupo": 130,
             "lista": 50,
             "tag": 98,
@@ -446,12 +453,8 @@ class CatalogFilesExistTests(unittest.TestCase):
             {"captura": 1, "goal": 1, "lista": 2},
         )
         self.assertEqual(
-            parse_usos(by_word["cactus"]["usos"]),
-            {"captura": 3, "goal": 1},
-        )
-        self.assertEqual(
-            parse_usos(by_word["tree"]["usos"]),
-            {"goal": 1},
+            parse_usos(by_word["cactus_tree"]["usos"]),
+            {"captura": 3, "goal": 1, "grupo": 1, "luna": 3, "tag": 3},
         )
         self.assertEqual(
             parse_usos(by_word["checkpoint"]["usos"]),
@@ -466,8 +469,8 @@ class CatalogFilesExistTests(unittest.TestCase):
             {"bingo": 24, "goal": 24, "grupo": 1, "lista": 274},
         )
         self.assertEqual(
-            parse_usos(by_word["cactus_tree"]["usos"]),
-            {"goal": 1, "grupo": 1, "luna": 3, "tag": 3},
+            parse_usos(by_word["cheep_cheep"]["usos"]),
+            {"captura": 9, "goal": 1, "grupo": 1, "luna": 8, "tag": 8},
         )
         self.assertEqual(
             parse_usos(by_word["8bit"]["usos"]),
@@ -2228,6 +2231,63 @@ class ReviewFindingsTests(unittest.TestCase):
         payload = findings_payload(findings, ["items", "combined"])
         self.assertEqual(payload["n_findings"], len(findings))
         self.assertIn("n_by_severity", payload)
+
+    def test_capturas_front_ignores_goal_only_blank_moons(self) -> None:
+        """0 moons con goal Capture / lista Binoculars no es sospecha."""
+        from review_findings import run_fronts
+
+        cap = json.loads((CATALOG_DIR / "capturas_lunas.json").read_text(encoding="utf-8"))
+        self.assertGreater(int(cap.get("n_blank_moons") or 0), 0)
+        expected = {
+            "Big Chain Chomp",
+            "Binoculars",
+            "Poison Piranha Plant",
+            "Boulder",
+            "Cheep Cheep (Snow Kingdom)",
+            "Chargin' Chuck",
+        }
+        blanks = [
+            row
+            for row in cap.get("captures") or []
+            if isinstance(row, dict) and int(row.get("n_moons") or 0) == 0
+        ]
+        self.assertEqual({row.get("capture") for row in blanks}, expected)
+        for row in blanks:
+            with self.subTest(capture=row.get("capture")):
+                self.assertTrue(row.get("objectives") or row.get("lista"))
+
+        findings = run_fronts(["capturas"])
+        self.assertEqual(len(findings), 1)
+        finding = findings[0]
+        self.assertEqual(finding.code, "pool_vs_listed")
+        self.assertEqual(finding.severity, "info")
+        self.assertNotIn("blank_moons", finding.summary)
+        self.assertNotIn("blank_captures", finding.detail)
+        self.assertNotIn("empty_captures", finding.detail)
+
+    def test_non_zone_fronts_ignore_expected_noise(self) -> None:
+        """Paraguas, tiendas, listas de 1 ítem y goal=false parcial no son review."""
+        from review_findings import run_fronts
+
+        by_code = {
+            (f.front, f.code): f
+            for f in run_fronts(["items", "goals", "palabras"])
+        }
+        many = by_code[("items", "many_goals")]
+        self.assertEqual(many.severity, "info")
+        self.assertEqual(many.detail.get("samples"), [])
+
+        tag_false = by_code[("goals", "tag_false_ratio")]
+        self.assertEqual(tag_false.severity, "info")
+        self.assertTrue(str(tag_false.summary).startswith("tag=false inesperado: 0"))
+
+        goal_false = by_code[("goals", "goal_false_ratio")]
+        self.assertEqual(goal_false.severity, "info")
+        self.assertEqual(goal_false.detail.get("dead_pools"), [])
+
+        palabras = by_code[("palabras", "single_use_non_fijo")]
+        self.assertEqual(palabras.severity, "info")
+        self.assertEqual(palabras.detail.get("samples"), [])
 
     def test_zones_front_skips_null_and_sin_zone(self) -> None:
         from review_findings import findings_payload, run_fronts

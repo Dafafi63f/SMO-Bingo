@@ -31,8 +31,6 @@ ZONAS_INVENTARIO_PATH = CATALOG_DIR / "zonas_inventario.json"
 # Pares Level Sub-Area: Files/sub_area_levels_data.py (no lists.*).
 REGIONAL_COINS_SMALL = 50
 REGIONAL_COINS_LARGE = 100
-# Compat: tope de un reino grande (p. ej. docs / All Large Kingdom).
-REGIONAL_COINS_PER_KINGDOM = REGIONAL_COINS_LARGE
 GOAL_X = "{{X}}"
 GOAL_PLURAL_SUFFIX = "[[s]]"
 REGIONAL_COIN_PHRASE = "regional coin"
@@ -101,9 +99,7 @@ def lookup_item_zone(
 
 
 def regional_cluster_zone(row: dict) -> str:
-    """Zone de un cluster regional (zonas_inventario; fallback campo legado)."""
-    if row.get("zone"):
-        return str(row["zone"])
+    """Zone de un cluster regional (solo zonas_inventario)."""
     return (
         lookup_item_zone(
             str(row.get("kingdom") or ""),
@@ -1142,13 +1138,6 @@ SHOP_ITEM_LISTS = (
     "stickers",
     "boxer_shorts",
 )
-
-
-def apply_shop_zones(data: dict | None = None) -> dict:
-    """No-op: zone ya no vive en goal_lists (solo zonas_inventario)."""
-    if data is None:
-        data = load_goal_lists()
-    return data
 
 
 def capture_solo_lista(_goal: str) -> list[dict]:

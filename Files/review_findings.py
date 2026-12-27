@@ -23,7 +23,17 @@ from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from typing import Callable
 
-from catalog_lib import CATALOG_DIR, JSON_PATH, load_catalog, write_catalog_json
+from catalog_lib import (
+    ACCESS_DROPS_SUB_AREA,
+    CATALOG_DIR,
+    JSON_PATH,
+    TAG_ACTION,
+    UMBRELLA_MOON_TAGS,
+    build_matrix_moon_registry,
+    load_catalog,
+    normalize_moon_tags,
+    write_catalog_json,
+)
 from export_combined_meta import GOAL_ICON_REMAP
 
 # Reutiliza la auditoría CRITICAL/WARN existente.
@@ -230,13 +240,15 @@ def _front_items() -> list[Finding]:
             fix_hint="Revisar export_items_goals / moons[] o lista[] en goals_referencia.",
         )
     )
-    # Outliers: muchas goals en un solo POI (posible inflacion).
+    # >=5 es habitual: Crazy Cap (5 goals de tienda) y lunas con reino +
+    # tema + metodo. Sospecha real: 6+ (paraguas no recortado).
+    stacked = [
+        it
+        for it in ig.get("items") or []
+        if isinstance(it, dict) and int(it.get("n_goals") or 0) >= 5
+    ]
     heavy = sorted(
-        (
-            it
-            for it in ig.get("items") or []
-            if isinstance(it, dict) and int(it.get("n_goals") or 0) >= 5
-        ),
+        (it for it in stacked if int(it.get("n_goals") or 0) >= 6),
         key=lambda it: int(it.get("n_goals") or 0),
         reverse=True,
     )
@@ -245,7 +257,10 @@ def _front_items() -> list[Finding]:
             front="items",
             severity=SEVERITY_REVIEW if heavy else SEVERITY_INFO,
             code="many_goals",
-            summary=f"Items con >=5 goals: {len(heavy)}",
+            summary=(
+                f"Items con >=6 goals: {len(heavy)}"
+                f" (>=5 esperados: {len(stacked)})"
+            ),
             detail={
                 "samples": [
                     {
@@ -257,7 +272,7 @@ def _front_items() -> list[Finding]:
                     for it in heavy[:15]
                 ]
             },
-            fix_hint="Paraguas + concretas? prune_umbrella / reglas shops.",
+            fix_hint=">=6: paraguas + concretas sin prune? export_items_goals.",
         )
     )
     shops = [
@@ -353,9 +368,82 @@ def _ratio_samples(
     ]
 
 
+# Contexto / paraguas de grupo: la luna del pool puede no llevarlas
+# (sub_area cae por acceso; captures solo en 9 lunas, el resto tag concreta).
+_GOAL_CONTEXT_TAGS = frozenset({"sub_area", "overworld", "night"}) | TAG_ACTION
+
+
+def _luna_tags_index() -> dict[tuple[str, int], set[str]]:
+    out: dict[tuple[str, int], set[str]] = {}
+    for (kingdom, moon), entry in build_matrix_moon_registry().items():
+        out[(str(kingdom), int(moon))] = set(
+            normalize_moon_tags(
+                entry.get("tags") or [], kingdom=str(kingdom), moon=int(moon)
+            )
+        )
+    return out
+
+
+def _tag_false_expected(goal_tags: list[str], moon_tags: set[str]) -> bool:
+    """tag=false habitual: paraguas, contexto de grupo o acceso que quita sub_area."""
+    needed = {str(t) for t in goal_tags if t}
+    if not needed:
+        return True
+    if needed <= set(UMBRELLA_MOON_TAGS) | {"nature"}:
+        return True
+    concrete = needed - set(UMBRELLA_MOON_TAGS) - _GOAL_CONTEXT_TAGS - {"nature"}
+    if concrete and concrete <= moon_tags:
+        return True
+    if needed <= _GOAL_CONTEXT_TAGS and (moon_tags & ACCESS_DROPS_SUB_AREA):
+        return True
+    return False
+
+
+def _unexpected_tag_false(ref: dict) -> list[dict]:
+    luna_tags = _luna_tags_index()
+    out: list[dict] = []
+    for g in ref.get("goals") or []:
+        if not isinstance(g, dict):
+            continue
+        goal_tags = [str(t) for t in (g.get("tags") or []) if t]
+        if not goal_tags:
+            continue
+        for moon in g.get("moons") or []:
+            if not isinstance(moon, dict) or moon.get("tag") is not False:
+                continue
+            key = (str(moon.get("kingdom") or ""), int(moon.get("moon") or 0))
+            actual = luna_tags.get(key) or set()
+            if _tag_false_expected(goal_tags, actual):
+                continue
+            out.append(
+                {
+                    "goal": g.get("goal"),
+                    "kingdom": key[0],
+                    "moon": key[1],
+                    "name": moon.get("name"),
+                    "goal_tags": goal_tags,
+                    "moon_tags": sorted(actual),
+                }
+            )
+    return out
+
+
+def _goals_all_goal_false(ref: dict) -> list[str]:
+    out: list[str] = []
+    for g in ref.get("goals") or []:
+        if not isinstance(g, dict):
+            continue
+        moons = [m for m in (g.get("moons") or []) if isinstance(m, dict)]
+        if moons and all(m.get("goal") is False for m in moons):
+            out.append(str(g.get("goal") or ""))
+    return out
+
+
 def _front_goals() -> list[Finding]:
     ref = load_catalog(CATALOG_DIR / "goals_referencia.json")
     tag_false, goal_false, empty_pool = _scan_goal_ratios(ref)
+    unexpected_tags = _unexpected_tag_false(ref)
+    dead_pools = _goals_all_goal_false(ref)
     out: list[Finding] = []
     if empty_pool:
         out.append(
@@ -371,21 +459,36 @@ def _front_goals() -> list[Finding]:
     out.append(
         Finding(
             front="goals",
-            severity=SEVERITY_REVIEW if tag_false else SEVERITY_INFO,
+            severity=SEVERITY_REVIEW if unexpected_tags else SEVERITY_INFO,
             code="tag_false_ratio",
-            summary="Top goals con moons[].tag=false (pool sin tag tematica)",
-            detail={"samples": _ratio_samples(tag_false, false_key="tag_false")},
-            fix_hint="Paraguas Nature/Fauna o luna mal en el grupo? tags_inventario.",
+            summary=(
+                f"tag=false inesperado: {len(unexpected_tags)}"
+                f" (esperados en {len(tag_false)} goals)"
+            ),
+            detail={
+                "samples": unexpected_tags[:20]
+                or _ratio_samples(tag_false, false_key="tag_false")
+            },
+            fix_hint=(
+                "Esperado: fauna/flora, sub_area de contexto, mini_rocket/"
+                "beanstalk. Inesperado: luna del pool sin la tag concreta."
+            ),
         )
     )
     out.append(
         Finding(
             front="goals",
-            severity=SEVERITY_REVIEW if goal_false else SEVERITY_INFO,
+            severity=SEVERITY_REVIEW if dead_pools else SEVERITY_INFO,
             code="goal_false_ratio",
-            summary="Top goals con moons[].goal=false (en pool pero no cuentan)",
-            detail={"samples": _ratio_samples(goal_false, false_key="goal_false")},
-            fix_hint="Normal en tours/NPC; raro si casi todo el pool es goal:false.",
+            summary=(
+                f"Goals con todo el pool goal=false: {len(dead_pools)}"
+                f" (parciales esperados: {len(goal_false)})"
+            ),
+            detail={
+                "dead_pools": dead_pools[:20],
+                "samples": _ratio_samples(goal_false, false_key="goal_false"),
+            },
+            fix_hint="goal=false parcial es normal (tours/NPC/story). Pool entero false: revisar.",
         )
     )
     return out
@@ -420,9 +523,20 @@ def _front_icons() -> list[Finding]:
     ]
 
 
+def _goal_list_slugs() -> set[str]:
+    path = CATALOG_DIR / "goal_lists.json"
+    if not path.is_file():
+        return set()
+    lists = load_catalog(path).get("lists") or {}
+    if not isinstance(lists, dict):
+        return set()
+    return {str(name) for name in lists}
+
+
 def _front_palabras() -> list[Finding]:
     pal = load_catalog(CATALOG_DIR / "palabras_inventario.json")
     uso_fijo = set(pal.get("uso_fijo") or [])
+    list_slugs = _goal_list_slugs()
     singles: list[dict] = []
     for row in pal.get("palabras") or []:
         if not isinstance(row, dict):
@@ -433,8 +547,11 @@ def _front_palabras() -> list[Finding]:
         if not isinstance(usos, dict) or len(usos) != 1:
             continue
         uso = next(iter(usos))
-        # zona/grupo con n=1 suele ser esperado (uso_fijo).
+        word = str(row.get("palabra") or "")
+        # zona/grupo n=1 y lista de 1 ítem (p. ej. boxer_shorts) son esperados.
         if uso in uso_fijo:
+            continue
+        if uso == "lista" and word in list_slugs:
             continue
         singles.append(
             {"palabra": row.get("palabra"), "uso": uso, "id": row.get("id")}
@@ -444,27 +561,35 @@ def _front_palabras() -> list[Finding]:
             front="palabras",
             severity=SEVERITY_REVIEW if singles else SEVERITY_INFO,
             code="single_use_non_fijo",
-            summary=f"Slugs con un solo uso (no zona/grupo fijo): {len(singles)}",
+            summary=f"Slugs con un solo uso (no zona/grupo/lista curada): {len(singles)}",
             detail={"samples": singles[:40]},
             fix_hint="Alias mal canonico o lista huerfana? export_palabras_inventario.",
         )
     ]
 
 
+def _capture_row_empty(row: dict) -> bool:
+    """True si la fila no tiene moons[], objectives[] ni lista[]."""
+    return not (row.get("moons") or row.get("objectives") or row.get("lista"))
+
+
 def _front_capturas() -> list[Finding]:
     cap = load_catalog(CATALOG_DIR / "capturas_lunas.json")
     n_pool = int(cap.get("n_moons_pool") or 0)
     n_listed = int(cap.get("n_moons_listed") or 0)
-    n_blank = int(cap.get("n_blank_moons") or 0)
-    blanks = [
+    # 0 moons es normal si hay goal Capture o lista (Binoculars / special).
+    empties = [
         {"capture": c.get("capture") or c.get("name"), "id": c.get("id")}
         for c in cap.get("captures") or []
-        if isinstance(c, dict) and not (c.get("moons") or [])
+        if isinstance(c, dict) and _capture_row_empty(c)
     ]
-    sev = SEVERITY_REVIEW if n_blank else SEVERITY_INFO
+    sev = SEVERITY_REVIEW if empties else SEVERITY_INFO
     # listed < pool: faltan del pool wiki; listed > pool: extras OK.
     if n_listed < n_pool:
         sev = SEVERITY_WARN
+    detail: dict = {}
+    if empties:
+        detail["empty_captures"] = empties[:20]
     return [
         Finding(
             front="capturas",
@@ -472,12 +597,12 @@ def _front_capturas() -> list[Finding]:
             code="pool_vs_listed",
             summary=(
                 f"pool wiki~={n_pool}, listed={n_listed}, "
-                f"blank_moons={n_blank}, goal_false={cap.get('n_goal_false')}"
+                f"goal_false={cap.get('n_goal_false')}"
             ),
-            detail={"blank_captures": blanks[:20]},
+            detail=detail,
             fix_hint=(
                 "listed < pool: falta asignar; listed >= pool con extras curados OK. "
-                "Capturas sin moons: binoculars/special?"
+                "Fila sin moons, objectives ni lista: revisar export."
             ),
         )
     ]
@@ -520,11 +645,11 @@ FRONTS: dict[str, FrontFn] = {
 FRONT_HELP: dict[str, str] = {
     "consistency": "CRITICAL/WARN de audit_catalog_consistency",
     "zones": "Cola local zonas_revision (heurísticas de zone)",
-    "items": "items_goals: sin goals, >=5 goals, shops",
-    "goals": "goals_referencia: pool vacio, tag/goal false ratios",
+    "items": "items_goals: sin goals, >=6 goals, shops",
+    "goals": "goals_referencia: pool vacio, tag/goal false inesperados",
     "icons": "Icons no-smo/",
-    "palabras": "Slugs de un solo uso (no zona/grupo fijo)",
-    "capturas": "Pool wiki vs listed / capturas en blanco",
+    "palabras": "Slugs de un solo uso (no zona/grupo/lista curada)",
+    "capturas": "Pool wiki vs listed / filas sin moons, objectives ni lista",
     "combined": "Conteos Combined vs referencia vs bingo_lineas",
 }
 

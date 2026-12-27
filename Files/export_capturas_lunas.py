@@ -132,9 +132,6 @@ CAPTURE_LIST: list[dict] = [
 
 CAPTURE_BY_ID = {c["id"]: c for c in CAPTURE_LIST}
 SPECIAL_CAPTURE_IDS = {c["id"] for c in CAPTURE_LIST if c.get("special")}
-# Compat: ya no hay merges wiki→Unique (Fire/Hammer Bro van separados).
-CAPTURE_MERGE_INTO: dict[int, int] = {}
-CAPTURE_MERGE_DISPLAY: dict[int, str] = {}
 
 # Ubicaciones Binoculars (fuente Catalog/capturas_lunas.json; no goal_lists).
 # Cap + Cascade fuera (postgame); mismo criterio que stickers Moon/Mushroom.
@@ -1537,7 +1534,7 @@ def resolve_capturas_hub_moons(
     refresh_wiki: bool = False,
     fetch_guides: bool = True,
 ) -> list[dict]:
-    """Pool hub capturas (164): pool wiki + temáticas listadas en capturas_lunas."""
+    """Pool hub capturas (163): pool wiki + temáticas listadas en capturas_lunas."""
     registry = registry or build_matrix_moon_registry()
     keys = resolve_capturas_hub_moon_keys(
         registry=registry,
@@ -1579,7 +1576,7 @@ def _captures_group_n_block() -> dict[str, int]:
 
 
 def _captures_pool_n_moons() -> int:
-    """Lunas del pool wiki/tag captures (~133; subset del hub de 164)."""
+    """Lunas del pool wiki/tag captures (129; subset del hub de 163)."""
     from fill_captures_cappy import resolve_captures_pool_moon_keys
 
     return len(resolve_captures_pool_moon_keys())
@@ -1690,7 +1687,7 @@ def main(*, refresh_wiki: bool = False) -> None:
             "lista[] (source=binoculars|bosses). Orden de arrays: objectives → moons → lista. "
             "Campos array vacíos se omiten (solo en capturas_lunas). "
             "Cabecera: n (= bingo_groups captures.n: objectives/moons/lista/goal/tag), "
-            "n_moons_pool (subset wiki/tag captures, ~133), "
+            "n_moons_pool (subset wiki/tag captures, 129), "
             "n_moons_listed (Σ entradas moons[]; incluye duplicados entre filas), "
             "n_goal_moons / n_goal_moons_unique / n_goal_false (desglose moons[]). "
             "moons[]: captura real + tematica de goals bingo_groups de la fila; "
@@ -1704,7 +1701,9 @@ def main(*, refresh_wiki: bool = False) -> None:
             "Una captura principal por luna. "
             "tipo=normal|especial|minoritaria|transporte|postgame. "
             "n_blank_moons / n_blank_goal / n_blank_both = filas sin moons[], "
-            "sin objectives[], o ambos vacíos."
+            "sin objectives[], o ambos vacíos. "
+            "n_blank_moons > 0 es normal si hay goal Capture o lista "
+            "(Binoculars / capturas especiales)."
         ),
         "_note": "Regenerar con export_capturas_lunas.py o regenerate_all.py.",
         "n": group_n,

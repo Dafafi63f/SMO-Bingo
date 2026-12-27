@@ -177,52 +177,6 @@ def _guides_from_json(raw: dict) -> dict[str, dict[int, dict[str, str]]]:
     return guides
 
 
-def _merge_legacy_moon_entry(entry: dict[str, str], value: object) -> dict[str, str]:
-    if isinstance(value, str):
-        if value and not entry.get("name"):
-            entry["name"] = value
-        return entry
-    if not isinstance(value, dict):
-        return entry
-    for field in ("name", "type", "prerequisite"):
-        legacy_val = str(value.get(field) or "")
-        if legacy_val and not entry.get(field):
-            entry[field] = legacy_val
-    return entry
-
-
-def _merge_legacy_kingdom_table(
-    table: dict[int, dict[str, str]],
-    moons: dict,
-) -> dict[int, dict[str, str]]:
-    merged_table = dict(table)
-    for num, value in moons.items():
-        try:
-            moon = int(num)
-        except (TypeError, ValueError):
-            continue
-        entry = _merge_legacy_moon_entry(dict(merged_table.get(moon, {})), value)
-        merged_table[moon] = entry
-    return merged_table
-
-
-def merge_legacy_wiki_meta(
-    guides: dict[str, dict[int, dict[str, str]]],
-    legacy_path: Path,
-) -> dict[str, dict[int, dict[str, str]]]:
-    """Fusiona type/prerequisite (y nombre) desde un JSON wiki legado opcional."""
-    if not legacy_path.is_file():
-        return guides
-    raw = json.loads(legacy_path.read_text(encoding="utf-8"))
-    merged = {k: dict(v) for k, v in guides.items()}
-    for kingdom, moons in raw.items():
-        if str(kingdom).startswith("_") or not isinstance(moons, dict):
-            continue
-        table = dict(merged.get(kingdom, {}))
-        merged[kingdom] = _merge_legacy_kingdom_table(table, moons)
-    return merged
-
-
 def fetch_capture_guides_from_network(
     *,
     quiet: bool = False,

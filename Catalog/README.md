@@ -1,6 +1,6 @@
 # Catalog/
 
-JSON derivados y fuentes manuales del proyecto SMO Bingo. **No editar a mano** los exports salvo `goal_lists.json` y `project.json` (y grupos en `bingo_groups.json` cuando aplique).
+JSON derivados y fuentes manuales del proyecto SMO Bingo. **No editar a mano** los exports salvo `goal_lists.json` y `project.json`. `zone` se cura en `zonas_inventario.json`.
 
 ## Fuente de verdad del juego
 
@@ -12,7 +12,7 @@ JSON derivados y fuentes manuales del proyecto SMO Bingo. **No editar a mano** l
 
 `goals_referencia.json` es **superficie de revisión** (no editar a mano; regenerar).
 
-`zonas_inventario.json` es fuente de **`zone`** (ubicación): cada `list[].zone`; el export preserva zone al regenerar por (kingdom, source, name).
+`zonas_inventario.json` es fuente de **`zone`** (ubicación): cada ítem y luna lleva `zone`; el export preserva zone al regenerar por (kingdom, source, name).
 
 Si se pide un cambio en `goals_referencia`:
 
@@ -30,18 +30,19 @@ Contadores útiles: `goal_lists.n_items`; `zonas_inventario.n_items` (= lists + 
 |---|---|
 | `project.json` | Meta, availability por reino, range_tiers e/m/l/n |
 | `goal_lists.json` | Listas contables curadas (checkpoints, life-ups, levers, pixels, `regionals`, `shops`, …; no capturas ni binoculars) |
-| `bingo_groups.json` | Grupos: `objectives[]` + `moons[]` (`kingdom`+`moon`+`name`+`disponibilidad`) y/o `lista[]` (`id` + `id_list`) |
 
 ## Derivados (regenerar)
 
 | Archivo | Generado por |
 |---|---|
+| `bingo_groups.json` | `Files/sync_objective_moon_groups.py` (+ sync de reino / progression). Grupos: `objectives[]` + `moons[]` y/o `lista[]` |
 | `zonas_inventario.json` | **Fuente de `zone`** (lists + binoculars + lunas). Vista por zone (alfa). Regenerar preserva zone por (kingdom, source, name). |
 | `items_goals.json` | Ítem → goals Combined; recorta paraguas si hay concreta (Nature/Sand/…). |
 | `goals_referencia.json` | `Files/export_goals_referencia.py` (hub bingo Combined) |
 | `goals_individuales.json` | `Files/export_goals_individuales.py` |
 | `capturas_lunas.json` | `Files/export_capturas_lunas.py` (hub captura↔lunas/goals; identidad Unique Captures vía CAPTURE_LIST) |
 | `lunas-objetivos.json` | `Files/export_lunas_tags.py --lunas-only` |
+| `lunas-objetivos.csv` | Vista `;` derivada de `lunas-objetivos.json` (`export_lunas_tags.py`; `--csv-only`) |
 | `tags_inventario.json` | `Files/export_lunas_tags.py --tags-only` |
 | `palabras_inventario.json` | `Files/export_palabras_inventario.py` (slugs × usos: bingo/grupo/tag/…) |
 | `bingo_lineas.json`, `goal_icons.json`, `goal_tooltips.json` | `Files/export_combined_meta.py` |

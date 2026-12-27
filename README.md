@@ -24,8 +24,8 @@ python Files/regenerate_all.py
 3. Colas locales / limpieza del simulador (opcional):
 
 ```bash
-python utilidades.py                 # stamp Combined + colas locales
-python utilidades.py limpiar-local   # runtime simulador + caches + colas
+python utilidades.py                 # default: limpiar-local (Data/ + caches)
+python utilidades.py limpiar-local   # runtime simulador + caches (colas intactas)
 ```
 
 Python 3 estándar para el bingo; herramientas de CI:
@@ -42,7 +42,7 @@ pre-commit run --all-files
 
 | Ruta | Rol |
 |------|-----|
-| [`utilidades.py`](utilidades.py) | CLI: regenerar colas/Combined; limpia simulador vía `Comun.utilidades` |
+| [`utilidades.py`](utilidades.py) | CLI: stamp Combined; limpia simulador vía `Comun.utilidades`. Colas: scripts `Files/` |
 | [`Bingos/`](Bingos/README.md) | JSONs lockout; Combined = **fuente de verdad** |
 | [`Catalog/`](Catalog/README.md) | Datos derivados (grupos, líneas, icons, lunas, tags, referencia, zonas) |
 | [`Files/`](Files/README.md) | Scripts Python (sync, ranges, progression, exports) |
@@ -76,6 +76,8 @@ Fuente única de changelog del repo (no repetir en otros README).
 - Prototipo local del **modo Rush** en `Simulator/` (cartas↔mapa). CLI raíz `utilidades.py`.
 - Tags de luna / `palabras_inventario`: 98 (`critter` sigue como grupo/goal, ya no como tag de luna).
 - Pipeline incremental: invalida caché de huellas al reescribir salidas y realinea el estado al árbol final.
+- `palabras_inventario`: alias de captura (`cactus`/`tree` → `cactus_tree`; Cheep Cheep de nieve → `cheep_cheep`).
+- Detectores `review_findings`: `info` para forma esperada del catálogo (Crazy Cap / lunas con 5 goals, `tag=false` de paraguas o contexto, `goal=false` parcial, lista de 1 ítem, capturas sin lunas con goal Capture). `review` queda para sospecha real o zonas.
 
 ### 2026-09
 
@@ -93,9 +95,9 @@ Fuente única de changelog del repo (no repetir en otros README).
 
 Fuente única de pendientes (no repetir en otros README).
 
-- Curar cola local **`zonas_revision.json`** (gitignored; 1016 `pendiente`).
-- Revisar hallazgos locales de `review_findings.json` (no auto-fix).
+- Curar cola local **`zonas_revision.json`** (gitignored; 1016 `pendiente`). Los `review` actuales de `review_findings.json` son de zonas.
 - Pulir el prototipo Rush (`Simulator/`): bugs y huecos de juego, sin clonar lockout.live 1:1.
+- GitHub CI: Tests / SonarCloud del último push a `main` quedaron aplazados.
 
 ## Revisar (híbrido: auto + manual)
 
@@ -127,9 +129,9 @@ Colas temporales (solo local, **no van a GitHub**): `Catalog/zonas_revision.json
 | Zones dudosas | `Catalog/zonas_revision.json` *(local)* | `status=pendiente`; curar en `zonas_inventario` y regenerar la cola |
 | Hallazgos auto | `Catalog/review_findings.json` *(local)* | `severity` + `fix_hint`; regenerar con `review_findings.py --write` |
 | Hub de una goal | `Catalog/goals_referencia.json` | `pool` / `moons[]` / `lista[]` / `tags` vs Combined (solo lectura; no editar a mano) |
-| Ítem → goals | `Catalog/items_goals.json` | `n_without_goals`, goals raras en un POI (p. ej. Crazy Cap) |
-| Slugs / usos | `Catalog/palabras_inventario.json` | palabra con un solo uso raro o alias mal canónico |
-| Capturas | `Catalog/capturas_lunas.json` (+ caché wiki) | luna en pool wiki sin asignar; extras curados son OK |
+| Ítem → goals | `Catalog/items_goals.json` | `n_without_goals`; ≥6 goals en un POI. Crazy Cap con 5 goals es el diseño actual |
+| Slugs / usos | `Catalog/palabras_inventario.json` | alias mal canónico o slug huérfano. Lista curada de 1 ítem (`boxer_shorts`) es esperada |
+| Capturas | `Catalog/capturas_lunas.json` (+ caché wiki) | luna en pool wiki sin asignar; extras curados son OK. 0 moons con goal Capture / lista Binoculars es normal |
 | Icons raros | `Catalog/goal_icons.json` | `n_goals_non_smo`; remap en `export_combined_meta.GOAL_ICON_REMAP` |
 | Disponibilidad | `Catalog/project.json` + Combined | availability base/revisit por reino |
 
@@ -141,7 +143,7 @@ Colas temporales (solo local, **no van a GitHub**): `Catalog/zonas_revision.json
 | Contar qué cuenta | Combined + `goal_lists` ↔ `goals_referencia.lista[]` / `moons[]` | **Combined** (pool) + **`goal_lists`** (ítems) | lista vacía, shop sin merchandise, luna de más/menos |
 | Ubicación POI/luna | `zonas_inventario` ↔ `zonas_revision` *(local)* | **`zonas_inventario.zone`** | `pendiente` / heurística dudosa en la cola |
 | Ítem y sus goals | `zonas_inventario` + `items_goals` ↔ `goals_referencia` | **referencia** (moons/lista) + reglas en `export_items_goals` | POI sin goals, o goal en ítem que no debería |
-| Tags de luna | `lunas-objetivos` / `tags_inventario` ↔ `goals_referencia.tags` / `moons[].tag` | **pipeline tags** (`export_lunas_tags` + grupos) | tag en goal pero `tag:false` en la luna |
+| Tags de luna | `lunas-objetivos` / `tags_inventario` ↔ `goals_referencia.tags` / `moons[].tag` | **pipeline tags** (`export_lunas_tags` + grupos) | luna del pool sin la tag concreta. `tag:false` es habitual en paraguas fauna/flora, `sub_area` de contexto/`mini_rocket`/`beanstalk`, o `captures` cuando la luna lleva la tag concreta |
 | Captura ↔ luna | `capturas_lunas` ↔ wiki cache ↔ tags captures | **capturas_lunas** (curado) si extras; wiki si falta del pool | aviso “asignadas &lt; pool” |
 | Individuales | `goals_individuales` ↔ `goals_referencia` | mismos `n_templates` / `n_goals`; regen si drift | conteos distintos; lockout invertido (WARN del audit) |
 | Líneas / icons | Combined ↔ `bingo_lineas` / `goal_icons` / `goal_tooltips` | **Combined** (+ remap icons) | icon o categoría que no sale en el tablero |

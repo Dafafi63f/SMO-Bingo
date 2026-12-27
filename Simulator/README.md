@@ -64,9 +64,10 @@ Tests de anclaje (regresión al portar): `Tests/test_simulator_grafico.py` → `
 Utilidades del repo (raíz):
 
 ```bash
-python utilidades.py                 # stamp Combined + colas locales
+python utilidades.py                 # default: limpiar-local (Data/ + caches)
 python utilidades.py plantilla-smtp  # via Simulator/Comun/utilidades.py
 python utilidades.py limpiar-simulador
+python utilidades.py limpiar-local
 ```
 
 Datos del juego: `Simulator/Comun/utilidades.py` (misma API que usa Opciones en el simulador).
