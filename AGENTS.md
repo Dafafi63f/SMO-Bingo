@@ -10,9 +10,9 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 
 ## Encargo actual (27/12/2026)
 
-**Objetivo:** Combined `2026-12-27` y el prototipo Rush ya están en `origin/main` (`d05f42d`). El usuario pidió alinear textos del repo y subir los cambios. Zonas aparcadas.
+**Objetivo:** Combined `2026-12-27`, la limpieza de catálogo y los textos alineados ya están en `origin/main` (`b21fdbe`). Siguiente: pulido y curación que el usuario pida. Zonas aparcadas. Commit/push solo si lo pide.
 
-Último commit publicado: `d05f42d`. Tras este encargo el working tree se commitea y se sube a `origin/main`.
+Último commit publicado: `b21fdbe`.
 
 ### Hechos comprobados ese día
 
@@ -32,8 +32,8 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 ### Qué queda
 
 1. **No descartar** el working tree.
-2. Subir a GitHub lo pedido: limpieza, detectores, aliases y textos. No deben entrar `Simulator/Data/**`, colas locales, `.regenerate_state.json` ni caches. No force-push.
-3. Zonas aparcadas. Hallazgos que no son de zonas quedaron en `info`. Pulir el simulador cuando el usuario lo pida. GitHub CI del push anterior sigue aplazado.
+2. Commit/push solo si el usuario lo pide. No deben entrar `Simulator/Data/**`, colas locales, `.regenerate_state.json` ni caches. No force-push.
+3. Zonas aparcadas. Hallazgos que no son de zonas quedaron en `info`. Pulir el simulador cuando el usuario lo pida. GitHub CI sigue aplazado salvo que lo pida.
 
 ### Fuera de este encargo (no hacer ahora)
 
