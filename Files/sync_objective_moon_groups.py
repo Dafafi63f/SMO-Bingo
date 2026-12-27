@@ -2744,11 +2744,14 @@ def _filter_excluded_moons(
 ) -> list[dict]:
     if not exclude:
         return moons
-    return [
-        m
-        for m in moons
-        if (str(m.get("kingdom")), int(m.get("moon"))) not in exclude
-    ]
+    kept: list[dict] = []
+    for m in moons:
+        moon = m.get("moon")
+        if not isinstance(moon, int):
+            continue
+        if (str(m.get("kingdom")), moon) not in exclude:
+            kept.append(m)
+    return kept
 
 
 def _preserve_moons_from_group(by_id: dict[str, dict], gid: str) -> list[dict]:

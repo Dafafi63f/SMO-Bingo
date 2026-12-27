@@ -35,7 +35,7 @@ from Grafico.tema import (
     MARGEN,
     Y_INICIO_TITULO,
 )
-from Grafico.texto import dibujar_texto, dibujar_texto_centro
+from Grafico.texto import dibujar_texto_centro
 from Grafico.ui import (
     Boton,
     CampoTexto,

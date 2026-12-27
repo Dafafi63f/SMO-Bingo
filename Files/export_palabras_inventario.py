@@ -13,7 +13,7 @@ Uso:
 from __future__ import annotations
 
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from dataclasses import dataclass
 
 from catalog_lib import (
@@ -848,6 +848,27 @@ def _collect_luna_tags() -> set[str]:
     return luna_tags
 
 
+def _row_positive_count(row: dict, n_key: str, list_key: str) -> int:
+    n = int(row.get(n_key) or 0)
+    if n <= 0:
+        return len(row.get(list_key) or [])
+    return n
+
+
+def _note_captura_flags(
+    row: dict,
+    captura_has_goal: dict[str, bool],
+    captura_has_luna: dict[str, bool],
+) -> None:
+    word = _capture_row_palabra(row)
+    if not word:
+        return
+    n_obj = _row_positive_count(row, "n_objectives", "objectives")
+    n_moons = _row_positive_count(row, "n_moons", "moons")
+    captura_has_goal[word] = bool(captura_has_goal.get(word)) or n_obj > 0
+    captura_has_luna[word] = bool(captura_has_luna.get(word)) or n_moons > 0
+
+
 def _collect_captura_has_flags() -> tuple[dict[str, bool], dict[str, bool]]:
     captura_has_goal: dict[str, bool] = {}
     captura_has_luna: dict[str, bool] = {}
@@ -857,17 +878,7 @@ def _collect_captura_has_flags() -> tuple[dict[str, bool], dict[str, bool]]:
     for row in load_catalog(caps_path).get("captures") or []:
         if not isinstance(row, dict):
             continue
-        word = _capture_row_palabra(row)
-        if not word:
-            continue
-        n_obj = int(row.get("n_objectives") or 0)
-        if n_obj <= 0:
-            n_obj = len(row.get("objectives") or [])
-        n_moons = int(row.get("n_moons") or 0)
-        if n_moons <= 0:
-            n_moons = len(row.get("moons") or [])
-        captura_has_goal[word] = bool(captura_has_goal.get(word)) or n_obj > 0
-        captura_has_luna[word] = bool(captura_has_luna.get(word)) or n_moons > 0
+        _note_captura_flags(row, captura_has_goal, captura_has_luna)
     return captura_has_goal, captura_has_luna
 
 
@@ -1399,7 +1410,9 @@ def _build_palabras_rows(
 ) -> tuple[list[dict], dict[str, int], dict[str, int]]:
     rows: list[dict] = []
     uso_counts: dict[str, int] = dict.fromkeys(USO_ORDER, 0)
-    totals = dict.fromkeys(("bingo", "captura", "goal", "luna", "lista", "tag"), 0)
+    totals: dict[str, int] = dict.fromkeys(
+        ("bingo", "captura", "goal", "luna", "lista", "tag"), 0
+    )
     for i, word in enumerate(words, 1):
         usos = [u for u in USO_ORDER if u in usos_by[word]]
         row = _try_build_palabra_row(
@@ -1662,10 +1675,14 @@ def _validate_all_palabra_rows(
 
 
 def _count_palabras_by_uso(rows: list[dict]) -> dict[str, int]:
-    n_palabras_by_uso = dict.fromkeys(USO_ORDER, 0)
+    n_palabras_by_uso: dict[str, int] = dict.fromkeys(USO_ORDER, 0)
     for row in rows:
-        for u in parse_usos(row["usos"]):
-            n_palabras_by_uso[u] += 1
+        usos = row.get("usos")
+        if not isinstance(usos, dict):
+            continue
+        for u in parse_usos(usos):
+            if u in n_palabras_by_uso:
+                n_palabras_by_uso[u] += 1
     return n_palabras_by_uso
 
 

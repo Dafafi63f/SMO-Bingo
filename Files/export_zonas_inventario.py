@@ -573,10 +573,16 @@ def _kingdom_zones_from_map(
 
 
 def _append_int_moon(raw_value: object, nums: list[int]) -> None:
-    try:
-        nums.append(int(raw_value))
-    except (TypeError, ValueError):
-        pass
+    if isinstance(raw_value, bool):
+        return
+    if isinstance(raw_value, int):
+        nums.append(raw_value)
+        return
+    if isinstance(raw_value, str):
+        try:
+            nums.append(int(raw_value))
+        except ValueError:
+            pass
 
 
 def _moon_nums_from_raw(raw: dict) -> list[int]:

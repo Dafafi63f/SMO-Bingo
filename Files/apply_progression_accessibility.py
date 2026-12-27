@@ -491,7 +491,8 @@ def narrow_moons_for_fixed_goal(goal: str, moons: list[dict]) -> list[dict]:
     if not moons or len(moons) <= 1:
         return moons
     gl = goal.lower()
-    name = lambda m: str(m.get("name") or "").lower()
+    def name(m: dict) -> str:
+        return str(m.get("name") or "").lower()
     needles: tuple[str, ...] = ()
     if "warp-painting" in gl or "warp painting" in gl:
         needles = ("secret path",)

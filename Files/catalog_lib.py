@@ -4,7 +4,7 @@ Cache policy: clear_runtime_caches() limpia solo caches en memoria de este
 módulo (tags de captura/grupo, …). Otros módulos registran su propio clear
 con register_cache_clear(fn) (p. ej. goal_list_lib, mariowiki_guides).
 El bytecode de cada archivo lo borra ese archivo vía propia_cache.
-.mypy_cache lo borra comprobar_mypy.py al terminar mypy.
+.mypy_cache lo deja mypy; lo borran el CI y utilidades.py limpiar-caches.
 Se registra en atexit al importar este módulo. regenerate_all.py también
 llama a clear_runtime_caches como último paso.
 """
@@ -17,6 +17,7 @@ import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from typing import TypedDict
 
 from propia_cache import registrar_modulo
 
@@ -971,7 +972,7 @@ def clear_runtime_caches() -> None:
     """Limpia caches en memoria de catalog_lib y de módulos registrados.
 
     No borra __pycache__, .mypy_cache ni otras caches de disco ajenas.
-    Cada archivo borra su bytecode; comprobar_mypy.py borra .mypy_cache.
+    Cada archivo borra su bytecode; .mypy_cache queda para el CI / limpiar-caches.
     regenerate_all.py llama esto como último paso.
     """
     clear_group_context_tags_cache()
@@ -1323,6 +1324,13 @@ def _parse_wiki_moon_entry(value: object) -> dict[str, str]:
             "prerequisite": "",
             "description": "",
         }
+    if not isinstance(value, dict):
+        return {
+            "name": "",
+            "type": "",
+            "prerequisite": "",
+            "description": "",
+        }
     return {
         "name": str(value.get("name") or ""),
         "type": str(value.get("type") or ""),
@@ -1587,9 +1595,16 @@ def sum_moon_odyssey_units(
     return sum(moon_ref_odyssey_units(m, registry) for m in moons)
 
 
+class InScopeMoonTotals(TypedDict):
+    moon_count: int
+    odyssey_units: int
+    moon_count_by_kingdom: dict[str, int]
+    odyssey_units_by_kingdom: dict[str, int]
+
+
 def compute_in_scope_moon_totals(
     registry: dict[tuple[str, int], dict] | None = None,
-) -> dict[str, int | dict[str, int]]:
+) -> InScopeMoonTotals:
     """Totales in-scope: lunas físicas vs unidades Odyssey (multi×3)."""
     if registry is None:
         registry = build_matrix_moon_registry()

@@ -9,7 +9,6 @@ from rush_meta import (
     RUSH_K_MULTI,
     RUSH_W_BOARD,
     RUSH_W_KINGDOM,
-    RUSH_W_ZONE,
     board_family_code,
     compute_rush_fields,
     compute_rush_number,

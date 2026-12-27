@@ -9,11 +9,13 @@ y para el **Simulador Rush** (`test_simulator_comun`, `test_simulator_grafico`).
 pip install -r requirements-dev.txt
 pip install -r Simulator/requirements.txt   # tests gráficos del simulador
 python -m unittest discover -s Tests -t . -v
-python comprobar_mypy.py
+python -m mypy .
+basedpyright
 pre-commit run --all-files
 ```
 
 En GitHub: `.github/workflows/tests.yml` (+ SonarCloud si hay `SONAR_TOKEN`).
+El IDE y Basedpyright usan `pyrightconfig.json` (`Files/` y `Simulator/` en el path).
 
 ## Simulador
 

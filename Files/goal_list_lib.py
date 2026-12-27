@@ -464,7 +464,10 @@ def apply_regional_disponibilidad_to_lists() -> int:
 def load_goal_lists() -> dict:
     global _lists_cache
     if _lists_cache is None:
-        _lists_cache = json.loads(LISTS_PATH.read_text(encoding="utf-8"))
+        loaded = json.loads(LISTS_PATH.read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            raise TypeError("goal_lists.json debe ser un objeto")
+        _lists_cache = loaded
     return _lists_cache
 
 
@@ -1571,9 +1574,13 @@ def format_bingo_group_lista_item(item: dict, source: str | None) -> dict:
     row_match = _find_goal_lists_row_match(source, kingdom, raw.get("name"))
     global_id, local_id = _resolve_lista_item_ids(raw, row_match)
 
-    if global_id is not None:
+    if isinstance(global_id, int):
+        out["id"] = global_id
+    elif isinstance(global_id, str) and global_id.strip():
         out["id"] = int(global_id)
-    if local_id is not None:
+    if isinstance(local_id, int):
+        out["id_list"] = local_id
+    elif isinstance(local_id, str) and local_id.strip():
         out["id_list"] = int(local_id)
 
     name = raw.get("name") or raw.get("capture")

@@ -13,6 +13,7 @@ Thumbs.db
 .vscode/
 .mypy_cache/
 .pytest_cache/
+.ruff_cache/
 Files/.regenerate_state.json
 Catalog/review_findings.json
 Catalog/zonas_revision.json

@@ -16,7 +16,6 @@ from lockout_merch_icons import (
     souvenir_icon,
     souvenir_kingdom_icon,
     sticker_icon,
-    sticker_kingdom,
 )
 
 from propia_cache import registrar_modulo

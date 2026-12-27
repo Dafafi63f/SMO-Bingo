@@ -20,7 +20,6 @@ Qué hace (en orden): ver regenerate_lib.build_steps().
 from __future__ import annotations
 
 import argparse
-import sys
 
 from regenerate_lib import run_pipeline
 

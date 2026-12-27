@@ -64,10 +64,10 @@ def _pair_lookup() -> tuple[dict[str, str], dict[str, str], dict[str, dict[str, 
     board_to: dict[str, str] = {}
     line_to: dict[str, str] = {}
     pairs: dict[str, dict[str, str]] = {}
-    for concepto, b, l in BOARD_LINE_PAIRS:
-        board_to[b] = concepto
-        line_to[l] = concepto
-        pairs[concepto] = {"board": b, "line": l}
+    for concepto, board, line in BOARD_LINE_PAIRS:
+        board_to[board] = concepto
+        line_to[line] = concepto
+        pairs[concepto] = {"board": board, "line": line}
     return board_to, line_to, pairs
 
 

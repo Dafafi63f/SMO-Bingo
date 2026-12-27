@@ -1,0 +1,10 @@
+target-version = "py314"
+exclude = ["Bingos", "Catalog"]
+
+[lint.per-file-ignores]
+# El path a Files/ se inserta antes de importar propia_cache.
+"Simulator/main.py" = ["E402"]
+"Tests/__init__.py" = ["E402"]
+"utilidades.py" = ["E402"]
+"Tests/test_simulator_comun.py" = ["E402"]
+"Tests/test_simulator_grafico.py" = ["E402"]

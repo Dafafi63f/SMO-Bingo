@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
+from collections.abc import Callable
 
 from catalog_lib import (
     CATALOG_DIR,
@@ -24,7 +25,6 @@ from catalog_lib import (
     enrich_moon_ref_odyssey,
     goal_moon_count_mode,
     group_moon_tag,
-    group_moons,
     group_objective_refs,
     kingdom_story_index,
     load_bingo_groups,
@@ -438,7 +438,10 @@ def _snow_boxer_moons(moons: list[dict]) -> list[dict]:
 
 # (needle in gl, handler) — orden = prioridad de la cadena elif original.
 # handler(moons, kd, registry) → (moons, used_override|None)
-_SINGULAR_GL_HANDLERS: list[tuple[str, object]] = []
+_SingularHandler = Callable[
+    [list[dict], str, dict], tuple[list[dict], list[str] | None]
+]
+_SINGULAR_GL_HANDLERS: list[tuple[str, _SingularHandler]] = []
 
 
 def _init_singular_handlers() -> None:
@@ -1097,8 +1100,8 @@ def _moon_count_meta(
             meta["n_odyssey_units"] = odyssey_units
     elif goal == GOAL_TOTAL_MOONS and lista:
         totals = compute_in_scope_moon_totals(registry)
-        meta["n_moons"] = int(totals["moon_count"])
-        meta["n_odyssey_units"] = int(totals["odyssey_units"])
+        meta["n_moons"] = totals["moon_count"]
+        meta["n_odyssey_units"] = totals["odyssey_units"]
     return meta
 
 
@@ -1125,20 +1128,32 @@ def _insert_after_n_moons(summary: dict, n_odyssey_units: int) -> dict:
     return _insert_after_key(summary, "n_moons", "n_odyssey_units", n_odyssey_units)
 
 
+def _ody_units(value: object) -> int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value or None
+    if isinstance(value, str) and value.strip():
+        parsed = int(value)
+        return parsed or None
+    return None
+
+
 def _referencia_pool_summary(
     moon_detail: list[dict],
     moon_meta: dict,
     n_ody: object,
 ) -> dict | None:
+    ody = _ody_units(n_ody)
     if moon_detail:
         summary = summarize_moon_pool(moon_detail)
-        if n_ody:
-            summary = _insert_after_n_moons(summary, int(n_ody))
+        if ody:
+            summary = _insert_after_n_moons(summary, ody)
         return summary
     if moon_meta.get("n_moons"):
         summary = {"n_moons": moon_meta["n_moons"]}
-        if n_ody:
-            summary["n_odyssey_units"] = int(n_ody)
+        if ody:
+            summary["n_odyssey_units"] = ody
         return summary
     return None
 
@@ -1162,8 +1177,9 @@ def _referencia_lista_summary(
             summary = _insert_after_key(
                 summary, "n_items", "n_moons", moon_meta["n_moons"]
             )
-        if n_ody:
-            summary = _insert_after_n_moons(summary, int(n_ody))
+        ody = _ody_units(n_ody)
+        if ody:
+            summary = _insert_after_n_moons(summary, ody)
     return summary
 
 

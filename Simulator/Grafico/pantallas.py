@@ -18,7 +18,7 @@ from Comun.emojis_ui import (
     EMOJI_TIMER,
     etiqueta,
 )
-from Comun.generador import TOTAL_SETS, generar_tablero_valido
+from Comun.generador import TOTAL_SETS
 from Comun.goals import SetCombined
 from Comun.partida import FasePartida, PartidaRush, formatear_tiempo
 from Comun.preferencias import (
@@ -27,7 +27,6 @@ from Comun.preferencias import (
     ModoTimer,
     clamp_duracion_min,
     cargar_preferencias,
-    emojis_habilitados,
     guardar_informes_txt_habilitados,
     nombre_efectivo,
 )
@@ -51,7 +50,6 @@ from Grafico.tema import (
     COLOR_ACENTO,
     COLOR_AVISO,
     COLOR_BOTON,
-    COLOR_CARTA_SUBTEXTO,
     COLOR_CARTA_TEXTO,
     COLOR_FONDO,
     COLOR_OK,
@@ -72,7 +70,6 @@ from Grafico.ui import (
     capturar,
     dibujar_caja_valor_ciclo,
     dibujar_panel,
-    dibujar_texto_multilinea,
     posicionar_botones_fila,
     rect_boton_etiqueta,
     tooltip_de_botones,

@@ -45,7 +45,6 @@ from catalog_lib import (
     CATALOG_DIR,
     KINGDOM_COLUMNS,
     ROOT,
-    _resolve_bingo_group_moons_raw,
     build_matrix_moon_registry,
     enrich_moon_ref_odyssey,
     group_moons,
@@ -264,8 +263,29 @@ def _attach_row_arrays(
     if lista:
         row["n_lista"] = len(lista)
         row["lista"] = lista
-        if int(row["n_moons"]) == 0:
+        if _as_int(row["n_moons"]) == 0:
             row["pool"] = "lista"
+
+
+def _as_int(value: object) -> int:
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return int(value)
+    if isinstance(value, str):
+        return int(value)
+    raise TypeError(f"no convertible a int: {value!r}")
+
+
+def _row_int(row: dict, key: str) -> int:
+    return _as_int(row.get(key) or 0)
+
+
+def _row_list(row: dict, key: str) -> list:
+    value = row.get(key) or []
+    return value if isinstance(value, list) else []
 
 
 def _capturas_global_stats(rows: list[dict[str, object]]) -> dict[str, int]:
@@ -278,12 +298,13 @@ def _capturas_global_stats(rows: list[dict[str, object]]) -> dict[str, int]:
     unique_keys: set[tuple[str, int]] = set()
     unique_goal_true: set[tuple[str, int]] = set()
     for row in rows:
-        n_objectives_total += int(row.get("n_objectives") or 0)
-        lista = row.get("lista") or []
-        n_lista_total += len(lista)
-        for moon in row.get("moons") or []:
+        n_objectives_total += _row_int(row, "n_objectives")
+        n_lista_total += len(_row_list(row, "lista"))
+        for moon in _row_list(row, "moons"):
+            if not isinstance(moon, dict):
+                continue
             n_moons_listed += 1
-            key = (str(moon["kingdom"]), int(moon["moon"]))
+            key = (str(moon["kingdom"]), _as_int(moon["moon"]))
             unique_keys.add(key)
             if moon.get("goal") is True:
                 n_goal_moons += 1
@@ -1527,8 +1548,10 @@ def resolve_capturas_hub_moon_keys(
     )
     keys: set[tuple[str, int]] = set()
     for row in rows:
-        for moon in row.get("moons") or []:
-            keys.add((str(moon["kingdom"]), int(moon["moon"])))
+        for moon in _row_list(row, "moons"):
+            if not isinstance(moon, dict):
+                continue
+            keys.add((str(moon["kingdom"]), _as_int(moon["moon"])))
     return frozenset(keys)
 
 
@@ -1639,7 +1662,7 @@ def _print_capturas_summary(
             f"Nota: asignadas ({n_assigned}) > pool wiki ({n_moons_pool}) "
             "(extras fuera del subset wiki; OK)"
         )
-    vacias = sum(1 for r in rows if int(r["n_moons"]) == 0)
+    vacias = sum(1 for r in rows if _row_int(r, "n_moons") == 0)
     if vacias:
         print(f"Capturas sin lunas: {vacias}")
     transport_n = sum(1 for r in rows if r["tipo"] == "transporte")
@@ -1662,14 +1685,14 @@ def main(*, refresh_wiki: bool = False) -> None:
         refresh_wiki=refresh_wiki,
     )
 
-    n_with_moons = sum(1 for r in rows if int(r["n_moons"]) > 0)
-    n_with_goal = sum(1 for r in rows if int(r["n_objectives"]) > 0)
-    n_blank_moons = sum(1 for r in rows if int(r["n_moons"]) == 0)
-    n_blank_goal = sum(1 for r in rows if int(r["n_objectives"]) == 0)
+    n_with_moons = sum(1 for r in rows if _row_int(r, "n_moons") > 0)
+    n_with_goal = sum(1 for r in rows if _row_int(r, "n_objectives") > 0)
+    n_blank_moons = sum(1 for r in rows if _row_int(r, "n_moons") == 0)
+    n_blank_goal = sum(1 for r in rows if _row_int(r, "n_objectives") == 0)
     n_blank_both = sum(
         1
         for r in rows
-        if int(r["n_moons"]) == 0 and int(r["n_objectives"]) == 0
+        if _row_int(r, "n_moons") == 0 and _row_int(r, "n_objectives") == 0
     )
     n_moons_pool = _captures_pool_n_moons()
     group_n = _captures_group_n_block()

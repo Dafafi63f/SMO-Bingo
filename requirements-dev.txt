@@ -1,5 +1,6 @@
 # Dev / CI (el bingo en sí solo usa stdlib). Versiones fijadas (S8544).
 mypy==1.17.1
+basedpyright==1.40.2
 mypy_extensions==1.1.0
 pathspec==1.1.1
 typing_extensions==4.16.0

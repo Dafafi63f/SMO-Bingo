@@ -156,7 +156,7 @@ class TestPantallaMenuTeclado(unittest.TestCase):
     def setUpClass(cls) -> None:
         preparar_pygame_dummy()
         from Comun.goals import cargar_combined
-        from Grafico.pantallas import PantallaMenu, crear_fuentes
+        from Grafico.pantallas import crear_fuentes
 
         cls.fuentes = crear_fuentes()
         cls.combined = cargar_combined()
@@ -311,7 +311,6 @@ class TestMapaPartida(unittest.TestCase):
 
         from Comun.partida import FasePartida
         from Grafico.mapa import PantallaMapa
-        from Grafico.pantallas import PantallaPartida
 
         self.app._cartas = self._cartas_vista()
         ev = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_m, unicode="m", mod=0)

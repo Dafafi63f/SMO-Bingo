@@ -34,7 +34,8 @@ Python 3.14 para el bingo y CI (`.python-version`); herramientas de CI:
 pip install -r requirements-dev.txt
 pip install -r Simulator/requirements.txt   # tests gráficos del simulador
 python -m unittest discover -s Tests -t . -v
-python comprobar_mypy.py
+python -m mypy .
+basedpyright
 pre-commit run --all-files
 ```
 
@@ -55,11 +56,11 @@ GitHub Actions:
 
 | Workflow | Jobs |
 |----------|------|
-| **Tests** | Pre-Commits, Unit + integrity, MyPy, tests-summary |
+| **Tests** | Pre-Commits (incluye Ruff), Unit + integrity, MyPy, Basedpyright, tests-summary |
 | **SonarCloud** | Análisis (requiere `SONAR_TOKEN`; si falta, el job se omite) |
 | **Release Combined** | Al cambiar Combined en `main`, actualiza el release `combined` |
 
-Ficheros: `.github/workflows/tests.yml`, `sonarcloud.yml`, `release-combined.yml`, `.pre-commit-config.yaml`, `mypy.ini`, `sonar-project.properties`, `.python-version`.
+Ficheros: `.github/workflows/tests.yml`, `sonarcloud.yml`, `release-combined.yml`, `.pre-commit-config.yaml`, `mypy.ini`, `pyrightconfig.json`, `ruff.toml`, `sonar-project.properties`, `.python-version`.
 
 **SonarCloud (una vez):** en [SonarCloud](https://sonarcloud.io) importa `SMO-Bingo` → confirma `sonar.organization` / `sonar.projectKey` en `sonar-project.properties` → crea token → secreto `SONAR_TOKEN` en GitHub.
 

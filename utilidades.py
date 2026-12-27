@@ -10,7 +10,7 @@ LIMPIAR (default)
   • Data/ regenerable (informes, historial, prefs, stats)
   • Nunca toca creador_privado.json (SMTP)
   • Nunca toca colas de revisión (zonas_revision, review_findings)
-  • caches (__pycache__, .mypy_cache, .pytest_cache, .regenerate_state.json)
+  • caches (__pycache__, .mypy_cache, .pytest_cache, .ruff_cache, .regenerate_state.json)
 
 REGENERAR
   • stamp Combined (colas de revisión: solo a mano vía Files/*.py)
@@ -115,7 +115,7 @@ def limpiar_caches_python() -> ResumenBorrado:
             continue
         if path.is_file():
             _borrar_path(path, resumen)
-    for nombre in (".mypy_cache", ".pytest_cache"):
+    for nombre in (".mypy_cache", ".pytest_cache", ".ruff_cache"):
         for path in ROOT.rglob(nombre):
             if any(part in skip for part in path.parts):
                 continue
@@ -177,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser(
         "limpiar-caches",
-        help="Borra .regenerate_state.json + __pycache__ / *.pyc / .mypy_cache / .pytest_cache",
+        help="Borra .regenerate_state.json + __pycache__ / *.pyc / .mypy_cache / .pytest_cache / .ruff_cache",
     )
     sub.add_parser(
         "limpiar-simulador",

@@ -21,7 +21,7 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 | Combined | `Bingos/Super Mario Odyssey-Combined-2026-12-27.json` (295 objectives), publicado |
 | Catálogo | Audit: 0 CRITICAL, 0 WARN |
 | Simulador | Prototipo Rush local en `Simulator/` |
-| CI local | unittest + mypy + pre-commit en Python **3.14** de este PC |
+| CI local | unittest + mypy + basedpyright + pre-commit (Ruff) en Python **3.14** de este PC |
 | GitHub CI | Tests #46 y SonarCloud #45 fallaron tras el push; el usuario lo dejó para más adelante |
 | Cola zonas | `Catalog/zonas_revision.json` local: **1016** `pendiente`, **0** `ok`. Aparcada |
 | Hallazgos | `Catalog/review_findings.json` local: **16** (5 `review`, 11 `info`). Los 5 `review` son zonas. No auto-arreglar |
@@ -107,7 +107,8 @@ python utilidades.py limpiar-local
 # CI local
 pip install -r requirements-dev.txt
 python -m unittest discover -s Tests -t . -v
-python comprobar_mypy.py
+python -m mypy .
+basedpyright
 pre-commit run --all-files
 ```
 
@@ -135,7 +136,7 @@ Archivos que **nunca** deben entrar: ver `.gitignore` (`Simulator/Data/`, colas,
 - Docs: no duplicar changelog fuera de `README.md`.
 - Tests: si tocas generador, decisión, mapa o hub `rush`, los tests del simulador y `test_rush_meta` tienen que seguir cubriendo el contrato de `Simulator/README.md` (cartas↔mapa).
 - UI pygame: verificar de verdad (tests dummy y, si el cambio es visual, arranque). Un screenshot no basta si cambió el flujo.
-- Cada `.py` borra al salir solo su bytecode (`propia_cache`). `catalog_lib` limpia solo caches en memoria propias. `comprobar_mypy.py` corre mypy y borra `.mypy_cache`. No volver a un barrido global desde un solo módulo.
+- Cada `.py` borra al salir solo su bytecode (`propia_cache`). `catalog_lib` limpia solo caches en memoria propias. mypy se lanza con `python -m mypy .`; `.mypy_cache` y `.ruff_cache` los borra el job de CI y `utilidades.py limpiar-caches`. No volver a un barrido global desde un solo módulo.
 
 ---
 

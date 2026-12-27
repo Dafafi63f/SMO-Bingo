@@ -2765,8 +2765,6 @@ class TestDecisionV2(unittest.TestCase):
         self.assertEqual(frozenset(clusters[1]), frozenset({1, 2}))
 
     def test_celda_generada_trae_rush_hub(self) -> None:
-        from Comun.generador import generar_tablero
-
         tablero = generar_tablero_valido(self.combined, seed=11)
         con_rush = [c for c in tablero.celdas if c.rush is not None]
         self.assertGreater(len(con_rush), 50)

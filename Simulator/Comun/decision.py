@@ -34,7 +34,6 @@ from Comun.rush_hub import (
     BOARD_FAMILY_NONE,
     ORDEN_REINOS,
     RUSH_K_BLANK,
-    RUSH_K_MULTI,
     STORY_ORDER,
     componentes_celda,
     indice_reino_slug,

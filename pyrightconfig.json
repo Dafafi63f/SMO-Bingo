@@ -1,0 +1,12 @@
+{
+  "pythonVersion": "3.14",
+  "typeCheckingMode": "standard",
+  "extraPaths": ["Files", "Simulator"],
+  "include": [
+    "Files",
+    "Simulator",
+    "Tests",
+    "utilidades.py"
+  ],
+  "exclude": ["**/__pycache__", "Bingos", "Catalog"]
+}

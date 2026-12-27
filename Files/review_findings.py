@@ -403,32 +403,49 @@ def _tag_false_expected(goal_tags: list[str], moon_tags: set[str]) -> bool:
     return False
 
 
+def _moon_tag_false_finding(
+    goal: dict,
+    moon: object,
+    goal_tags: list[str],
+    luna_tags: dict[tuple[str, int], set[str]],
+) -> dict | None:
+    if not isinstance(moon, dict) or moon.get("tag") is not False:
+        return None
+    key = (str(moon.get("kingdom") or ""), int(moon.get("moon") or 0))
+    actual = luna_tags.get(key) or set()
+    if _tag_false_expected(goal_tags, actual):
+        return None
+    return {
+        "goal": goal.get("goal"),
+        "kingdom": key[0],
+        "moon": key[1],
+        "name": moon.get("name"),
+        "goal_tags": goal_tags,
+        "moon_tags": sorted(actual),
+    }
+
+
+def _goal_unexpected_tag_false(
+    goal: object, luna_tags: dict[tuple[str, int], set[str]]
+) -> list[dict]:
+    if not isinstance(goal, dict):
+        return []
+    goal_tags = [str(t) for t in (goal.get("tags") or []) if t]
+    if not goal_tags:
+        return []
+    out: list[dict] = []
+    for moon in goal.get("moons") or []:
+        finding = _moon_tag_false_finding(goal, moon, goal_tags, luna_tags)
+        if finding is not None:
+            out.append(finding)
+    return out
+
+
 def _unexpected_tag_false(ref: dict) -> list[dict]:
     luna_tags = _luna_tags_index()
     out: list[dict] = []
     for g in ref.get("goals") or []:
-        if not isinstance(g, dict):
-            continue
-        goal_tags = [str(t) for t in (g.get("tags") or []) if t]
-        if not goal_tags:
-            continue
-        for moon in g.get("moons") or []:
-            if not isinstance(moon, dict) or moon.get("tag") is not False:
-                continue
-            key = (str(moon.get("kingdom") or ""), int(moon.get("moon") or 0))
-            actual = luna_tags.get(key) or set()
-            if _tag_false_expected(goal_tags, actual):
-                continue
-            out.append(
-                {
-                    "goal": g.get("goal"),
-                    "kingdom": key[0],
-                    "moon": key[1],
-                    "name": moon.get("name"),
-                    "goal_tags": goal_tags,
-                    "moon_tags": sorted(actual),
-                }
-            )
+        out.extend(_goal_unexpected_tag_false(g, luna_tags))
     return out
 
 
@@ -537,29 +554,35 @@ def _goal_list_slugs() -> set[str]:
     return {str(name) for name in lists}
 
 
+def _single_use_sample(
+    row: object, uso_fijo: set[str], list_slugs: set[str]
+) -> dict | None:
+    if not isinstance(row, dict):
+        return None
+    if int(row.get("n_usos") or 0) != 1:
+        return None
+    usos = row.get("usos") or {}
+    if not isinstance(usos, dict) or len(usos) != 1:
+        return None
+    uso = next(iter(usos))
+    word = str(row.get("palabra") or "")
+    # zona/grupo n=1 y lista de 1 ítem (p. ej. boxer_shorts) son esperados.
+    if uso in uso_fijo:
+        return None
+    if uso == "lista" and word in list_slugs:
+        return None
+    return {"palabra": row.get("palabra"), "uso": uso, "id": row.get("id")}
+
+
 def _front_palabras() -> list[Finding]:
     pal = load_catalog(CATALOG_DIR / "palabras_inventario.json")
     uso_fijo = set(pal.get("uso_fijo") or [])
     list_slugs = _goal_list_slugs()
     singles: list[dict] = []
     for row in pal.get("palabras") or []:
-        if not isinstance(row, dict):
-            continue
-        if int(row.get("n_usos") or 0) != 1:
-            continue
-        usos = row.get("usos") or {}
-        if not isinstance(usos, dict) or len(usos) != 1:
-            continue
-        uso = next(iter(usos))
-        word = str(row.get("palabra") or "")
-        # zona/grupo n=1 y lista de 1 ítem (p. ej. boxer_shorts) son esperados.
-        if uso in uso_fijo:
-            continue
-        if uso == "lista" and word in list_slugs:
-            continue
-        singles.append(
-            {"palabra": row.get("palabra"), "uso": uso, "id": row.get("id")}
-        )
+        sample = _single_use_sample(row, uso_fijo, list_slugs)
+        if sample is not None:
+            singles.append(sample)
     return [
         Finding(
             front="palabras",

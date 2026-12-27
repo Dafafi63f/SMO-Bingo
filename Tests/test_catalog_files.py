@@ -2167,7 +2167,6 @@ class GoalListsTests(unittest.TestCase):
         global_ids: list[int] = []
         for name in sorted(lists):
             rows = lists[name]
-            locals_ = [int(r["id_list"]) for r in rows]
             self.assertTrue(all("id" in r and "id_list" in r for r in rows), name)
             self.assertEqual(list(rows[0])[:3], ["kingdom", "id", "id_list"])
             global_ids.extend(int(r["id"]) for r in rows)

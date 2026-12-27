@@ -36,7 +36,7 @@ from catalog_lib import (
     wiki_moon_in_scope,
 )
 from export_lunas_tags import export_lunas, export_tags
-from mariowiki_guides import MARIOWIKI_URLS, load_capture_guides
+from mariowiki_guides import load_capture_guides
 
 from propia_cache import registrar_modulo
 
@@ -291,8 +291,6 @@ FORCE_ACTION: dict[tuple[str, int], str | None] = {
     ("luncheon", 15): None,  # Golden Turnip Recipe 1: nabo plaza, sin captura
     ("luncheon", 16): None,  # Golden Turnip Recipe 2: nabo crag, sin captura
     ("luncheon", 29): None,  # Alcove Behind Pillars: sin captura
-    ("luncheon", 37): None,  # Magma Swamp: plataformas
-    ("luncheon", 38): None,
 }
 
 # Golpear pajaros / lunas de pajaros: objetivo bingo propio (no tag cappy).

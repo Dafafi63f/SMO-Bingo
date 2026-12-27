@@ -807,7 +807,7 @@ TRIVIAL_GOAL_RANGE_OVERRIDES: dict[str, list[int]] = {
     "{{X}} Shiny Rock Moon[[s]]": [1, 2, 3, 4],
     "{{X}} Pokio Hole Moon[[s]]": [1, 2, 3],
     "{{X}} Snow Bitefrost Moons": [2],
-    "{{X}} Talkatoos": [3, 5, 7, 9],  # 1/reino; early=3 (Cap+Cascade+Sand)
+    "{{X}} Talkatoos": [3, 5, 7, 9],  # uno por reino; al inicio caben Cap, Cascade y Sand
     "{{X}} Timer Challenge Moons": [4, 8, 12, 16],
     "{{X}} Outfit Door Moons": [2, 4, 6, 8],
     "{{X}} Pixel Cat Marios/Peaches": [5, 10, 15, 20],

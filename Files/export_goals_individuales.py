@@ -663,7 +663,12 @@ def clamp_lockout_to_kingdom_border(
     if not border:
         return lockout
     min_i = min(ZONE_ORDER.index(z) for z in border if z in ZONE_ORDER)
-    raw = lockout if isinstance(lockout, list) else ([lockout] if lockout else [])
+    if isinstance(lockout, list):
+        raw = lockout
+    elif lockout:
+        raw = [lockout]
+    else:
+        raw = []
     zs = [
         z
         for z in raw
