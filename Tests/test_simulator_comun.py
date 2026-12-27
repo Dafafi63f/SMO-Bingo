@@ -296,7 +296,9 @@ class TestGeneradorYPartida(unittest.TestCase):
             return out
 
         seed = generar_tablero_valido(self.combined, seed=99).seed
-        self.assertEqual(_corrida(seed), _corrida(seed))
+        primera = _corrida(seed)
+        segunda = _corrida(seed)
+        self.assertEqual(primera, segunda)
 
     def test_umbrales_misma_goal_siempre_ascendentes(self) -> None:
         """Misma goal 2× (p. ej. Jaxi con progressive_ranges): nunca 5 antes que 3."""
