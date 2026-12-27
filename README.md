@@ -28,7 +28,7 @@ python utilidades.py                 # default: limpiar-local (Data/ + caches)
 python utilidades.py limpiar-local   # runtime simulador + caches (colas intactas)
 ```
 
-Python 3 estándar para el bingo; herramientas de CI:
+Python 3.14 para el bingo y CI (`.python-version`); herramientas de CI:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -78,6 +78,7 @@ Fuente única de changelog del repo (no repetir en otros README).
 - Pipeline incremental: invalida caché de huellas al reescribir salidas y realinea el estado al árbol final.
 - `palabras_inventario`: alias de captura (`cactus`/`tree` → `cactus_tree`; Cheep Cheep de nieve → `cheep_cheep`).
 - Detectores `review_findings`: `info` para forma esperada del catálogo (Crazy Cap / lunas con 5 goals, `tag=false` de paraguas o contexto, `goal=false` parcial, lista de 1 ítem, capturas sin lunas con goal Capture). `review` queda para sospecha real o zonas.
+- Python del repo y CI: **3.14** (`.python-version`, `mypy.ini`, SonarCloud).
 
 ### 2026-09
 

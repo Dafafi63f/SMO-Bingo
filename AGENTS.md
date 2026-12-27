@@ -26,7 +26,7 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 | Cola zonas | `Catalog/zonas_revision.json` local: **1016** `pendiente`, **0** `ok`. Aparcada |
 | Hallazgos | `Catalog/review_findings.json` local: **16** (5 `review`, 11 `info`). Los 5 `review` son zonas. No auto-arreglar |
 | Secretos | `Simulator/Data/creador_privado.json` existe (SMTP). Está gitignored. **No leer en voz alta, no versionar, no copiar** |
-| Python | Repo/CI: **3.12** (`.python-version`, `mypy.ini`). En este PC el usuario quiere el `python` más nuevo (**3.14**). No subir la versión del repo salvo que lo pida |
+| Python | Repo/CI y este PC: **3.14** (`.python-version`, `mypy.ini`, `sonar.python.version`) |
 | Remoto | `https://github.com/Dafafi63f/SMO-Bingo.git` · rama `main` |
 
 ### Qué queda
@@ -41,7 +41,6 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 - Reabrir decisiones cerradas del README (Wedding 80, Nature sin tag, tours/paraguas, etc.).
 - Clonar el generador oficial de lockout.live ni buscar paridad 1:1.
 - Portar la vista mapa al TFG / Escape Room (eso es otro repo).
-- Subir Python 3.12 → 3.14 en el repo, salvo que el usuario lo pida.
 - Meter LLM, RAG u otras herramientas “de moda” en el bingo.
 - Borrar `Simulator/` porque el README viejo lo marcaba como futuro.
 
@@ -76,7 +75,7 @@ Detalle humano: `README.md`. Schema lockout: `Bingos/README.md`. Página vs sim:
 7. Un cambio **solo** en `Simulator/` no altera partidas reales de lockout. Un cambio en Combined / `apply_progression_accessibility.py` **sí** se nota al reimportar.
 8. El simulador **no** tiene que coincidir celda a celda con la web.
 9. Decisiones del README § “Decisiones (no reabrir sin criterio nuevo)” se respetan.
-10. Python del repo = **3.12**. Stdlib para el bingo; pygame-ce solo para el simulador.
+10. Python del repo = **3.14**. Stdlib para el bingo; pygame-ce solo para el simulador.
 11. No inventar lunas, tags, zones ni goals. Si falta dato, cola de revisión o preguntar.
 12. Secretos SMTP / datos de `Simulator/Data/` no se versionan ni se pegan en el chat.
 
