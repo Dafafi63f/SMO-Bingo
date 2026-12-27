@@ -8,32 +8,33 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 
 ---
 
-## Encargo actual (27/12/2026)
+## Encargo actual (28/12/2026)
 
-**Objetivo:** Combined `2026-12-27`, la limpieza de catálogo y los textos alineados ya están en `origin/main` (`b21fdbe`). Siguiente: pulido y curación que el usuario pida. Zonas aparcadas. Commit/push solo si lo pide.
+**Objetivo:** Combined, catálogo, checks y GitHub CI ya están cerrados en `origin/main`. Siguiente: revisar el simulador Rush. Zonas aparcadas para más adelante. El resto del repo queda cerrado por ahora. Commit/push solo si lo pide.
 
-Último commit publicado: `b21fdbe`.
+Último commit publicado: `eae7380`.
 
-### Hechos comprobados ese día
+### Hechos comprobados
 
 | Pieza | Estado |
 |-------|--------|
 | Combined | `Bingos/Super Mario Odyssey-Combined-2026-12-27.json` (295 objectives), publicado |
 | Catálogo | Audit: 0 CRITICAL, 0 WARN |
-| Simulador | Prototipo Rush local en `Simulator/` |
+| Simulador | Prototipo Rush local en `Simulator/` (UI tomada de Escape Room; no portar de vuelta el mapa) |
 | CI local | unittest + mypy + basedpyright + pre-commit (Ruff) en Python **3.14** de este PC |
-| GitHub CI | Tests #46 y SonarCloud #45 fallaron tras el push; el usuario lo dejó para más adelante |
+| GitHub CI | Tests #52 y SonarCloud #51 en `eae7380`: **success** |
 | Cola zonas | `Catalog/zonas_revision.json` local: **1016** `pendiente`, **0** `ok`. Aparcada |
 | Hallazgos | `Catalog/review_findings.json` local: **16** (5 `review`, 11 `info`). Los 5 `review` son zonas. No auto-arreglar |
 | Secretos | `Simulator/Data/creador_privado.json` existe (SMTP). Está gitignored. **No leer en voz alta, no versionar, no copiar** |
 | Python | Repo/CI y este PC: **3.14** (`.python-version`, `mypy.ini`, `sonar.python.version`) |
 | Remoto | `https://github.com/Dafafi63f/SMO-Bingo.git` · rama `main` |
+| Hermanos | Escape Room es el juego pygame vivo; TFG local está congelado. FECAPA, prácticas, Godot y Música Mix **no** se mezclan aquí |
 
 ### Qué queda
 
 1. **No descartar** el working tree.
 2. Commit/push solo si el usuario lo pide. No deben entrar `Simulator/Data/**`, colas locales, `.regenerate_state.json` ni caches. No force-push.
-3. Zonas aparcadas. Hallazgos que no son de zonas quedaron en `info`. Pulir el simulador cuando el usuario lo pida. GitHub CI sigue aplazado salvo que lo pida.
+3. Siguiente encargo: revisar el simulador. Zonas quedan para el futuro. El resto del proyecto está cerrado por ahora.
 
 ### Fuera de este encargo (no hacer ahora)
 

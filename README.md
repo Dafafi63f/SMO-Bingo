@@ -80,6 +80,7 @@ Fuente única de changelog del repo (no repetir en otros README).
 - `palabras_inventario`: alias de captura (`cactus`/`tree` → `cactus_tree`; Cheep Cheep de nieve → `cheep_cheep`).
 - Detectores `review_findings`: `info` para forma esperada del catálogo (Crazy Cap / lunas con 5 goals, `tag=false` de paraguas o contexto, `goal=false` parcial, lista de 1 ítem, capturas sin lunas con goal Capture). `review` queda para sospecha real o zonas.
 - Python del repo y CI: **3.14** (`.python-version`, `mypy.ini`, SonarCloud).
+- Checks del IDE y de GitHub alineados: Ruff en pre-commit, Basedpyright en CI, `python -m mypy .`. Tests #52 y SonarCloud #51 en `eae7380` quedaron en verde.
 
 ### 2026-09
 
@@ -97,9 +98,9 @@ Fuente única de changelog del repo (no repetir en otros README).
 
 Fuente única de pendientes (no repetir en otros README).
 
-- Curar cola local **`zonas_revision.json`** (gitignored; 1016 `pendiente`). Los `review` actuales de `review_findings.json` son de zonas.
-- Pulir el prototipo Rush (`Simulator/`): bugs y huecos de juego, sin clonar lockout.live 1:1.
-- GitHub CI: Tests / SonarCloud del último push a `main` quedaron aplazados.
+- Siguiente: revisar el prototipo Rush (`Simulator/`): bugs y huecos de juego, sin clonar lockout.live 1:1.
+- Más adelante: curar cola local **`zonas_revision.json`** (gitignored; 1016 `pendiente`). Los `review` actuales de `review_findings.json` son de zonas.
+- El resto del repo (Combined, catálogo, checks y CI) queda cerrado por ahora.
 
 ## Revisar (híbrido: auto + manual)
 
