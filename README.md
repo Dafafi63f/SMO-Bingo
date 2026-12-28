@@ -2,8 +2,6 @@
 
 Respaldo personal del bingo de **Super Mario Odyssey** para [lockout.live](https://lockout.live/).
 
-Agentes: leer [`AGENTS.md`](AGENTS.md) **antes** de cambiar nada (encargo actual, invariantes, orden de cierre).
-
 ## Descargar Combined
 
 JSON listo para importar en lockout (siempre la última versión del repo):
