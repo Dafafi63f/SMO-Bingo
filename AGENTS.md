@@ -12,7 +12,7 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 
 **Objetivo:** Combined, catálogo, checks y GitHub CI ya están cerrados en `origin/main`. Siguiente: revisar el simulador Rush. Zonas aparcadas para más adelante. El resto del repo queda cerrado por ahora. Commit/push solo si lo pide.
 
-Último commit publicado: `eae7380`.
+Último commit publicado: `d181614`.
 
 ### Hechos comprobados
 
@@ -22,17 +22,17 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 | Catálogo | Audit: 0 CRITICAL, 0 WARN |
 | Simulador | Prototipo Rush local en `Simulator/` (UI tomada de Escape Room; no portar de vuelta el mapa) |
 | CI local | unittest + mypy + basedpyright + pre-commit (Ruff) en Python **3.14** de este PC |
-| GitHub CI | Tests #52 y SonarCloud #51 en `eae7380`: **success** |
-| Cola zonas | `Catalog/zonas_revision.json` local: **1016** `pendiente`, **0** `ok`. Aparcada |
-| Hallazgos | `Catalog/review_findings.json` local: **16** (5 `review`, 11 `info`). Los 5 `review` son zonas. No auto-arreglar |
+| GitHub CI | Tests #54 y SonarCloud #53 en `d181614`: **success** |
+| Cola zonas | `Catalog/zonas_revision.json` ahora **ausente** en disco (gitignored). Regenerar si se cura. El README cita **1016** `pendiente` de la última exportación. Aparcada |
+| Hallazgos | `Catalog/review_findings.json` ahora **ausente**. Regenerar con `review_findings.py --write`. No auto-arreglar |
 | Secretos | SMTP del autor vive fuera del repo (`~/Privado`). **No buscarlo, no leerlo, no versionarlo, no copiarlo** |
 | Python | Repo/CI y este PC: **3.14** (`.python-version`, `mypy.ini`, `sonar.python.version`) |
 | Remoto | `https://github.com/Dafafi63f/SMO-Bingo.git` · rama `main` |
-| Hermanos | Escape Room es el juego pygame vivo; TFG local está congelado. FECAPA, prácticas, Godot y Música Mix **no** se mezclan aquí |
+| Hermanos | Escape Room es el juego pygame vivo (GitHub al día). TFG local está congelado y **sin remoto**. FECAPA, prácticas, Godot y Música Mix **no** se mezclan aquí |
 
 ### Qué queda
 
-1. **No descartar** el working tree.
+1. **No descartar** cambios locales que el usuario no haya pedido tirar.
 2. Commit/push solo si el usuario lo pide. No deben entrar `Simulator/Data/**`, colas locales, `.regenerate_state.json` ni caches. No force-push.
 3. Siguiente encargo: revisar el simulador. Zonas quedan para el futuro. El resto del proyecto está cerrado por ahora.
 

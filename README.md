@@ -80,7 +80,7 @@ Fuente única de changelog del repo (no repetir en otros README).
 - `palabras_inventario`: alias de captura (`cactus`/`tree` → `cactus_tree`; Cheep Cheep de nieve → `cheep_cheep`).
 - Detectores `review_findings`: `info` para forma esperada del catálogo (Crazy Cap / lunas con 5 goals, `tag=false` de paraguas o contexto, `goal=false` parcial, lista de 1 ítem, capturas sin lunas con goal Capture). `review` queda para sospecha real o zonas.
 - Python del repo y CI: **3.14** (`.python-version`, `mypy.ini`, SonarCloud).
-- Checks del IDE y de GitHub alineados: Ruff en pre-commit, Basedpyright en CI, `python -m mypy .`. Tests #52 y SonarCloud #51 en `eae7380` quedaron en verde.
+- Checks del IDE y de GitHub alineados: Ruff en pre-commit, Basedpyright en CI, `python -m mypy .`. Tests #54 y SonarCloud #53 en `d181614` quedaron en verde.
 
 ### 2026-09
 
