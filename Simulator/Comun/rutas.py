@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from propia_cache import registrar_modulo
@@ -41,9 +42,31 @@ def ruta_estadisticas() -> Path:
     return dir_datos() / _FICHERO_ESTADISTICAS
 
 
+def _candidatos_vault_smtp() -> list[Path]:
+    """SMTP fuera del repo: variable de entorno o ``~/Privado`` en el checkout del autor."""
+    candidatos: list[Path] = []
+    env = os.environ.get("SMO_CREADOR_PRIVADO", "").strip()
+    if env:
+        candidatos.append(Path(env))
+    try:
+        autor = (Path.home() / "Documents" / "Videojuegos" / "SMO Bingo").resolve()
+        if _raiz_simulador().resolve().parent == autor:
+            candidatos.append(
+                Path.home() / "Privado" / "smtp" / "smo-bingo" / _FICHERO_CREADOR_PRIVADO
+            )
+    except OSError:
+        pass
+    return candidatos
+
+
 def resolver_config_creador_privado() -> Path | None:
     canonico = dir_datos() / _FICHERO_CREADOR_PRIVADO
-    return canonico if canonico.is_file() else None
+    if canonico.is_file():
+        return canonico
+    for candidato in _candidatos_vault_smtp():
+        if candidato.is_file():
+            return candidato
+    return None
 
 
 def resolver_ruta_creador_privado_defecto() -> Path:

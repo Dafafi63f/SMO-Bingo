@@ -25,7 +25,7 @@ No abrir `Documents`, `Videojuegos` ni `C:\` como workspace: solo esta raíz.
 | GitHub CI | Tests #52 y SonarCloud #51 en `eae7380`: **success** |
 | Cola zonas | `Catalog/zonas_revision.json` local: **1016** `pendiente`, **0** `ok`. Aparcada |
 | Hallazgos | `Catalog/review_findings.json` local: **16** (5 `review`, 11 `info`). Los 5 `review` son zonas. No auto-arreglar |
-| Secretos | `Simulator/Data/creador_privado.json` existe (SMTP). Está gitignored. **No leer en voz alta, no versionar, no copiar** |
+| Secretos | SMTP del autor vive fuera del repo (`~/Privado`). **No buscarlo, no leerlo, no versionarlo, no copiarlo** |
 | Python | Repo/CI y este PC: **3.14** (`.python-version`, `mypy.ini`, `sonar.python.version`) |
 | Remoto | `https://github.com/Dafafi63f/SMO-Bingo.git` · rama `main` |
 | Hermanos | Escape Room es el juego pygame vivo; TFG local está congelado. FECAPA, prácticas, Godot y Música Mix **no** se mezclan aquí |
