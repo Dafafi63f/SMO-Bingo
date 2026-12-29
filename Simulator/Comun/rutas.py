@@ -49,7 +49,7 @@ def _candidatos_vault_smtp() -> list[Path]:
     if env:
         candidatos.append(Path(env))
     try:
-        autor = (Path.home() / "Documents" / "Videojuegos" / "SMO Bingo").resolve()
+        autor = (Path.home() / "Documents" / "Videojuegos" / "Juegos" / "SMO Bingo").resolve()
         if _raiz_simulador().resolve().parent == autor:
             candidatos.append(
                 Path.home() / "Privado" / "smtp" / "smo-bingo" / _FICHERO_CREADOR_PRIVADO
